@@ -9,6 +9,7 @@
     import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
     import { page } from "$app/state";
     import { fly, slide } from "svelte/transition";
+    import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
 
     const { children } = $props();
 
@@ -35,10 +36,9 @@
     let activeLink = (path: string) =>
         page.url.pathname === path || page.url.pathname.startsWith(`${path}/`);
 
-    let toggleSidePanel: boolean = $state(false);
-
     const handleToggleSidePanel = () => {
-        toggleSidePanel = !toggleSidePanel;
+        toggleNavigation.togglesecondaryNavigation =
+            !toggleNavigation.togglesecondaryNavigation;
     };
 
     let SchoolManagementLinks: Props[] = [
@@ -88,7 +88,7 @@
     ];
 </script>
 
-{#if !toggleSidePanel}
+{#if !toggleNavigation.togglesecondaryNavigation}
     <nav
         transition:slide={{ duration: 200, axis: "x" }}
         class="fixed h-screen overflow-hidden w-90 space-y-10 border-x bg-white border-gray-300 py-2 px-3"
@@ -194,7 +194,7 @@
     </nav>
 {/if}
 
-{#if toggleSidePanel}
+{#if toggleNavigation.togglesecondaryNavigation}
     <div class="fixed top-2 h-screen z-100">
         <button
             aria-label="close panel"
@@ -209,7 +209,11 @@
 
 <main>
     <section
-        class={[!toggleSidePanel ? "ms-90 px-5" : "max-w-full px-5 ms-10"]}
+        class={[
+            !toggleNavigation.togglesecondaryNavigation
+                ? "ms-90 px-5"
+                : "max-w-full px-5 ms-10",
+        ]}
     >
         {@render children()}
     </section>

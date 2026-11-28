@@ -10,6 +10,7 @@
         FlexRender,
         globalFilteringFeature,
         rowPaginationFeature,
+        rowSelectionFeature,
         rowSortingFeature,
         sortFn_alphanumeric,
         sortFn_datetime,
@@ -28,7 +29,6 @@
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
 
     import type { PageProps } from "./$types";
-    import { fly } from "svelte/transition";
 
     const { data }: PageProps = $props();
 
@@ -40,6 +40,7 @@
         sortedRowModel: createSortedRowModel(),
         globalFilteringFeature,
         rowPaginationFeature,
+        rowSelectionFeature,
         paginatedRowModel: createPaginatedRowModel(),
         sortFns: {
             alphaNumeric: sortFn_alphanumeric,
@@ -89,6 +90,13 @@
             return data.branches;
         },
     });
+
+    // for the selected row
+    let toggleSelectedRow: boolean = $state(false);
+
+    const handleToggleSelectedRow = (rowId: string) => {
+        toggleSelectedRow = !toggleSelectedRow;
+    };
 </script>
 
 <div class="h-screen flex items-center justify-center">
@@ -173,10 +181,17 @@
                             {/each}
 
                             <td class="p-4 py-4 text-start">
-                                <IconDotsVertical
-                                    height="1em"
-                                    class="shrink-0"
-                                />
+                                <button
+                                    aria-label="Open options"
+                                    title="Options"
+                                    onclick={handleToggleSelectedRow}
+                                    class="flex items-center justify-center cursor-pointer hover:bg-purple-200 p-3 rounded-full transition duration-200"
+                                >
+                                    <IconDotsVertical
+                                        height="1em"
+                                        class="shrink-0"
+                                    />
+                                </button>
                             </td>
                         </tr>
                     {/each}
@@ -241,7 +256,7 @@
                         table.setPageSize(
                             Number((e.target as HTMLSelectElement).value),
                         )}
-                    class="outline-none border-none bg-gray-200 rounded-lg"
+                    class="outline-none border-none bg-gray-200 rounded-lg cursor-pointer"
                 >
                     {#each allPagesCount as pageCount}
                         <option value={pageCount}>Show {pageCount}</option>
