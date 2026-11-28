@@ -3,10 +3,13 @@
     import {
         columnFilteringFeature,
         createFilteredRowModel,
+        createPaginatedRowModel,
         createSortedRowModel,
         createTable,
         filterFn_includesString,
         FlexRender,
+        globalFilteringFeature,
+        rowPaginationFeature,
         rowSortingFeature,
         sortFn_alphanumeric,
         sortFn_datetime,
@@ -20,8 +23,12 @@
     import IconSortDescensing from "@iconify-svelte/tabler/sort-descending";
     import IconDotsVertical from "@iconify-svelte/tabler/dots-vertical";
     import IconFilter from "@iconify-svelte/tabler/filter";
+    import IconSearch from "@iconify-svelte/tabler/refresh";
+    import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
+    import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
 
     import type { PageProps } from "./$types";
+    import { fly } from "svelte/transition";
 
     const { data }: PageProps = $props();
 
@@ -31,6 +38,9 @@
         columnFilteringFeature,
         filteredRowModel: createFilteredRowModel(),
         sortedRowModel: createSortedRowModel(),
+        globalFilteringFeature,
+        rowPaginationFeature,
+        paginatedRowModel: createPaginatedRowModel(),
         sortFns: {
             alphaNumeric: sortFn_alphanumeric,
             text: sortFn_text,
@@ -40,6 +50,9 @@
             includesString: filterFn_includesString,
         },
     });
+
+    // for the pages count
+    const allPagesCount: number[] = [10, 20, 30, 40, 50];
 
     // table columns
     const columns: ColumnDef<typeof features, BranchData>[] = [
@@ -80,19 +93,30 @@
 
 <div class="h-screen flex items-center justify-center">
     <div
-        class="h-[calc(100vh-1rem)] overflow-hidden flex flex-col justify-between bg-primary-white rounded-4xl w-full"
+        class="h-[calc(100vh-1rem)] overflow-hidden flex flex-col justify-between bg-primary-white rounded-4xl w-full motion-preset-slide-down-sm motion-duration-200"
     >
         <!-- for the table header -->
         <div class="p-5 flex items-center justify-between">
             <div>
-                <input type="search" class="w-full flex-1" />
+                <input
+                    type="search"
+                    class="w-full flex-1 ring-0 outline-none border border-gray-400 rounded-lg"
+                    value={table.atoms.globalFilter.get() ?? ""}
+                    placeholder="Search all columns..."
+                    oninput={(e) =>
+                        table.setGlobalFilter(
+                            (e.target as HTMLInputElement).value,
+                        )}
+                />
             </div>
 
             <div class="flex items-center">
-                <button>
-                    <span>
-                        <h1>hie</h1>
-                    </span>
+                <button
+                    aria-label="Refresh all data"
+                    title="Refresh"
+                    class="flex items-center justify-center p-2 rounded-full bg-gray-200 cursor-pointer"
+                >
+                    <IconSearch height="1.3em" class="shrink-0" />
                 </button>
             </div>
         </div>
@@ -161,8 +185,69 @@
         </div>
 
         <!-- for the table footer -->
-        <div class="p-5">
-            <h1>table footer</h1>
+        <div class="p-5 flex items-center justify-between">
+            <div class="">
+                <h1 class="first-letter:capitalize">
+                    showing {table.getPageCount()} of {table.getRowCount()}
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-1">
+                <button
+                    aria-label="First page"
+                    onclick={() => table.firstPage()}
+                    disabled={!table.getCanPreviousPage()}
+                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 rounded-lg px-3 cursor-pointer py-2"
+                >
+                    <span>First</span>
+                </button>
+
+                <button
+                    aria-label="First page"
+                    onclick={() => table.previousPage()}
+                    disabled={!table.getCanPreviousPage()}
+                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 gap-1 rounded-lg px-3 cursor-pointer py-2"
+                >
+                    <IconChevronLeft height="1.3em" />
+                    <span>Prev</span>
+                </button>
+
+                <button
+                    aria-label="First page"
+                    onclick={() => table.nextPage()}
+                    disabled={!table.getCanNextPage()}
+                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 rounded-lg px-3 gap-1 cursor-pointer py-2"
+                >
+                    <span>Next</span>
+                    <IconChevronRight height="1.3em" />
+                </button>
+
+                <button
+                    aria-label="First page"
+                    onclick={() => table.lastPage()}
+                    disabled={!table.getCanLastPage()}
+                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 rounded-lg px-3 cursor-pointer py-2"
+                >
+                    <span>Last</span>
+                </button>
+            </div>
+
+            <div>
+                <select
+                    name=""
+                    id=""
+                    value={table.atoms.pagination.get().pageSize}
+                    onchange={(e) =>
+                        table.setPageSize(
+                            Number((e.target as HTMLSelectElement).value),
+                        )}
+                    class="outline-none border-none bg-gray-200 rounded-lg"
+                >
+                    {#each allPagesCount as pageCount}
+                        <option value={pageCount}>Show {pageCount}</option>
+                    {/each}
+                </select>
+            </div>
         </div>
     </div>
 </div>
