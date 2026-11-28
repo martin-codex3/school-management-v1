@@ -1,5 +1,4 @@
 <script lang="ts">
-    import type { BranchData } from "#lib/types/branches/branch_data.ts";
     import {
         columnFilteringFeature,
         createFilteredRowModel,
@@ -29,6 +28,7 @@
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
 
     import type { PageProps } from "./$types";
+    import type { BranchResponse } from "#lib/types/branches/branch.ts";
 
     const { data }: PageProps = $props();
 
@@ -56,7 +56,7 @@
     const allPagesCount: number[] = [10, 20, 30, 40, 50];
 
     // table columns
-    const columns: ColumnDef<typeof features, BranchData>[] = [
+    const columns: ColumnDef<typeof features, BranchResponse>[] = [
         {
             accessorKey: "branch_name",
             header: "Name",
@@ -86,6 +86,9 @@
         enableMultiSort: true,
         enableColumnFilters: true,
         enableFilters: true,
+        enableRowSelection: true,
+        enableMultiRowSelection: false,
+        getRowId: (rowId) => rowId.id,
         get data() {
             return data.branches;
         },
@@ -94,9 +97,9 @@
     // for the selected row
     let toggleSelectedRow: boolean = $state(false);
 
-    const handleToggleSelectedRow = (rowId: string) => {
-        toggleSelectedRow = !toggleSelectedRow;
-    };
+    $effect(() => {
+        console.log(table.atoms.rowSelection.get());
+    });
 </script>
 
 <div class="h-screen flex items-center justify-center">
@@ -184,7 +187,7 @@
                                 <button
                                     aria-label="Open options"
                                     title="Options"
-                                    onclick={handleToggleSelectedRow}
+                                    onclick={rows.getToggleSelectedHandler()}
                                     class="flex items-center justify-center cursor-pointer hover:bg-purple-200 p-3 rounded-full transition duration-200"
                                 >
                                     <IconDotsVertical
