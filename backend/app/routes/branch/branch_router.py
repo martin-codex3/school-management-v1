@@ -5,7 +5,6 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.config.database.app_database import app_session
 from app.models.branches.branch import Branch
@@ -75,28 +74,6 @@ async def create_branch(
     return new_branch
 
 
-# for all the branches
-@branch_router.get("/{user_id}", response_model=list[BranchResponseSchema])
-async def get_all_branches(
-    user_id: uuid.UUID,
-    current_user: CurrentUser,
-    session: Annotated[AsyncSession, Depends(app_session)],
-):
-    """This will fetch all the branches"""
-    if user_id != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Not authorized to perform the action",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-
-    statement = await session.execute(select(Branch))
-
-    all_branches = statement.scalars().all()
-
-    return all_branches
-
-
 @branch_router.get(
     "/{user_id}/branch/${branch_id}",
     response_model=BranchResponseSchema,
@@ -131,8 +108,9 @@ async def get_branch(
 
 # fetching branches based on the tenant
 @branch_router.get(
-    "/{user_id}/tenant-braches",
+    "/{user_id}/tenant-branches",
     status_code=status.HTTP_200_OK,
+    response_model=list[BranchResponseSchema],
 )
 async def get_branches_by_tenant(
     user_id: uuid.UUID,
@@ -147,13 +125,28 @@ async def get_branches_by_tenant(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will attempt to first the tenant based on the logged in user
     statement = await session.execute(
-        select(Tenant).options(selectinload(Tenant.branches))
+        select(Tenant)
+        .join(TenantUser, Tenant.id == TenantUser.tenant_id)
+        .where(TenantUser.application_user_id == user_id)
     )
 
-    all_tenant_branches = statement.scalars().all()
+    tenant = statement.scalars().first()
 
-    return all_tenant_branches
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="That tenant is not available",
+        )
+
+    statement = await session.execute(
+        select(Branch).where(Branch.tenant_id == tenant.id)
+    )
+
+    branches = statement.scalars().all()
+
+    return branches
 
 
 @branch_router.patch(

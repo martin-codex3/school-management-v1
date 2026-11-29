@@ -15,6 +15,7 @@ class AppSettings(BaseSettings):
     access_token_key: SecretStr
     audience: str
     issuer: str
+    maximum_image_file_size: int = 1024 * 1024 * 5
 
     # for the database connection
     @property
