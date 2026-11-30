@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi_canon import Composition, Error, ErrorOptions, Feature
 
 from app.config.database.app_database import app_database_engine, database_init
 from app.routes.application_user.application_user_routes import appliication_user_router
@@ -31,9 +32,21 @@ app.mount(
     "/static", app=StaticFiles(directory="static/uploads/profiles"), name="static"
 )
 
+
 app.include_router(
     router=auth_router, prefix="/api/authentication", tags=["Authentication"]
 )
+
+# this will be the main entry for thr global error
+app = Composition(
+    features=(
+        Feature(
+            name="projects",
+            routers=[appliication_user_router, tenant_router, branch_router],
+        )
+    ),
+    errors=ErrorOptions(type_base="https://api.example.com/problems"),
+).build(FastAPI())
 
 app.include_router(router=appliication_user_router, prefix="/api/users", tags=["User"])
 app.include_router(router=tenant_router, prefix="/api/tenants", tags=["Tenants"])
