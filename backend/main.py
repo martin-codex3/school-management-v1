@@ -3,7 +3,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi_faults import FaultRegistry
 
 from app.config.database.app_database import app_database_engine, database_init
 from app.routes.application_user.application_user_routes import appliication_user_router
@@ -48,18 +47,4 @@ app.add_middleware(
     allow_headers=["*"],
     allow_methods=["*"],
     allow_origins=[allowed_origins],
-)
-
-# for the fault registry here
-api_faults = FaultRegistry(name="session-faults", faults=[])
-
-faults = FaultRegistry.merge(
-    api_faults, name="api", type_base="https://api.school-management/problems"
-)
-
-faults.install(
-    app=app,
-    include_http_exceptions=True,
-    include_unhandled_error=True,
-    include_validation_error=True,
 )
