@@ -201,7 +201,7 @@
                                 <option value="">Select option</option>
                                 <option value="activate">active</option>
                                 <option value="pending">pending</option>
-                                <option value="in activate">in activate</option>
+                                <option value="not active">not active</option>
                             </SelectInput>
                         </div>
 

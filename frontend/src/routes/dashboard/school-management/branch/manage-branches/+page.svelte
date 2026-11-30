@@ -30,6 +30,8 @@
     import type { PageProps } from "./$types";
     import type { BranchResponse } from "#lib/types/branches/branch.ts";
     import { format } from "date-fns";
+    import { toast } from "svelte-sonner";
+    import { goto } from "$app/navigation";
 
     const { data }: PageProps = $props();
 
@@ -63,6 +65,11 @@
             header: "Name",
             sortFn: "auto",
             filterFn: "includesString",
+            cell: ({ cell, row }) => {
+                return row.original.branch_name.length > 10
+                    ? `${row.original.branch_name.slice(0, 10)}...`
+                    : row.original.branch_name;
+            },
         },
 
         {
@@ -113,7 +120,14 @@
     );
 
     $effect(() => {
-        console.log(selectedBranch?.original);
+        if (selectedBranch?.original) {
+            toast.info("Branch selected");
+
+            // we will redirect the page here
+            goto(
+                `${"/dashboard/school-management/branch/manage-branches"}/${selectedBranch.original.id}`,
+            );
+        }
     });
 </script>
 
