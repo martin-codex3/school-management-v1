@@ -66,12 +66,12 @@
 {/snippet}
 <div
     class={[
-        "flex items-center justify-between bg-gray-100 px-3 py-2",
+        "flex items-center justify-between bg-gray-50 px-3 py-2",
         currentIndex === 1
             ? "rounded-tr-3xl rounded-tl-3xl rounded-bl-lg rounded-br-lg"
             : "rounded-lg",
 
-        currentIndex === length - 1 ? "rounded-bl-3xl rounded-br-3xl" : "",
+        currentIndex === length ? "rounded-bl-3xl rounded-br-3xl" : "",
     ]}
 >
     <!-- card header -->

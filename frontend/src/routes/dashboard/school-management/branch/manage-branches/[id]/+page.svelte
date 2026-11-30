@@ -1,5 +1,6 @@
 <script lang="ts">
     import ProfileCard from "#lib/components/cards/ProfileCard.svelte";
+    import UpdateProfileModal from "#lib/components/modals/profile/UpdateProfileModal.svelte";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import { page } from "$app/state";
     import type { PageProps } from "./$types";
@@ -13,6 +14,8 @@
     import iconPhoneCall from "@iconify-svelte/tabler/phone-call";
     import iconStar from "@iconify-svelte/tabler/star";
     import iconWorld from "@iconify-svelte/tabler/world";
+    import { elasticInOut } from "svelte/easing";
+    import { fly } from "svelte/transition";
 
     const { data }: PageProps = $props();
 
@@ -102,14 +105,14 @@
         {
             icon: iconCalendar,
             title: "Created Date",
-            description: "Timestamp when the branch record was created",
+            description: "Created timestamp",
             value: data.branch.created_date ?? "Not set",
             name: "created_date",
         },
         {
             icon: iconCalendarCheck,
             title: "Updated Date",
-            description: "Timestamp when the branch record was last updated",
+            description: "Updated timestamp",
             value: data.branch.updated_date ?? "Not set",
             name: "updated_date",
         },
@@ -136,33 +139,46 @@
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
     <div
+        transition:fly={{ duration: 20, y: 30, x: 10, easing: elasticInOut }}
         class={[
-            "h-[calc(100vh-1rem)] bg-white px-5 py-5 rounded-4xl",
+            "h-[calc(100vh-1rem)] bg-white px-3 py-5 rounded-4xl",
             toggleNavigation.togglesecondaryNavigation ? "w-4xl" : "w-full",
         ]}
     >
-        <div class="h-full">
+        <div class="h-full overflow-auto scrollbar-thin px-3 space-y-10">
             <!-- card header -->
-            <div></div>
+            <div>
+                <h1 class="text-2xl font-semibold capitalize">
+                    {data.branch.branch_name}
+                </h1>
+                <p class="text-lg">{data.branch.branch_email}</p>
+            </div>
 
-            <!-- card body -->
-            {#each branchData as branch, index (branch)}
-                <ProfileCard
-                    Icon={branch.icon}
-                    title={branch.title}
-                    description={branch.description}
-                    label={branch.title}
-                    value={branch.value}
-                    {index}
-                    length={branchData.length}
-                    openModal={() =>
-                        handleOpenUpdateModal(
-                            branch.name,
-                            branch.value,
-                            branch.title,
-                        )}
-                />
-            {/each}
+            <div class="space-y-2">
+                <!-- card body -->
+                {#each branchData as branch, index (branch)}
+                    <ProfileCard
+                        Icon={branch.icon}
+                        title={branch.title}
+                        description={branch.description}
+                        label={branch.title}
+                        value={branch.value}
+                        {index}
+                        length={branchData.length}
+                        openModal={() =>
+                            handleOpenUpdateModal(
+                                branch.name,
+                                branch.value,
+                                branch.title,
+                            )}
+                    />
+                {/each}
+            </div>
         </div>
     </div>
 </div>
+
+<!-- for the update modal here -->
+{#if toggleUpdateModal}
+    <UpdateProfileModal />
+{/if}

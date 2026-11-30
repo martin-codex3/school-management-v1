@@ -6,9 +6,9 @@
     import { toast } from "svelte-sonner";
     import type { ActionData } from "../../../../routes/$types";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
+    import { fly } from "svelte/transition";
 
     interface Props {
-        toggleModal: boolean;
         closeModal: () => void;
         name: string;
         label: string;
@@ -16,8 +16,7 @@
         form: ActionData;
     }
 
-    let { closeModal, toggleModal, name, label, fieldValue, form }: Props =
-        $props();
+    let { closeModal, name, label, fieldValue, form }: Props = $props();
 
     let isUpdatingProfile: boolean = $state(false);
     let errorTitle: string = $state("");
@@ -118,11 +117,9 @@
     class="fixed bg-black/20 backdrop-blur-sm flex items-center justify-center inset-0 z-100"
 >
     <div
+        in:fly={{ duration: 200, y: 30, x: 50 }}
         class={[
             "bg-white rounded-4xl border border-black/30 w-lg h-fit px-10 py-7 space-y-5",
-            toggleModal
-                ? "motion-preset-slide-down-sm motion-duration-200"
-                : "motion-translate-y-out-150 motion-duration-300",
         ]}
     >
         <!-- for the header -->
