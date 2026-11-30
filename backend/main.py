@@ -20,7 +20,7 @@ async def app_lifespan(app: FastAPI):
     await app_database_engine.dispose()
 
 
-app = FastAPI(
+base_app = FastAPI(
     lifespan=app_lifespan,
     version="v1",
     title="School Management System",
@@ -28,7 +28,7 @@ app = FastAPI(
 )
 
 # we will mount the static files here
-app.mount(
+base_app.mount(
     "/static", app=StaticFiles(directory="static/uploads/profiles"), name="static"
 )
 
@@ -47,7 +47,7 @@ api_router.include_router(
 )
 
 # this will be the main entry for thr global error
-app = Composition(
+composition = Composition(
     features=(
         Feature(
             name="api",
@@ -60,16 +60,18 @@ app = Composition(
         include_unhandled_error=True,
         include_validation_error=True,
     ),
-).build(FastAPI())
+)
 
 
 # for the cords here
 allowed_origins = ["http://localhost:5173"]
 
-app.add_middleware(
+base_app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
     allow_headers=["*"],
     allow_methods=["*"],
     allow_origins=[allowed_origins],
 )
+
+app = composition.build(base_app)

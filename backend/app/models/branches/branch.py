@@ -27,7 +27,10 @@ class Branch(Base):
     nationality: Mapped[str] = mapped_column(String(100))
     district: Mapped[str] = mapped_column(String(100))
     is_deleted: Mapped[bool] = mapped_column(default=False)
-    is_main_branch: Mapped[bool] = mapped_column(default=True)
+    is_main_branch: Mapped[str] = mapped_column(
+        String(100), nullable=True, default="Yes"
+    )
+    status: Mapped[str] = mapped_column(String(100), nullable=True, default="active")
     created_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
