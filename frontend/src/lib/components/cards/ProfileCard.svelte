@@ -4,16 +4,25 @@
 
     interface Props {
         Icon: Component;
-        value: string;
+        value: string | undefined | boolean | undefined;
         title: string;
         description: string;
         label: string;
         index: number;
+        length: number;
         openModal: () => void;
     }
 
-    const { Icon, value, title, description, label, index, openModal }: Props =
-        $props();
+    const {
+        Icon,
+        value,
+        title,
+        description,
+        label,
+        index,
+        openModal,
+        length,
+    }: Props = $props();
 
     const currentIndex = $derived(index + 1);
 </script>
@@ -34,7 +43,10 @@
 
 <!-- we will also have the card body -->
 
-{#snippet profileBody(title: string, value: string)}
+{#snippet profileBody(
+    title: string,
+    value: string | undefined | boolean | undefined,
+)}
     <div class="flex items-center gap-5">
         <div>
             <h2>{value}</h2>
@@ -59,7 +71,7 @@
             ? "rounded-tr-3xl rounded-tl-3xl rounded-bl-lg rounded-br-lg"
             : "rounded-lg",
 
-        currentIndex === 6 ? "rounded-bl-3xl rounded-br-3xl" : "",
+        currentIndex === length - 1 ? "rounded-bl-3xl rounded-br-3xl" : "",
     ]}
 >
     <!-- card header -->

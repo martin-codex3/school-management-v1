@@ -20,7 +20,7 @@
         icon: any;
         title: string;
         description: string;
-        value: string | undefined | object;
+        value: string | undefined | boolean | undefined;
         name: string;
     }
 
@@ -29,13 +29,6 @@
     let fieldValue: string | boolean | undefined | object = $state("");
 
     const branchData: Props[] = $derived([
-        {
-            icon: iconHash,
-            title: "Branch ID",
-            description: "Unique identifier for this branch",
-            value: data.branch.id ?? "Not set",
-            name: "id",
-        },
         {
             icon: iconBuilding,
             title: "Branch Name",
@@ -145,7 +138,7 @@
     <div
         class={[
             "h-[calc(100vh-1rem)] bg-white px-5 py-5 rounded-4xl",
-            toggleNavigation.togglesecondaryNavigation ? "w-3xl" : "w-full",
+            toggleNavigation.togglesecondaryNavigation ? "w-4xl" : "w-full",
         ]}
     >
         <div class="h-full">
@@ -153,8 +146,22 @@
             <div></div>
 
             <!-- card body -->
-            {#each as}
-
+            {#each branchData as branch, index (branch)}
+                <ProfileCard
+                    Icon={branch.icon}
+                    title={branch.title}
+                    description={branch.description}
+                    label={branch.title}
+                    value={branch.value}
+                    {index}
+                    length={branchData.length}
+                    openModal={() =>
+                        handleOpenUpdateModal(
+                            branch.name,
+                            branch.value,
+                            branch.title,
+                        )}
+                />
             {/each}
         </div>
     </div>
