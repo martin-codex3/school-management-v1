@@ -1,0 +1,38 @@
+import { error, redirect } from "@sveltejs/kit";
+import type { PageServerLoad } from "./$types";
+import { PUBLIC_BACKEND_API } from "$app/env/public"
+import type { BranchResponse } from "#lib/types/branches/branch.ts";
+
+export const load: PageServerLoad = async ({ params, locals, fetch }) => {
+    const current_user = locals.user;
+
+    if (!current_user) {
+        redirect(307, "/");
+    }
+
+    const access_token = locals.token;
+
+    // we will get the current id
+    const branch_id: string = params.id;
+
+    if (!branch_id) {
+        redirect(307, "/");
+    }
+
+    const response = await fetch(`${PUBLIC_BACKEND_API}/branches/${current_user.id}/branch/${branch_id}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${access_token}`
+        }
+    });
+
+    if (!response.ok) {
+        error(response.status, "Failed to fetch the branch")
+    }
+
+    const branch: BranchResponse = await response.json();
+
+
+    return { branch }
+}

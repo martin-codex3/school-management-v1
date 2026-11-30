@@ -10,6 +10,7 @@ export interface BranchResponse {
     nationality: string,
     district: string,
     is_main_branch: string,
+    status: string,
     created_date: string,
     updated_date: string
 }
