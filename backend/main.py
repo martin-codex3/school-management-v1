@@ -1,9 +1,9 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi_canon import Composition, Error, ErrorOptions, Feature
+from fastapi_canon import Composition, ErrorOptions, Feature
 
 from app.config.database.app_database import app_database_engine, database_init
 from app.routes.application_user.application_user_routes import appliication_user_router
@@ -32,25 +32,37 @@ app.mount(
     "/static", app=StaticFiles(directory="static/uploads/profiles"), name="static"
 )
 
+# we will group all the routes here
+api_router = APIRouter()
 
-app.include_router(
+api_router.include_router(
     router=auth_router, prefix="/api/authentication", tags=["Authentication"]
+)
+api_router.include_router(
+    router=appliication_user_router, prefix="/api/users", tags=["User"]
+)
+api_router.include_router(router=tenant_router, prefix="/api/tenants", tags=["Tenants"])
+api_router.include_router(
+    router=branch_router, prefix="/api/branches", tags=["Branches"]
 )
 
 # this will be the main entry for thr global error
 app = Composition(
     features=(
         Feature(
-            name="projects",
-            routers=[appliication_user_router, tenant_router, branch_router],
-        )
+            name="api",
+            routers=[api_router],
+        ),
     ),
-    errors=ErrorOptions(type_base="https://api.example.com/problems"),
+    errors=ErrorOptions(
+        type_base="https://api.example.com/problems",
+        include_http_exceptions=True,
+        include_unhandled_error=True,
+        include_validation_error=True,
+    ),
 ).build(FastAPI())
 
-app.include_router(router=appliication_user_router, prefix="/api/users", tags=["User"])
-app.include_router(router=tenant_router, prefix="/api/tenants", tags=["Tenants"])
-app.include_router(router=branch_router, prefix="/api/branches", tags=["Branches"])
+
 # for the cords here
 allowed_origins = ["http://localhost:5173"]
 

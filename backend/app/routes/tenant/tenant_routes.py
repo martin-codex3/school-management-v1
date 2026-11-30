@@ -1,6 +1,7 @@
+import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
@@ -14,7 +15,7 @@ tenant_router = APIRouter()
 
 
 @tenant_router.get(
-    "", status_code=status.HTTP_200_OK, response_model=TenantResponseSchema
+    "/", status_code=status.HTTP_200_OK, response_model=TenantResponseSchema
 )
 async def get_current_tenant(
     current_user: CurrentUser, session: Annotated[AsyncSession, Depends(app_session)]
@@ -32,17 +33,32 @@ async def get_current_tenant(
 
 
 @tenant_router.patch(
-    "", response_model=TenantResponseSchema, status_code=status.HTTP_200_OK
+    "/{user_id}", response_model=TenantResponseSchema, status_code=status.HTTP_200_OK
 )
 async def update_tenant_details(
+    user_id: uuid.UUID,
     current_user: CurrentUser,
     tenant_data: UpdateTenantSchema,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will use this to update the tenant details"""
+
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authorized to update the record",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
     tenant_to_update = await get_current_tenant(
         current_user=current_user, session=session
     )
+
+    if not tenant_to_update:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Tenant not found",
+        )
 
     tenant_data_dict = tenant_data.model_dump(exclude_unset=True)
 
