@@ -32,6 +32,7 @@
     import { format } from "date-fns";
     import { toast } from "svelte-sonner";
     import { goto } from "$app/navigation";
+    import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
 
     const { data }: PageProps = $props();
 
@@ -127,6 +128,9 @@
             goto(
                 `${"/dashboard/school-management/branch/manage-branches"}/${selectedBranch.original.id}`,
             );
+
+            // we will close the navigation here
+            toggleNavigation.togglesecondaryNavigation = true;
         }
     });
 </script>
