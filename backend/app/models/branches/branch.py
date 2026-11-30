@@ -28,7 +28,7 @@ class Branch(Base):
     district: Mapped[str] = mapped_column(String(100))
     is_deleted: Mapped[bool] = mapped_column(default=False)
     is_main_branch: Mapped[str] = mapped_column(
-        String(100), nullable=True, default="Yes"
+        String(100), nullable=True, default="yes"
     )
     status: Mapped[str] = mapped_column(String(100), nullable=True, default="active")
     created_date: Mapped[datetime] = mapped_column(

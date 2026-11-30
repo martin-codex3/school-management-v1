@@ -22,7 +22,8 @@ class CreateBranchSchema(BaseModel):
     city: str = Field(min_length=3, max_length=100)
     nationality: str = Field(min_length=5, max_length=100)
     district: str = Field(min_length=4, max_length=100)
-    is_main_branch: bool = Field(default=False)
+    is_main_branch: str = Field(default="yes")
+    status: str = Field(min_length=2, max_length=50)
 
 
 class UpdateBranchSchema(BaseModel):
@@ -37,7 +38,8 @@ class UpdateBranchSchema(BaseModel):
     city: str | None = Field(default=None, min_length=3, max_length=100)
     nationality: str | None = Field(default=None, min_length=5, max_length=100)
     district: str | None = Field(default=None, min_length=4, max_length=100)
-    is_main_branch: bool | None = Field(default=False)
+    is_main_branch: str | None = Field(default="yes")
+    status: str = Field(min_length=2, max_length=50)
 
 
 class BranchResponseSchema(BaseModel):
@@ -51,7 +53,7 @@ class BranchResponseSchema(BaseModel):
     city: str
     nationality: str
     district: str
-    is_main_branch: bool
+    is_main_branch: str
     created_date: datetime
     updated_date: datetime
 
