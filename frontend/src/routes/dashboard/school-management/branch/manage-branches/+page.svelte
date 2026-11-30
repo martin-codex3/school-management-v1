@@ -108,10 +108,12 @@
     });
 
     // for the selected row
-    let toggleSelectedRow: boolean = $state(false);
+    let selectedBranch = $derived(
+        table.getSelectedRowModel().rows.find((e) => e.getValue),
+    );
 
     $effect(() => {
-        console.log(table.getRow);
+        console.log(selectedBranch?.original);
     });
 </script>
 
@@ -185,7 +187,13 @@
                 <tbody>
                     {#each table.getRowModel().rows as rows (rows.id)}
                         <tr
-                            class="border-b border-b-gray-300 odd:bg-gray-100 even:bg-white"
+                            onclick={rows.getToggleSelectedHandler()}
+                            class={[
+                                "border-b border-b-gray-300  cursor-pointer",
+                                rows.getIsSelected()
+                                    ? "bg-green-50 text-green-950"
+                                    : "odd:bg-gray-100 even:bg-white",
+                            ]}
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
                                 <td class="p-4 py-4 text-start">

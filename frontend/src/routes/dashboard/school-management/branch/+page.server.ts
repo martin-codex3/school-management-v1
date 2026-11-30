@@ -14,16 +14,17 @@ export const actions: Actions = {
 
         const data = await request.formData();
 
-        const branch_name = data.get("branch_name");
-        const branch_email = data.get("branch_email");
-        const branch_phone = data.get("branch_phone");
-        const alternative_phone = data.get("alternative_phone");
-        const address_line_1 = data.get("address_line_1");
-        const address_line_2 = data.get("address_line_2");
-        const city = data.get("city");
-        const nationality = data.get("nationality");
-        const district = data.get("district");
-        const is_main_branch = data.get("is_main_branch");
+        const branch_name = data.get("branch_name") ?? "";
+        const branch_email = data.get("branch_email") ?? "";
+        const branch_phone = data.get("branch_phone") ?? "";
+        const alternative_phone = data.get("alternative_phone") ?? "";
+        const address_line_1 = data.get("address_line_1") ?? "";
+        const address_line_2 = data.get("address_line_2") ?? "";
+        const city = data.get("city") ?? "";
+        const nationality = data.get("nationality") ?? "";
+        const district = data.get("district") ?? "";
+        const is_main_branch = data.get("is_main_branch") ?? "";
+        const status = data.get("status") ?? "";
 
 
         const payload = {
@@ -36,7 +37,8 @@ export const actions: Actions = {
             "city": city,
             "nationality": nationality,
             "district": district,
-            "is_imain_branch": is_main_branch
+            "is_imain_branch": is_main_branch,
+            "status": status
         }
 
 

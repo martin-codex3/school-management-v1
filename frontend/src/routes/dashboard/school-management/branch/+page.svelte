@@ -190,6 +190,21 @@
                             </SelectInput>
                         </div>
 
+                        <div class="grid grid-cols-1 lg:grid-cols-1">
+                            <SelectInput
+                                id="Status"
+                                label="Branch status"
+                                placeholder=""
+                                fieldError={fieldErrors("#/status")?.detail}
+                                name="status"
+                            >
+                                <option value="">Select option</option>
+                                <option value="activate">active</option>
+                                <option value="pending">pending</option>
+                                <option value="in activate">in activate</option>
+                            </SelectInput>
+                        </div>
+
                         <StyledButton
                             isLoading={isSavingBranch}
                             label="Save Branch"
