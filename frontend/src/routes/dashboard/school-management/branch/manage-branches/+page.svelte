@@ -29,6 +29,7 @@
 
     import type { PageProps } from "./$types";
     import type { BranchResponse } from "#lib/types/branches/branch.ts";
+    import { format } from "date-fns";
 
     const { data }: PageProps = $props();
 
@@ -73,8 +74,20 @@
 
         {
             accessorKey: "created_date",
-            header: "Created date",
+            header: "Created",
             sortFn: "datetime",
+            cell: ({ cell, row }) => {
+                return format(row.original.created_date, "MM/dd/yyyyy");
+            },
+        },
+
+        {
+            accessorKey: "updated_date",
+            header: "Updated",
+            sortFn: "datetime",
+            cell: ({ cell, row }) => {
+                return format(row.original.updated_date, "MM/dd/yyyy");
+            },
         },
     ];
 
@@ -98,7 +111,7 @@
     let toggleSelectedRow: boolean = $state(false);
 
     $effect(() => {
-        console.log(table.atoms.rowSelection.get());
+        console.log(table.getRow);
     });
 </script>
 
@@ -165,9 +178,6 @@
                                     {/if}
                                 </th>
                             {/each}
-                            <th class="p-4 text-start">
-                                <IconFilter height="1.3em" class="shrink-0" />
-                            </th>
                         </tr>
                     {/each}
                 </thead>
@@ -182,20 +192,6 @@
                                     <FlexRender {cell} />
                                 </td>
                             {/each}
-
-                            <td class="p-4 py-4 text-start">
-                                <button
-                                    aria-label="Open options"
-                                    title="Options"
-                                    onclick={rows.getToggleSelectedHandler()}
-                                    class="flex items-center justify-center cursor-pointer hover:bg-purple-200 p-3 rounded-full transition duration-200"
-                                >
-                                    <IconDotsVertical
-                                        height="1em"
-                                        class="shrink-0"
-                                    />
-                                </button>
-                            </td>
                         </tr>
                     {/each}
                 </tbody>
