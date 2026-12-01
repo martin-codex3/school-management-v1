@@ -1,6 +1,6 @@
 <script lang="ts">
     import ProfileCard from "#lib/components/cards/ProfileCard.svelte";
-    import UpdateProfileModal from "#lib/components/modals/profile/UpdateProfileModal.svelte";
+    import UpdateBranchModal from "#lib/components/modals/branches/UpdateBranchModal.svelte";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
     import type { PageProps } from "./$types";
     import iconBuilding from "@iconify-svelte/tabler/building";
@@ -178,7 +178,7 @@
 
 <!-- for the update modal here -->
 {#if toggleUpdateModal}
-    <UpdateProfileModal
+    <UpdateBranchModal
         closeModal={handleCloseUpdateModal}
         label={fieldLabel}
         name={fieldName}

@@ -121,13 +121,13 @@
         in:fly={{ duration: 200, y: 30 }}
         out:fly={{ duration: 200, y: -30, easing: elasticInOut }}
         class={[
-            "bg-white rounded-4xl border border-black/30 w-lg h-fit px-10 py-7 space-y-5",
+            "bg-white rounded-4xl border border-black/30 w-md h-fit px-10 py-7 space-y-5",
         ]}
     >
         <!-- for the header -->
         <div class="flex items-center justify-between">
-            <h1 class="text-3xl first-letter:capitalize font-bold">
-                Update detail
+            <h1 class="text-2xl first-letter:capitalize font-bold">
+                Update profile
             </h1>
             <button
                 aria-label="close button"
