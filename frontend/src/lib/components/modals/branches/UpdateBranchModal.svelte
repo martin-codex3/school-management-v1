@@ -40,7 +40,7 @@
 
 {#snippet formInput()}
     <form
-        action="?/updateProfile"
+        action="?/updateBranch"
         method="POST"
         use:enhance={() => {
             isUpdatingProfile = true;
@@ -48,7 +48,6 @@
                 await update({
                     reset: false,
                     refreshAll: true,
-                    invalidateAll: true,
                 });
                 isUpdatingProfile = false;
 

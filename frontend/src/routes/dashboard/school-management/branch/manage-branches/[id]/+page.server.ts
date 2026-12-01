@@ -1,7 +1,8 @@
-import { error, redirect, type Actions } from "@sveltejs/kit";
+import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public"
 import type { BranchResponse } from "#lib/types/branches/branch.ts";
+import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 
 export const load: PageServerLoad = async ({ params, locals, fetch }) => {
     const current_user = locals.user;
@@ -38,7 +39,36 @@ export const load: PageServerLoad = async ({ params, locals, fetch }) => {
 }
 
 export const actions: Actions = {
-    updateBranch: async () => {
+    updateBranch: async ({ request, fetch, locals, params }) => {
+        const current_user = locals.user;
 
+        if (!current_user) { redirect(307, "/") }
+
+        const access_token = locals.token;
+
+        // we will get the branch id here 
+        const branch_id = params.id;
+
+        // we will get the form data here 
+        const data = await request.formData();
+
+        const payload = Object.fromEntries(data);
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/branches/${current_user.id}/${branch_id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+            body: JSON.stringify(payload)
+
+        });
+
+        if (!response.ok) {
+            const responseData: ValidationErrors = await response.json();
+            return fail(response.status, { problem: responseData });
+        }
+
+        return { success: true }
     }
 }
