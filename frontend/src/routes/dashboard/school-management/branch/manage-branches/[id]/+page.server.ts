@@ -54,7 +54,7 @@ export const actions: Actions = {
 
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/branches/${current_user.id}/${branch_id}`, {
+        const response = await fetch(`${PUBLIC_BACKEND_API}/branches/${current_user.id}/branch/${branch_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",

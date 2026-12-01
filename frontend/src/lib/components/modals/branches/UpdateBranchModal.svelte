@@ -34,7 +34,7 @@
 
     // for the returned form errors here
     const fieldError = $derived((field: string) => {
-        return form?.problem?.errors.find((e) => e.pointer === field);
+        return form?.problem?.errors?.find((e) => e.pointer === field);
     });
 </script>
 
