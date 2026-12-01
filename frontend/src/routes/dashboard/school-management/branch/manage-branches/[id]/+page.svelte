@@ -2,12 +2,10 @@
     import ProfileCard from "#lib/components/cards/ProfileCard.svelte";
     import UpdateProfileModal from "#lib/components/modals/profile/UpdateProfileModal.svelte";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
-    import { page } from "$app/state";
     import type { PageProps } from "./$types";
     import iconBuilding from "@iconify-svelte/tabler/building";
     import iconCalendar from "@iconify-svelte/tabler/calendar";
     import iconCalendarCheck from "@iconify-svelte/tabler/calendar-check";
-    import iconHash from "@iconify-svelte/tabler/hash";
     import iconMail from "@iconify-svelte/tabler/mail";
     import iconMapPin from "@iconify-svelte/tabler/map-pin";
     import iconPhone from "@iconify-svelte/tabler/phone";
@@ -17,7 +15,7 @@
     import { elasticInOut } from "svelte/easing";
     import { fly } from "svelte/transition";
 
-    const { data }: PageProps = $props();
+    const { data, form }: PageProps = $props();
 
     interface Props {
         icon: any;
@@ -180,5 +178,11 @@
 
 <!-- for the update modal here -->
 {#if toggleUpdateModal}
-    <UpdateProfileModal />
+    <UpdateProfileModal
+        closeModal={handleCloseUpdateModal}
+        label={fieldLabel}
+        name={fieldName}
+        fieldValue={`${fieldValue}`}
+        {form}
+    />
 {/if}

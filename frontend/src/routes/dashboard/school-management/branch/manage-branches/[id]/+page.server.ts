@@ -1,4 +1,4 @@
-import { error, redirect } from "@sveltejs/kit";
+import { error, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public"
 import type { BranchResponse } from "#lib/types/branches/branch.ts";
@@ -35,4 +35,10 @@ export const load: PageServerLoad = async ({ params, locals, fetch }) => {
 
 
     return { branch }
+}
+
+export const actions: Actions = {
+    updateBranch: async () => {
+
+    }
 }

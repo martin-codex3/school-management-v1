@@ -4,16 +4,17 @@
     import { enhance } from "$app/forms";
     import CloseIcon from "@iconify-svelte/material-symbols/close";
     import { toast } from "svelte-sonner";
-    import type { ActionData } from "../../../../routes/$types";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
     import { fly } from "svelte/transition";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
+    import { elasticInOut } from "svelte/easing";
 
     interface Props {
         closeModal: () => void;
         name: string;
         label: string;
         fieldValue: string;
-        form: ActionData;
+        form: FormProp | null;
     }
 
     let { closeModal, name, label, fieldValue, form }: Props = $props();
@@ -117,7 +118,8 @@
     class="fixed bg-black/20 backdrop-blur-sm flex items-center justify-center inset-0 z-100"
 >
     <div
-        in:fly={{ duration: 200, y: 30, x: 50 }}
+        in:fly={{ duration: 200, y: 30 }}
+        out:fly={{ duration: 200, y: -30, easing: elasticInOut }}
         class={[
             "bg-white rounded-4xl border border-black/30 w-lg h-fit px-10 py-7 space-y-5",
         ]}
