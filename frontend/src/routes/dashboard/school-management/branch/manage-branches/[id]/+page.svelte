@@ -17,6 +17,7 @@
     import IconTrash from "@iconify-svelte/tabler/trash";
     import { elasticInOut } from "svelte/easing";
     import { fly } from "svelte/transition";
+    import DeleteModal from "#lib/components/modals/deletes/DeleteModal.svelte";
 
     const { data, form }: PageProps = $props();
 
@@ -141,6 +142,13 @@
     const isMainBranch = $derived(
         branchData.find((e) => e.name == "is_main_branch"),
     );
+
+    // for deleting the branch here
+    let toggleDeleteModal: boolean = $state(false);
+
+    const handleToggleDeleteModal = () => {
+        toggleDeleteModal = !toggleDeleteModal;
+    };
 </script>
 
 <div class="relative h-screen overflow-hidden flex items-center justify-center">
@@ -169,7 +177,7 @@
                                 : "bg-orange-100 text-orange-800 w-fit rounded-full px-5 py-2",
                         ]}
                     >
-                        <h1 class="text-sm font-semibold">
+                        <h1 class="">
                             {#if isMainBranch?.value === "yes"}
                                 is main branch
                             {:else}
@@ -183,7 +191,8 @@
                             <button
                                 aria-label="Delete Button"
                                 title="Delete Branch"
-                                class="flex items-center text-sm font-semibold justify-center gap-2 bg-red-100 rounded-full p-2 text-red-800 cursor-pointer"
+                                onclick={handleToggleDeleteModal}
+                                class="flex items-center justify-center gap-2 bg-red-700 rounded-full p-2 text-red-100 cursor-pointer"
                             >
                                 <IconTrash height="1.5em" class="shrink-0" />
                                 <span>Delete branch</span>
@@ -229,3 +238,6 @@
 {/if}
 
 <!-- for opening the delete and archive options -->
+{#if toggleDeleteModal}
+    <DeleteModal />
+{/if}
