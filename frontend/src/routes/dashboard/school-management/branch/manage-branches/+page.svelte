@@ -128,9 +128,6 @@
             goto(
                 `${"/dashboard/school-management/branch/manage-branches"}/${selectedBranch.original.id}`,
             );
-
-            // we will close the navigation here
-            toggleNavigation.togglesecondaryNavigation = true;
         }
     });
 </script>

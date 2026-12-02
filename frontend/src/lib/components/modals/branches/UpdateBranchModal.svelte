@@ -8,6 +8,8 @@
     import { fly } from "svelte/transition";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
     import { elasticInOut } from "svelte/easing";
+    import SelectInput from "#lib/components/inputs/SelectInput.svelte";
+    import { getCountryDataList } from "countries-list";
 
     interface Props {
         closeModal: () => void;
@@ -92,6 +94,19 @@
                     valueError={fieldError(`#/${name}`)?.detail}
                     value={fieldValue}
                 />
+            {:else if name === "nationality"}
+                <SelectInput
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    fieldError={fieldError(`#/${name}`)?.detail}
+                >
+                    <option value="">Select option</option>
+                    {#each getCountryDataList() as countries (countries.name)}
+                        <option value={countries.name}>{countries.name}</option>
+                    {/each}
+                </SelectInput>
             {:else}
                 <TextInput
                     type="text"

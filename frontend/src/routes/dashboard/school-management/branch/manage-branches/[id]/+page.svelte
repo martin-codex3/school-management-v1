@@ -12,6 +12,7 @@
     import iconPhoneCall from "@iconify-svelte/tabler/phone-call";
     import iconStar from "@iconify-svelte/tabler/star";
     import iconWorld from "@iconify-svelte/tabler/world";
+    import { format, formatRFC7231 } from "date-fns";
     import { elasticInOut } from "svelte/easing";
     import { fly } from "svelte/transition";
 
@@ -40,42 +41,42 @@
         {
             icon: iconMail,
             title: "Branch Email",
-            description: "Primary email address for inquiries",
+            description: "Primary email address",
             value: data.branch.branch_email,
             name: "branch_email",
         },
         {
             icon: iconPhone,
             title: "Branch Phone",
-            description: "Primary telephone contact",
+            description: "Primary telephone",
             value: data.branch.branch_phone ?? "Not set",
             name: "branch_phone",
         },
         {
             icon: iconPhoneCall,
             title: "Alternative Phone",
-            description: "Secondary or backup telephone contact",
+            description: "Secondary telephone contact",
             value: data.branch.alternative_phone ?? "Not set",
             name: "alternative_phone",
         },
         {
             icon: iconMapPin,
             title: "Address Line 1",
-            description: "Primary street or area address",
+            description: "Area address",
             value: data.branch.address_line_1 ?? "Not set",
             name: "address_line_1",
         },
         {
             icon: iconMapPin,
             title: "Address Line 2",
-            description: "Additional address or landmark details",
+            description: "Additional address",
             value: data.branch.address_line_2 ?? "Not set",
             name: "address_line_2",
         },
         {
             icon: iconMapPin,
             title: "City",
-            description: "City or town where the branch operates",
+            description: "City or town",
             value: data.branch.city ?? "Not set",
             name: "city",
         },
@@ -96,7 +97,7 @@
         {
             icon: iconStar,
             title: "Main Branch",
-            description: "Whether this location is the main branch",
+            description: "The main branch",
             value: data.branch.is_main_branch ?? "Not set",
             name: "is_main_branch",
         },
@@ -104,14 +105,14 @@
             icon: iconCalendar,
             title: "Created Date",
             description: "Created timestamp",
-            value: data.branch.created_date ?? "Not set",
+            value: formatRFC7231(data.branch.created_date) ?? "Not set",
             name: "created_date",
         },
         {
             icon: iconCalendarCheck,
             title: "Updated Date",
             description: "Updated timestamp",
-            value: data.branch.updated_date ?? "Not set",
+            value: formatRFC7231(data.branch.updated_date) ?? "Not set",
             name: "updated_date",
         },
     ]);
@@ -133,6 +134,11 @@
     const handleCloseUpdateModal = () => {
         toggleUpdateModal = false;
     };
+
+    // we will reformatt the dates here
+    const isMainBranch = $derived(
+        branchData.find((e) => e.name == "is_main_branch"),
+    );
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
@@ -145,11 +151,29 @@
     >
         <div class="h-full overflow-auto scrollbar-thin px-3 space-y-10">
             <!-- card header -->
-            <div>
-                <h1 class="text-2xl font-semibold capitalize">
-                    {data.branch.branch_name}
-                </h1>
-                <p class="text-lg">{data.branch.branch_email}</p>
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-semibold capitalize">
+                        {data.branch.branch_name}
+                    </h1>
+                    <p class="text-lg">{data.branch.branch_email}</p>
+                </div>
+
+                <div
+                    class={[
+                        isMainBranch?.value === "yes"
+                            ? "bg-green-100 text-green-800 w-fit rounded-full px-5 py-2"
+                            : "bg-orange-600",
+                    ]}
+                >
+                    <h1>
+                        {#if isMainBranch?.value === "yes"}
+                            <h1>is main branch</h1>
+                        {:else}
+                            <h1>Not main branch</h1>
+                        {/if}
+                    </h1>
+                </div>
             </div>
 
             <div class="space-y-2">
