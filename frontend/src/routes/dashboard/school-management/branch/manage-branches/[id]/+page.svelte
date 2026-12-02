@@ -156,7 +156,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h1 class="text-2xl font-semibold capitalize">
-                        {data.branch.branch_name}
+                        {`${data.branch.branch_name.slice(0, 10)}...`}
                     </h1>
                     <p class="text-lg">{data.branch.branch_email}</p>
                 </div>
@@ -182,9 +182,11 @@
                         <form action="">
                             <button
                                 aria-label="Delete Button"
-                                class="flex items-center justify-center"
+                                title="Delete Branch"
+                                class="flex items-center text-sm font-semibold justify-center gap-2 bg-red-100 rounded-full p-2 text-red-800 cursor-pointer"
                             >
                                 <IconTrash height="1.5em" class="shrink-0" />
+                                <span>Delete branch</span>
                             </button>
                         </form>
                     </div>

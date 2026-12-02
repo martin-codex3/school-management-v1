@@ -107,6 +107,18 @@
                         <option value={countries.name}>{countries.name}</option>
                     {/each}
                 </SelectInput>
+            {:else if name === "is_main_branch"}
+                <SelectInput
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    fieldError={fieldError(`#/${name}`)?.detail}
+                >
+                    <option value="">Select option</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                </SelectInput>
             {:else}
                 <TextInput
                     type="text"

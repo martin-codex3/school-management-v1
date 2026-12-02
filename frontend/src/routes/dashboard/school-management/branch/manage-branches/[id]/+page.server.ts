@@ -71,5 +71,16 @@ export const actions: Actions = {
 
 
         return { success: true }
+    },
+
+    deleteBranch: async ({ locals, request, fetch, params }) => {
+        const current_user = locals.user;
+
+        if (!current_user) { redirect(307, "/") }
+
+        const access_token = locals.token;
+
+        // we will get the branch id here 
+        const branch_id = params.id;
     }
 }
