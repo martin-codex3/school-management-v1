@@ -53,14 +53,16 @@
         </div>
 
         <div>
-            <button
-                aria-label="for opening the modal"
-                {title}
-                onclick={openModal}
-                class="flex items-center justify-center p-2 rounded-full hover:bg-purple-200 hover:text-purple-950 cursor-pointer transition duration-300"
-            >
-                <EditIcon height="1.5em" />
-            </button>
+            {#if !(title === "Created Date" || title === "Updated Date")}
+                <button
+                    aria-label="for opening the modal"
+                    {title}
+                    onclick={openModal}
+                    class="flex items-center justify-center p-2 rounded-full hover:bg-purple-200 hover:text-purple-950 cursor-pointer transition duration-300"
+                >
+                    <EditIcon height="1.5em" />
+                </button>
+            {/if}
         </div>
     </div>
 {/snippet}

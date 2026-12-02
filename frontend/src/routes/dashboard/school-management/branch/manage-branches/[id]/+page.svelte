@@ -1,4 +1,5 @@
 <script lang="ts">
+    import BranchDetailsCard from "#lib/components/cards/BranchDetailsCard.svelte";
     import ProfileCard from "#lib/components/cards/ProfileCard.svelte";
     import UpdateBranchModal from "#lib/components/modals/branches/UpdateBranchModal.svelte";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
@@ -13,6 +14,7 @@
     import iconStar from "@iconify-svelte/tabler/star";
     import iconWorld from "@iconify-svelte/tabler/world";
     import { format, formatRFC7231 } from "date-fns";
+    import IconTrash from "@iconify-svelte/tabler/trash";
     import { elasticInOut } from "svelte/easing";
     import { fly } from "svelte/transition";
 
@@ -141,7 +143,7 @@
     );
 </script>
 
-<div class="h-screen overflow-hidden flex items-center justify-center">
+<div class="relative h-screen overflow-hidden flex items-center justify-center">
     <div
         transition:fly={{ duration: 20, y: 30, x: 10, easing: elasticInOut }}
         class={[
@@ -159,27 +161,40 @@
                     <p class="text-lg">{data.branch.branch_email}</p>
                 </div>
 
-                <div
-                    class={[
-                        isMainBranch?.value === "yes"
-                            ? "bg-green-100 text-green-800 w-fit rounded-full px-5 py-2"
-                            : "bg-orange-100 text-orange-800 w-fit rounded-full px-5 py-2",
-                    ]}
-                >
-                    <h1 class="text-sm font-semibold">
-                        {#if isMainBranch?.value === "yes"}
-                            is main branch
-                        {:else}
-                            Not main branch
-                        {/if}
-                    </h1>
+                <div class="flex items-center gap-5">
+                    <div
+                        class={[
+                            isMainBranch?.value === "yes"
+                                ? "bg-green-100 text-green-800 w-fit rounded-full px-5 py-2"
+                                : "bg-orange-100 text-orange-800 w-fit rounded-full px-5 py-2",
+                        ]}
+                    >
+                        <h1 class="text-sm font-semibold">
+                            {#if isMainBranch?.value === "yes"}
+                                is main branch
+                            {:else}
+                                Not main branch
+                            {/if}
+                        </h1>
+                    </div>
+
+                    <div>
+                        <form action="">
+                            <button
+                                aria-label="Delete Button"
+                                class="flex items-center justify-center"
+                            >
+                                <IconTrash height="1.5em" class="shrink-0" />
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
 
             <div class="space-y-2">
                 <!-- card body -->
                 {#each branchData as branch, index (branch)}
-                    <ProfileCard
+                    <BranchDetailsCard
                         Icon={branch.icon}
                         title={branch.title}
                         description={branch.description}
@@ -210,3 +225,5 @@
         {form}
     />
 {/if}
+
+<!-- for opening the delete and archive options -->
