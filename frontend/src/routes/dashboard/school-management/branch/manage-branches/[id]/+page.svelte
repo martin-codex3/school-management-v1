@@ -145,9 +145,14 @@
 
     // for deleting the branch here
     let toggleDeleteModal: boolean = $state(false);
+    let isDeletingBranch: boolean = $state(false);
 
     const handleToggleDeleteModal = () => {
-        toggleDeleteModal = !toggleDeleteModal;
+        toggleDeleteModal = true;
+    };
+
+    const handleCloseDeleteModal = () => {
+        toggleDeleteModal = false;
     };
 </script>
 
@@ -239,5 +244,8 @@
 
 <!-- for opening the delete and archive options -->
 {#if toggleDeleteModal}
-    <DeleteModal />
+    <DeleteModal
+        closeModal={handleCloseDeleteModal}
+        isLoading={isDeletingBranch}
+    />
 {/if}
