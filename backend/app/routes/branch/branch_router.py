@@ -54,6 +54,19 @@ async def create_branch(
             detail="Branch email already registered",
         )
 
+    # we will check if there is already a main branch
+    statement = await session.execute(
+        select(Branch).where(Branch.is_main_branch == "yes")
+    )
+
+    is_main_branch = statement.scalars().first()
+
+    if is_main_branch is not None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Main branch already assigned",
+        )
+
     # we will fetch the tenant based on the user
     statement = await session.execute(
         select(Tenant)
@@ -149,7 +162,11 @@ async def get_branches_by_tenant(
     return branches
 
 
-@branch_router.patch("/{user_id}/branch/{branch_id}")
+@branch_router.patch(
+    "/{user_id}/branch/{branch_id}",
+    status_code=status.HTTP_200_OK,
+    response_model=BranchResponseSchema,
+)
 async def update_branch(
     user_id: uuid.UUID,
     branch_id: uuid.UUID,
@@ -183,3 +200,9 @@ async def update_branch(
     # we will load the data inside the model here
     for keys, values in branch_data_dict.items():
         setattr(branch, keys, values)
+
+    session.add(branch)
+    await session.commit()
+    await session.refresh(branch)
+
+    return branch

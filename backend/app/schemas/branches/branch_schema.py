@@ -39,7 +39,7 @@ class UpdateBranchSchema(BaseModel):
     nationality: str | None = Field(default=None, min_length=5, max_length=100)
     district: str | None = Field(default=None, min_length=4, max_length=100)
     is_main_branch: str | None = Field(default="yes")
-    status: str = Field(min_length=2, max_length=50)
+    status: str | None = Field(default=None, min_length=2, max_length=50)
 
 
 class BranchResponseSchema(BaseModel):
