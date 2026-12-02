@@ -82,5 +82,7 @@ export const actions: Actions = {
 
         // we will get the branch id here 
         const branch_id = params.id;
+
+        console.log(branch_id)
     }
 }
