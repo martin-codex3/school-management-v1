@@ -75,7 +75,7 @@ async def create_branch(
 
 
 @branch_router.get(
-    "/{user_id}/branch/${branch_id}",
+    "/{user_id}/branch/{branch_id}",
     response_model=BranchResponseSchema,
     status_code=status.HTTP_200_OK,
 )
@@ -149,14 +149,12 @@ async def get_branches_by_tenant(
     return branches
 
 
-@branch_router.patch(
-    "/{user_id}/branch/${branch_id}", response_model=BranchResponseSchema
-)
+@branch_router.patch("/{user_id}/branch/{branch_id}")
 async def update_branch(
     user_id: uuid.UUID,
     branch_id: uuid.UUID,
-    current_user: CurrentUser,
     branch_data: UpdateBranchSchema,
+    current_user: CurrentUser,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will be used to update the branch"""
@@ -168,23 +166,20 @@ async def update_branch(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will fetch the branch based on the tenant
     statement = await session.execute(select(Branch).where(Branch.id == branch_id))
 
     branch = statement.scalars().first()
 
-    if not branch:
+    if branch is None:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Branch with that id not found",
+            status_code=status.HTTP_404_NOT_FOUND, detail="Branch not found"
         )
 
+    # get the payload here
     branch_data_dict = branch_data.model_dump(exclude_unset=True)
     branch_data_dict["updated_date"] = datetime.now(UTC)
 
+    # we will load the data inside the model here
     for keys, values in branch_data_dict.items():
         setattr(branch, keys, values)
-
-    session.add(branch)
-    await session.commit()
-    await session.refresh(branch)
-    return branch
