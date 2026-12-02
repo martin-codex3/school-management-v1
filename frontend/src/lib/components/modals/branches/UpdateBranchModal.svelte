@@ -133,7 +133,7 @@
 >
     <div
         in:fly={{ duration: 200, y: 30 }}
-        out:fly={{ duration: 200, y: -30, easing: elasticInOut }}
+        out:fly={{ duration: 200, y: -30 }}
         class={[
             "bg-white rounded-4xl border border-black/30 w-md h-fit px-10 py-7 space-y-5",
         ]}

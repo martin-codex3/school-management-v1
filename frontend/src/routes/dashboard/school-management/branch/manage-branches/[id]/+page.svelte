@@ -163,14 +163,14 @@
                     class={[
                         isMainBranch?.value === "yes"
                             ? "bg-green-100 text-green-800 w-fit rounded-full px-5 py-2"
-                            : "bg-orange-600",
+                            : "bg-orange-100 text-orange-800 w-fit rounded-full px-5 py-2",
                     ]}
                 >
-                    <h1>
+                    <h1 class="text-sm font-semibold">
                         {#if isMainBranch?.value === "yes"}
-                            <h1>is main branch</h1>
+                            is main branch
                         {:else}
-                            <h1>Not main branch</h1>
+                            Not main branch
                         {/if}
                     </h1>
                 </div>
