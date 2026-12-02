@@ -64,7 +64,7 @@ async def create_branch(
     if is_main_branch is not None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Main branch already assigned",
+            detail="Main branch already registered",
         )
 
     # we will fetch the tenant based on the user
@@ -206,3 +206,35 @@ async def update_branch(
     await session.refresh(branch)
 
     return branch
+
+
+# for deleting the branch here
+@branch_router.delete(
+    "/{user_id}/branch/{branch_id}", status_code=status.HTTP_204_NO_CONTENT
+)
+async def delete_branch(
+    user_id: uuid.UUID,
+    branch_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will delete the branch"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authorized to perform the action",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # we will get the branch we want to delete
+    statement = await session.execute(select(Branch).where(Branch.id == branch_id))
+
+    branch = statement.scalars().first()
+
+    if not branch:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Branch with that id not found",
+        )
+
+    await session.delete(branch)
