@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi_canon import Composition, ErrorOptions, Feature
 
 from app.config.database.app_database import app_database_engine, database_init
+from app.routes.academic_years.academic_year_router import academic_years_router
 from app.routes.application_user.application_user_routes import appliication_user_router
 from app.routes.auth.auth_router import auth_router
 from app.routes.branch.branch_router import branch_router
@@ -44,6 +45,9 @@ api_router.include_router(
 api_router.include_router(router=tenant_router, prefix="/api/tenants", tags=["Tenants"])
 api_router.include_router(
     router=branch_router, prefix="/api/branches", tags=["Branches"]
+)
+api_router.include_router(
+    router=academic_years_router, prefix="/api/academic-years", tags=["Academic Years"]
 )
 
 # this will be the main entry for thr global error
