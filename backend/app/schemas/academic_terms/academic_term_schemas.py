@@ -16,7 +16,7 @@ class CreateAcademicTermSchema(BaseModel):
     updated_date: datetime = Field(default=lambda: datetime.now(UTC))
 
 
-class UpdateAcademicYearSchema(BaseModel):
+class UpdateAcademicTermSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     name: str | None = Field(default=None, min_length=2, max_length=100)
     sequence: str | None = Field(default=None, min_length=1, max_length=20)
@@ -28,7 +28,7 @@ class UpdateAcademicYearSchema(BaseModel):
     updated_date: datetime | None = Field(default=lambda: datetime.now(UTC))
 
 
-class AcademicYearResponseSchema(BaseModel):
+class AcademicTermResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     name: str
