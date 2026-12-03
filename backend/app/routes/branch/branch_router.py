@@ -238,3 +238,4 @@ async def delete_branch(
         )
 
     await session.delete(branch)
+    await session.commit()
