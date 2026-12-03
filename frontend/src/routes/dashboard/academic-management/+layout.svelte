@@ -49,6 +49,18 @@
             label: "Academic years",
             to: "/dashboard/academic-management/academic-years",
             icon: CalendarStatsIcon,
+            extraLinks: [
+                {
+                    label: "Create academic year",
+                    to: "/create-academic-year",
+                    icon: BookIcon,
+                },
+                {
+                    label: "Deleted academic year",
+                    to: "/deleted-academic-years",
+                    icon: BookIcon,
+                },
+            ],
         },
         {
             label: "Academic terms",
