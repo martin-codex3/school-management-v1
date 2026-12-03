@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
-    from app.models.tenant_user.tenant_user import TenantUser
+    from app.models.tenant.tenant import Tenant
 
 
 class AcademicYear(Base):
@@ -32,5 +32,5 @@ class AcademicYear(Base):
     updated_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
-    tenant_user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenant_users.id"))
-    tenant_user: Mapped[TenantUser] = relationship(back_populates="academic_years")
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    tenant: Mapped[Tenant] = relationship(back_populates="academic_years")
