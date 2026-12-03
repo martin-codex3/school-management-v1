@@ -5,14 +5,29 @@
     import LoadingSvg from "@iconify-svelte/svg-spinners/180-ring";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
+    import { goto } from "$app/navigation";
 
     interface Props {
         closeModal: () => void;
+        form: FormProp | null;
     }
 
-    let { closeModal }: Props = $props();
+    let { closeModal, form }: Props = $props();
 
     let isDeletingBranch: boolean = $state(false);
+
+    let errorText: string = $state("");
+
+    $effect(() => {
+        if (form?.problem?.detail) {
+            errorText = form?.problem.detail;
+        }
+
+        if (form?.problem?.title) {
+            errorText = form?.problem.title;
+        }
+    });
 </script>
 
 <div
@@ -58,15 +73,15 @@
                             isDeletingBranch = false;
 
                             if (result.type === "error") {
-                                toast.error("Error mate");
+                                toast.error(errorText);
                             }
 
                             if (result.type === "failure") {
-                                toast.error("Error in failure mate");
+                                toast.error(errorText);
                             }
 
                             if (result.type === "success") {
-                                toast.success("Success mate");
+                                toast.success("Branch deleted successfully!");
                             }
                         };
                     }}

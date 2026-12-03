@@ -83,6 +83,23 @@ export const actions: Actions = {
         // we will get the branch id here 
         const branch_id = params.id;
 
-        console.log(branch_id)
+        const response = await fetch(`${PUBLIC_BACKEND_API}/branches/${current_user.id}/branch/${branch_id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+        });
+
+        if (!response.ok) {
+            const responseData: ValidationErrors = await response.json();
+            return fail(response.status, { problem: responseData });
+        }
+
+        if (response.ok) {
+            redirect(303, "/dashboard/school-management/branch/manage-branches")
+        }
+
+        return { success: true }
     }
 }

@@ -241,5 +241,5 @@
 
 <!-- for opening the delete and archive options -->
 {#if toggleDeleteModal}
-    <DeleteModal closeModal={handleCloseDeleteModal} />
+    <DeleteModal closeModal={handleCloseDeleteModal} {form} />
 {/if}
