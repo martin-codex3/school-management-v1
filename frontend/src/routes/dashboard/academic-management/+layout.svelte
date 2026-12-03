@@ -47,12 +47,12 @@
     let academicManagementLinks: Props[] = [
         {
             label: "Academic years",
-            to: "/dashboard/academic-management/academic-years",
+            to: "/dashboard/academic-management",
             icon: CalendarStatsIcon,
             extraLinks: [
                 {
                     label: "Create academic year",
-                    to: "/create-academic-year",
+                    to: "/dashboard/academic-management/create-academic-year",
                     icon: BookIcon,
                 },
                 {
