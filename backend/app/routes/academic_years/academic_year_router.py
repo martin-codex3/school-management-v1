@@ -43,4 +43,10 @@ async def get_all_academic_years(
             detail="Tenant not found",
         )
 
-    statement = await session.execute(select(AcademicYear))
+    statement = await session.execute(
+        select(AcademicYear).where(AcademicYear.tenant_id == tenant.id)
+    )
+
+    academic_years = statement.scalars().all()
+
+    return academic_years
