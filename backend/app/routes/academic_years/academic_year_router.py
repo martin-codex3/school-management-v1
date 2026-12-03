@@ -1,4 +1,5 @@
 import uuid
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -60,7 +61,11 @@ async def get_all_academic_years(
     return academic_years
 
 
-@academic_years_router.post("/{user_id}")
+@academic_years_router.post(
+    "/{user_id}",
+    status_code=status.HTTP_201_CREATED,
+    response_model=AcademicYearResponseSchema,
+)
 async def create_academic_year(
     user_id: uuid.UUID,
     current_user: CurrentUser,
@@ -74,6 +79,18 @@ async def create_academic_year(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    statement = await session.execute(
+        select(AcademicYear).where(AcademicYear.name == academic_year_data.name)
+    )
+
+    academic_year = statement.scalars().first()
+
+    if academic_year is not None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Academic year with that name already created",
         )
 
     # we will create an academic branch to the specific tenant here
@@ -90,3 +107,14 @@ async def create_academic_year(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Tenant not found",
         )
+
+    academic_year_data_dict = academic_year_data.model_dump()
+
+    new_academic_year = AcademicYear(**academic_year_data_dict)
+    new_academic_year.tenant_id = tenant.id
+    new_academic_year.created_date = datetime.now(UTC)
+
+    session.add(new_academic_year)
+    await session.commit()
+    await session.refresh(new_academic_year)
+    return new_academic_year

@@ -28,7 +28,7 @@ class UpdateAcademicYearSchema(BaseModel):
 
 class AcademicYearResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
-    id: str
+    id: uuid.UUID
     name: str
     start_date: datetime
     end_date: datetime
