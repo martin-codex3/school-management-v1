@@ -118,3 +118,22 @@ async def create_academic_year(
     await session.commit()
     await session.refresh(new_academic_year)
     return new_academic_year
+
+
+# we will attempt to get a single academic year
+@academic_years_router.get(
+    "/{user_id}/academic-years/{academic_year_id}",
+    response_model=AcademicYearResponseSchema,
+)
+async def get_single_academic_year(
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get a single academic year"""
+
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Academic year not found",
+        )
