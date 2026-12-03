@@ -19,7 +19,9 @@ academic_terms_router = APIRouter()
 
 
 @academic_terms_router.post(
-    "/{user_id}/academic-term/{academic_year_id}", status_code=status.HTTP_201_CREATED
+    "/{user_id}/academic-term/{academic_year_id}",
+    status_code=status.HTTP_201_CREATED,
+    response_model=AcademicTermResponseSchema,
 )
 async def crate_academic_term(
     user_id: uuid.UUID,
@@ -36,7 +38,17 @@ async def crate_academic_term(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # we will get current tenant based on the logged in user
+    # we will check for duplicates
+    statement = await session.execute(select(AcademicYear))
+
+    academic_year = statement.scalars().first()
+
+    if academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="That academic term already created",
+        )
+
     statement = await session.execute(
         select(AcademicYear).where(AcademicYear.id == academic_year_id)
     )
@@ -52,6 +64,8 @@ async def crate_academic_term(
     # we will transform the payload here
     academic_term_dict = academic_term_data.model_dump()
     new_academic_term = AcademicTerm(**academic_term_dict)
+    new_academic_term.academic_year = academic_year
+    new_academic_term.created_date = datetime.now(UTC)
     # we will assign the tenant_id and the dates here
     session.add(new_academic_term)
     await session.commit()
