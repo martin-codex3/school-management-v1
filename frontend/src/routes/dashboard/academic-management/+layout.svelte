@@ -1,12 +1,15 @@
 <script lang="ts">
     import ClosePanelIcon from "@iconify-svelte/tabler/layout-sidebar-left-collapse";
-    import BuildingIcon from "@iconify-svelte/tabler/building";
-    import SitemapIcon from "@iconify-svelte/tabler/sitemap";
-    import HierarchyIcon from "@iconify-svelte/tabler/hierarchy";
-    import UsersIcon from "@iconify-svelte/tabler/users";
-    import ShieldCheckIcon from "@iconify-svelte/tabler/shield-check";
-    import SettingsIcon from "@iconify-svelte/tabler/settings";
     import ChevronRightIcon from "@iconify-svelte/tabler/chevron-right";
+
+    import CalendarStatsIcon from "@iconify-svelte/tabler/calendar-stats";
+    import CalendarTimeIcon from "@iconify-svelte/tabler/calendar-time";
+    import CalendarEventIcon from "@iconify-svelte/tabler/calendar-event";
+    import SchoolIcon from "@iconify-svelte/tabler/school";
+    import StairsUpIcon from "@iconify-svelte/tabler/stairs-up";
+    import BookIcon from "@iconify-svelte/tabler/book";
+    import ChalkboardIcon from "@iconify-svelte/tabler/chalkboard";
+
     import { page } from "$app/state";
     import { fly, slide } from "svelte/transition";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
@@ -41,49 +44,41 @@
             !toggleNavigation.togglesecondaryNavigation;
     };
 
-    let SchoolManagementLinks: Props[] = [
+    let academicManagementLinks: Props[] = [
         {
-            label: "School Profile",
-            to: "/dashboard/school-management",
-            icon: BuildingIcon,
+            label: "Academic years",
+            to: "/dashboard/academic-management/academic-years",
+            icon: CalendarStatsIcon,
         },
         {
-            label: "Branches",
-            to: "/dashboard/school-management/branch",
-            icon: SitemapIcon,
-            extraLinks: [
-                {
-                    label: "Create branch",
-                    to: `${BRANCH_PATH}`,
-                    icon: BuildingIcon,
-                },
-
-                {
-                    label: "Manage branches",
-                    to: `${BRANCH_PATH}/manage-branches`,
-                    icon: BuildingIcon,
-                },
-            ],
+            label: "Academic terms",
+            to: "/dashboard/academic-management/academic-terms",
+            icon: CalendarTimeIcon,
         },
         {
-            label: "Departments",
-            to: "/dashboard/school-management/departments",
-            icon: HierarchyIcon,
+            label: "Academic calendar",
+            to: "/dashboard/academic-management/academic-calendar",
+            icon: CalendarEventIcon,
         },
         {
-            label: "Users",
-            to: "/dashboard/school-management/users",
-            icon: UsersIcon,
+            label: "Educational levels",
+            to: "/dashboard/academic-management/educational-levels",
+            icon: SchoolIcon,
         },
         {
-            label: "Roles & Permissions",
-            to: "/dashboard/school-management/roles-permissions",
-            icon: ShieldCheckIcon,
+            label: "Grade levels",
+            to: "/dashboard/academic-management/grade-levels",
+            icon: StairsUpIcon,
         },
         {
-            label: "School Settings",
-            to: "/dashboard/school-management/school-settings",
-            icon: SettingsIcon,
+            label: "Subject management",
+            to: "/dashboard/academic-management/subject-management",
+            icon: BookIcon,
+        },
+        {
+            label: "Class management",
+            to: "/dashboard/academic-management/class-management",
+            icon: ChalkboardIcon,
         },
     ];
 </script>
@@ -117,7 +112,7 @@
         <div class="h-full overflow-auto scrollbar-thin">
             <div>
                 <ul class="space-y-3">
-                    {#each SchoolManagementLinks as link (link.label)}
+                    {#each academicManagementLinks as link (link.label)}
                         <li>
                             {#if link.extraLinks}
                                 <a
@@ -126,9 +121,7 @@
                                     onclick={() => (toggleLink = true)}
                                     class={[
                                         "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
-                                        page.url.pathname.startsWith(
-                                            `${link.to}`,
-                                        )
+                                        page.url.pathname === link.to
                                             ? "bg-purple-300 text-purple-950"
                                             : "",
                                     ]}
