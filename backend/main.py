@@ -6,6 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi_canon import Composition, ErrorOptions, Feature
 
 from app.config.database.app_database import app_database_engine, database_init
+from app.routes.academic_terms.academic_term import academic_terms_router
 from app.routes.academic_years.academic_year_router import academic_years_router
 from app.routes.application_user.application_user_routes import appliication_user_router
 from app.routes.auth.auth_router import auth_router
@@ -49,7 +50,9 @@ api_router.include_router(
 api_router.include_router(
     router=academic_years_router, prefix="/api/academic-years", tags=["Academic Years"]
 )
-
+api_router.include_router(
+    router=academic_terms_router, prefix="/api/academic-terms", tags=["Academic Terms"]
+)
 # this will be the main entry for thr global error
 composition = Composition(
     features=(
