@@ -1,10 +1,14 @@
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, ForeignKey, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.utils.base import Base
+
+if TYPE_CHECKING:
+    from app.models.academic_years.academic_years import AcademicYear
 
 
 class AcademicTerm(Base):
@@ -12,4 +16,26 @@ class AcademicTerm(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True, default=lambda: uuid.uuid4()
+    )
+
+    name: Mapped[str] = mapped_column(String(255), index=True)
+    sequence: Mapped[str] = mapped_column(String(255))
+    start_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )
+    end_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )
+    statuc: Mapped[str] = mapped_column(
+        DateTime(timezone=True), default=datetime.now(UTC)
+    )
+    created_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )
+    updated_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )
+    academic_year_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("academic_years.id"))
+    academic_year: Mapped[AcademicYear] = relationship(
+        back_populates="academic_terms", lazy="selectin"
     )

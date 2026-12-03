@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
+    from app.models.academic_terms.academic_term import AcademicTerm
     from app.models.tenant.tenant import Tenant
 
 
@@ -34,3 +35,7 @@ class AcademicYear(Base):
     )
     tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
     tenant: Mapped[Tenant] = relationship(back_populates="academic_years")
+    # for the academic terms
+    academic_terms: Mapped[list[AcademicTerm]] = relationship(
+        back_populates="academic_year", lazy="selectin"
+    )
