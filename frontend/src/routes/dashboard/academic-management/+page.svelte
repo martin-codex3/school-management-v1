@@ -58,15 +58,6 @@
     <title>All Academic Years</title>
 </svelte:head>
 
-<div class="h-screen overflow-hidden flex items-center justify-center w-full">
-    <div class="bg-white rounded-4xl h-[calc(100vh-1rem)] w-full">
-        <!-- for the header -->
-        <div>
-            <h1 class="font-semibold capitalize text-2xl">academic years</h1>
-        </div>
-
-        <div>
-            <DataTable {data} {features} {columns} />
-        </div>
-    </div>
+<div class="">
+    <DataTable {data} {features} {columns} />
 </div>
