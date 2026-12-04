@@ -5,36 +5,42 @@
     import { format } from "date-fns";
     import type { PageProps } from "./$types";
     import DataTable from "#lib/components/tables/DataTable.svelte";
+    import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
 
     const { data }: PageProps = $props();
 
-    const columns: ColumnDef<typeof features, BranchResponse>[] = [
+    const columns: ColumnDef<typeof features, AcademicYearResponse>[] = [
         {
-            accessorKey: "branch_name",
+            accessorKey: "name",
             header: "Name",
             sortFn: "auto",
             filterFn: "includesString",
-            cell: ({ cell, row }) => {
-                return row.original.branch_name.length > 10
-                    ? `${row.original.branch_name.slice(0, 10)}...`
-                    : row.original.branch_name;
+        },
+
+        {
+            accessorKey: "start_date",
+            header: "Start date",
+            sortFn: "datetime",
+            filterFn: "includesString",
+            cell: ({ row }) => {
+                return format(row.original.created_date, "MM/dd/yyyy");
             },
         },
 
         {
-            accessorKey: "branch_phone",
-            header: "Phone",
-            sortFn: "auto",
-            filterFn: "includesString",
-        },
-
-        {
-            accessorKey: "created_date",
-            header: "Created",
+            accessorKey: "end_date",
+            header: "End date",
             sortFn: "datetime",
             cell: ({ cell, row }) => {
-                return format(row.original.created_date, "MM/dd/yyyyy");
+                return format(row.original.created_date, "MM/dd/yyyy");
             },
+        },
+
+        {
+            accessorKey: "status",
+            header: "Status",
+            sortFn: "alphaNumeric",
+            filterFn: "includesString",
         },
 
         {
@@ -52,10 +58,8 @@
     <title>All Academic Years</title>
 </svelte:head>
 
-<div class="h-screen overflow-hidden flex items-center justify-center">
-    <div
-        class="h-[calc(100vh-1rem)] bg-white w-full px-5 border py-5 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-100"
-    >
+<div class="h-screen overflow-hidden flex items-center justify-center w-full">
+    <div class="bg-white rounded-4xl h-[calc(100vh-1rem)] w-full">
         <!-- for the header -->
         <div>
             <h1 class="font-semibold capitalize text-2xl">academic years</h1>

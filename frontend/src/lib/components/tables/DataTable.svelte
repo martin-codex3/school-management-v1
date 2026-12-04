@@ -29,7 +29,7 @@
             enableMultiRowSelection: false,
             getRowId: (row) => row.id,
             get data() {
-                return data.;
+                return data.academic_years;
             },
         }),
     );
@@ -48,14 +48,14 @@
                 `${"/dashboard/school-management/branch/manage-branches"}/${selectedBranch.original.id}`,
             );
         }
+
+        console.log(data);
     });
 </script>
 
-<div
-    class="h-[calc(100vh-1rem)] overflow-hidden flex flex-col justify-between w-full"
->
+<div class="">
     <!-- for the table header -->
-    <div class="p-5 flex items-center justify-between">
+    <div class="flex items-center justify-between">
         <div>
             <input
                 type="search"
