@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.config.database.app_database import app_session
+from app.models.academic_terms.academic_term import AcademicTerm
 from app.models.academic_years.academic_years import AcademicYear
 from app.models.tenant.tenant import Tenant
 from app.models.tenant_user.tenant_user import TenantUser
@@ -138,11 +139,11 @@ async def create_academic_year(
 # we will attempt to get a single academic year
 @academic_years_router.get(
     "/{user_id}/academic-year/{academic_year_id}",
-    response_model=AcademicYearResponseSchema,
     status_code=status.HTTP_200_OK,
 )
 async def get_single_academic_year(
     user_id: uuid.UUID,
+    academic_year_id: uuid.UUID,
     current_user: CurrentUser,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
@@ -176,8 +177,4 @@ async def get_single_academic_year(
 
     academic_year = statement.scalars().first()
 
-    if not academic_year:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Academic year not found"
-        )
     return academic_year
