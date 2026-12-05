@@ -1,9 +1,27 @@
-import { redirect } from "@sveltejs/kit";
+import { error, redirect } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
+import { PUBLIC_BACKEND_API } from "$app/env/public";
 
 export const load: PageServerLoad = async ({ locals, fetch, params }) => {
     const user = locals.user;
 
     if (!user) { redirect(307, "/") }
 
+    const access_token = locals.token;
+    const current_id = params?.id;
+
+    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/academic-year/${current_id}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${access_token}` }
+    });
+
+    if (!response.ok) {
+        error(response.status, "Failed to load the data");
+    }
+
+    const academic_year = await response.json();
+
+    console.log(academic_year);
+
+    return { academic_year }
 }
