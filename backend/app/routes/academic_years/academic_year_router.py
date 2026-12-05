@@ -172,9 +172,14 @@ async def get_single_academic_year(
     statement = await session.execute(
         select(AcademicYear)
         .options(selectinload(AcademicYear.academic_terms))
-        .where(AcademicYear.tenant_id == tenant.id)
+        .where(AcademicYear.tenant_id == tenant.id, AcademicYear.id == academic_year_id)
     )
 
     academic_year = statement.scalars().first()
+
+    if not academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Academic year not found"
+        )
 
     return academic_year

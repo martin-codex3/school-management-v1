@@ -26,12 +26,30 @@ class UpdateAcademicYearSchema(BaseModel):
     status: str | None = Field(default="draft")
 
 
+# for the associated academic year and terms
+class AcademicYearTermsResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: uuid.UUID
+    name: str
+    start_date: datetime
+    end_date: datetime
+    enrollment_starts_at: datetime
+    enrollment_ends_at: datetime
+    description: str
+    status: str
+    created_date: datetime
+    updated_date: datetime
+    academic_terms: list[AcademicYearTermsResponse]
+
+
 class AcademicYearResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     name: str
     start_date: datetime
     end_date: datetime
+    enrollment_starts_at: datetime
+    enrollment_ends_at: datetime
     description: str
     status: str
     created_date: datetime
