@@ -10,6 +10,17 @@
     const handleNavigateBack = () => {
         goto("/dashboard/academic-management");
     };
+
+    interface Props {
+        label: string;
+        title: string;
+        description: string;
+        iconData: any;
+        value: any;
+        name: string;
+    }
+
+    const academicYearsData = $derived();
 </script>
 
 <div class="h-screen flex items-center justify-center">
@@ -34,7 +45,7 @@
                 </h1>
                 <div class="flex items-center gap-5">
                     <p
-                        class="first-letter:capitalize bg-gray-100 rounded-xl px-3 py-2"
+                        class="first-letter:capitalize bg-green-100 text-green-900 rounded-xl px-3 py-2"
                     >
                         starts at: {formatRFC7231(
                             data.academic_year.start_date,
@@ -42,7 +53,7 @@
                     </p>
 
                     <p
-                        class="first-letter:capitalize bg-gray-100 rounded-xl px-3 py-2"
+                        class="first-letter:capitalize bg-orange-100 text-orange-900 rounded-xl px-3 py-2"
                     >
                         ends at: {formatRFC7231(data.academic_year.start_date)}
                     </p>

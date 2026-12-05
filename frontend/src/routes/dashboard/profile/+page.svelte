@@ -139,9 +139,9 @@
                             title="Update Password"
                             class="flex items-center justify-center gap-3 text-purple-900 cursor-pointer bg-purple-300 p-3 rounded-full"
                         >
-                            <span class="first-letter:capitalize"
-                                >update password</span
-                            >
+                            <span class="first-letter:capitalize">
+                                update password
+                            </span>
                             <ChevronIcon height="1.5em" />
                         </button>
                     </div>
@@ -159,6 +159,7 @@
                             title={profile.title}
                             label={profile.label}
                             {index}
+                            length={profileData.length}
                             openModal={() =>
                                 handleOpenUpdateModal(
                                     profile.name,
@@ -299,7 +300,6 @@
 {#if toggleUpdateModal}
     <UpdateProfileModal
         closeModal={handleCloseUpdateModal}
-        toggleModal={toggleUpdateModal}
         name={fieldName}
         label={fieldLabel}
         {fieldValue}
