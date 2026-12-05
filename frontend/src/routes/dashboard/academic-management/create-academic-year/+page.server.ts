@@ -26,6 +26,7 @@ export const actions: Actions = {
             "description": description
         }
 
+
         const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}`, {
             method: "POST",
             headers: {

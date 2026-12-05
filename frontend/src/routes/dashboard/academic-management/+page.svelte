@@ -1,7 +1,6 @@
 <script lang="ts">
     import { features } from "#lib/components/tables/table_features.ts";
-    import type { BranchResponse } from "#lib/types/branches/branch.ts";
-    import type { ColumnDef } from "@tanstack/svelte-table";
+    import { createTable, type ColumnDef } from "@tanstack/svelte-table";
     import { format } from "date-fns";
     import type { PageProps } from "./$types";
     import DataTable from "#lib/components/tables/DataTable.svelte";
@@ -9,6 +8,7 @@
 
     const { data }: PageProps = $props();
     let title: string = $state("Academic years");
+    let selectedAcademicYear = $state();
 
     interface DocumentProps {
         name: string;
@@ -68,5 +68,5 @@
 </svelte:head>
 
 <div class="">
-    <DataTable {data} {features} {columns} table_title={title} />
+    <DataTable table_title={title} {columns} {data} />
 </div>

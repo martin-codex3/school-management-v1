@@ -17,121 +17,134 @@
         }
 
         if (form?.problem?.title) {
-            errorText = form?.problem?.title;
+            errorText = form?.problem?.detail;
         }
+    });
+
+    const fieldErrors = $derived((field: string) => {
+        return form?.problem?.errors?.find((e) => field === e.pointer);
     });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
     <div
-        class="bg-white rounded-4xl flex flex-col justify-between py-5 px-8 w-full h-[calc(100vh-1rem)] border border-gray-300"
+        class="bg-white rounded-4xl py-5 w-full h-[calc(100vh-1rem)] border border-gray-300 overflow-auto px-5"
     >
-        <div class="p">
-            <h1 class="text-xl font-semibold capitalize">
-                create academic year
-            </h1>
-        </div>
+        <div class="h-full scrollbar-thin overflow-auto px-5 space-y-10">
+            <div class="">
+                <h1 class="text-xl font-semibold capitalize">
+                    create academic year
+                </h1>
+            </div>
 
-        <!-- for the form here -->
-        <div>
-            <form
-                action="?/createAcademicYear"
-                method="POST"
-                use:enhance={() => {
-                    isCreatingAcademic = true;
-                    return async ({ result, update }) => {
-                        await update();
-                        isCreatingAcademic = false;
+            <!-- for the form here -->
+            <div class="">
+                <form
+                    action="?/createAcademicYear"
+                    method="POST"
+                    use:enhance={() => {
+                        isCreatingAcademic = true;
+                        return async ({ result, update }) => {
+                            await update({ refreshAll: true });
+                            isCreatingAcademic = false;
 
-                        if (result.type === "failure") {
-                            toast.error(errorText);
-                        }
+                            if (result.type === "failure") {
+                                toast.error(errorText);
+                            }
 
-                        if (result.type === "error") {
-                            toast.error(errorText);
-                        }
+                            if (result.type === "error") {
+                                toast.error(errorText);
+                            }
 
-                        if (result.type === "success") {
-                            toast.error("Error");
-                        }
-                    };
-                }}
-            >
-                <div class="form__wrapper space-y-7">
-                    <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
-                        <TextInput
-                            type="text"
-                            name="name"
-                            valueError=""
-                            placeholder=""
-                            value=""
-                            label="Name"
-                            id="Name"
+                            if (result.type === "success") {
+                                toast.success(
+                                    "Academic year created successfully",
+                                );
+                            }
+                        };
+                    }}
+                >
+                    <div class="form__wrapper space-y-7">
+                        <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
+                            <TextInput
+                                type="text"
+                                name="name"
+                                valueError={fieldErrors("#/name")?.detail}
+                                placeholder=""
+                                value=""
+                                label="Name"
+                                id="Name"
+                            />
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <TextInput
+                                type="date"
+                                name="start_date"
+                                valueError={fieldErrors("#/start_date")
+                                    ?.detail || errorText}
+                                placeholder=""
+                                value=""
+                                label="Start date"
+                                id="Start date"
+                            />
+
+                            <TextInput
+                                type="date"
+                                name="end_date"
+                                valueError={fieldErrors("#/end_date")?.detail}
+                                placeholder=""
+                                value=""
+                                label="End date"
+                                id="End Date"
+                            />
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <TextInput
+                                type="date"
+                                name="enrollment_starts_at"
+                                valueError={fieldErrors(
+                                    "#/enrollment_starts_at",
+                                )?.detail}
+                                placeholder=""
+                                value=""
+                                label="Enrollment opens at"
+                                id="Enrollment"
+                            />
+
+                            <TextInput
+                                type="date"
+                                name="enrollment_ends_at"
+                                valueError={fieldErrors("#/enrollment_ends_at")
+                                    ?.detail}
+                                placeholder=""
+                                value=""
+                                label="Enrollment closes at"
+                                id="Enrollment"
+                            />
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
+                            <TextAreaInput
+                                name="description"
+                                valueError={fieldErrors("#/description")
+                                    ?.detail}
+                                placeholder=""
+                                value=""
+                                label="Description"
+                                id="Description"
+                            />
+                        </div>
+
+                        <StyledButton
+                            isLoading={isCreatingAcademic}
+                            title="Save academic year"
+                            label="Create year"
                         />
                     </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <TextInput
-                            type="date"
-                            name="start_date"
-                            valueError=""
-                            placeholder=""
-                            value=""
-                            label="Start date"
-                            id="Start date"
-                        />
-
-                        <TextInput
-                            type="date"
-                            name="end_date"
-                            valueError=""
-                            placeholder=""
-                            value=""
-                            label="End date"
-                            id="End Date"
-                        />
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <TextInput
-                            type="date"
-                            name="enrollment_opens_at"
-                            valueError=""
-                            placeholder=""
-                            value=""
-                            label="Enrollment opens at"
-                            id="Enrollment"
-                        />
-
-                        <TextInput
-                            type="date"
-                            name="enrollment_closes_at"
-                            valueError=""
-                            placeholder=""
-                            value=""
-                            label="Enrollment closes at"
-                            id="Enrollment"
-                        />
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
-                        <TextAreaInput
-                            name="description"
-                            valueError=""
-                            placeholder=""
-                            value=""
-                            label="Description"
-                            id="Description"
-                        />
-                    </div>
-
-                    <StyledButton
-                        isLoading={isCreatingAcademic}
-                        title="Save academic year"
-                        label="Create year"
-                    />
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </div>
 </div>

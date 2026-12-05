@@ -7,15 +7,10 @@
     import IconSearch from "@iconify-svelte/tabler/refresh";
     import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
+    import { features } from "./table_features";
 
-    import { toast } from "svelte-sonner";
+    let { table_title, columns, data } = $props();
 
-    const { data, features, columns, table_title } = $props();
-
-    // for the pages count
-    const allPagesCount: number[] = [10, 20, 30, 40, 50];
-
-    // the table instance
     const table = createTable({
         get features() {
             return features;
@@ -36,18 +31,8 @@
         enableMultiRowSelection: false,
     });
 
-    // for the selected row
-    let selectedBranch = $derived(
-        table.getSelectedRowModel().rows.find((e) => e.getValue),
-    );
-
-    $effect(() => {
-        if (selectedBranch?.original) {
-            toast.info("Branch selected");
-        }
-
-        console.log(data);
-    });
+    // for the pages count
+    const allPagesCount: number[] = [10, 20, 30, 40, 50];
 </script>
 
 <div class="h-screen flex items-center justify-between overflow-hidden">
