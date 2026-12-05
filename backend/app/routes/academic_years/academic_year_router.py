@@ -1,5 +1,5 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -79,6 +79,20 @@ async def create_academic_year(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # we will check if the passed dates are in range
+    if academic_year_data.start_date > academic_year_data.end_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Start date cannot be greater than the end date",
+        )
+
+    # we will check if the start date is less than the current date
+    if academic_year_data.start_date == academic_year_data.end_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter dates with a valid duration",
         )
 
     statement = await session.execute(
