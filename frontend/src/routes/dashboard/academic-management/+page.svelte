@@ -8,8 +8,17 @@
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
 
     const { data }: PageProps = $props();
+    let title: string = $state("Academic years");
 
-    const columns: ColumnDef<typeof features, AcademicYearResponse>[] = [
+    interface DocumentProps {
+        name: string;
+        start_date: string;
+        end_date: string;
+        status: string;
+        created_date: string;
+    }
+
+    const columns: ColumnDef<typeof features, DocumentProps>[] = [
         {
             accessorKey: "name",
             header: "Name",
@@ -44,11 +53,11 @@
         },
 
         {
-            accessorKey: "updated_date",
-            header: "Updated",
+            accessorKey: "created_date",
+            header: "Created date",
             sortFn: "datetime",
             cell: ({ cell, row }) => {
-                return format(row.original.updated_date, "MM/dd/yyyy");
+                return format(row.original.created_date, "MM/dd/yyyy");
             },
         },
     ];
@@ -59,5 +68,5 @@
 </svelte:head>
 
 <div class="">
-    <DataTable {data} {features} {columns} />
+    <DataTable {data} {features} {columns} table_title={title} />
 </div>

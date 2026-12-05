@@ -9,30 +9,32 @@
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
 
     import { toast } from "svelte-sonner";
-    import { goto } from "$app/navigation";
 
-    const { data, features, columns } = $props();
+    const { data, features, columns, table_title } = $props();
 
     // for the pages count
     const allPagesCount: number[] = [10, 20, 30, 40, 50];
 
     // the table instance
-    const table = $derived(
-        createTable({
-            features,
-            columns,
-            enableSorting: true,
-            enableMultiSort: true,
-            enableColumnFilters: true,
-            enableFilters: true,
-            enableRowSelection: true,
-            enableMultiRowSelection: false,
-            getRowId: (row) => row.id,
-            get data() {
-                return data.academic_years;
-            },
-        }),
-    );
+    const table = createTable({
+        get features() {
+            return features;
+        },
+
+        get columns() {
+            return columns;
+        },
+
+        get data() {
+            return data.academic_years;
+        },
+        enableSorting: true,
+        enableMultiSort: true,
+        enableColumnFilters: true,
+        enableFilters: true,
+        enableRowSelection: true,
+        enableMultiRowSelection: false,
+    });
 
     // for the selected row
     let selectedBranch = $derived(
@@ -42,11 +44,6 @@
     $effect(() => {
         if (selectedBranch?.original) {
             toast.info("Branch selected");
-
-            // we will redirect the page here
-            goto(
-                `${"/dashboard/school-management/branch/manage-branches"}/${selectedBranch.original.id}`,
-            );
         }
 
         console.log(data);
@@ -55,10 +52,14 @@
 
 <div class="h-screen flex items-center justify-between overflow-hidden">
     <div
-        class="h-[calc(100vh-1rem)] bg-white rounded-4xl w-full flex flex-col justify-between"
+        class="h-[calc(100vh-1rem)] bg-white rounded-4xl py-3 space-y-5 w-full flex flex-col justify-between"
     >
         <!-- for the table header -->
-        <div class="flex items-center justify-between p-5">
+        <div class="px-5">
+            <h1 class="text-xl font-semibold capitalize">{table_title}</h1>
+        </div>
+
+        <div class="flex items-center justify-between px-5">
             <div>
                 <input
                     type="search"
@@ -143,7 +144,7 @@
         </div>
 
         <!-- for the table footer -->
-        <div class="p-5 flex items-center justify-between">
+        <div class="px-5 flex items-center justify-between">
             <div class="">
                 <h1 class="first-letter:capitalize">
                     showing {table.getPageCount()} of {table.getRowCount()}
