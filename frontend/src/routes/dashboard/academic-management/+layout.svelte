@@ -133,7 +133,7 @@
                                     onclick={() => (toggleLink = true)}
                                     class={[
                                         "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
-                                        page.url.pathname === link.to
+                                        page.url.pathname.startsWith(link.to)
                                             ? "bg-purple-300 text-purple-950"
                                             : "",
                                     ]}

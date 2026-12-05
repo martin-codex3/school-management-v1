@@ -30,6 +30,7 @@ export const handle: Handle = async ({ event, resolve }) => {
         } else {
             const responseData: UserResponse = await response.json();
             event.locals.user = responseData
+
         }
     }
 

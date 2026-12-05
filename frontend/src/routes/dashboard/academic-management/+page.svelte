@@ -6,6 +6,7 @@
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
     import { toast } from "svelte-sonner";
+    import { goto } from "$app/navigation";
 
     const { data }: PageProps = $props();
     let title: string = $state("Academic years");
@@ -81,6 +82,11 @@
     $effect(() => {
         if (selectedAcademicYear) {
             toast.info(`${selectedAcademicYear.name} Selected`);
+
+            // we will navigate here
+            goto(`/dashboard/academic-management/${selectedAcademicYear.id}`, {
+                replace: false,
+            });
         }
     });
 </script>
