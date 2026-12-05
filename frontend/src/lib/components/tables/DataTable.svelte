@@ -9,27 +9,7 @@
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
     import { features } from "./table_features";
 
-    let { table_title, columns, data } = $props();
-
-    const table = createTable({
-        get features() {
-            return features;
-        },
-
-        get columns() {
-            return columns;
-        },
-
-        get data() {
-            return data.academic_years;
-        },
-        enableSorting: true,
-        enableMultiSort: true,
-        enableColumnFilters: true,
-        enableFilters: true,
-        enableRowSelection: true,
-        enableMultiRowSelection: false,
-    });
+    let { table_title, table } = $props();
 
     // for the pages count
     const allPagesCount: number[] = [10, 20, 30, 40, 50];

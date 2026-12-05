@@ -214,6 +214,7 @@
 
 <main>
     <section
+        transition:slide={{ duration: 300, axis: "x" }}
         class={[
             !toggleNavigation.togglesecondaryNavigation
                 ? "ms-90 px-5"

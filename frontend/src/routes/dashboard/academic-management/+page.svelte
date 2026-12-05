@@ -5,20 +5,12 @@
     import type { PageProps } from "./$types";
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
+    import { toast } from "svelte-sonner";
 
     const { data }: PageProps = $props();
     let title: string = $state("Academic years");
-    let selectedAcademicYear = $state();
 
-    interface DocumentProps {
-        name: string;
-        start_date: string;
-        end_date: string;
-        status: string;
-        created_date: string;
-    }
-
-    const columns: ColumnDef<typeof features, DocumentProps>[] = [
+    const columns: ColumnDef<typeof features, AcademicYearResponse>[] = [
         {
             accessorKey: "name",
             header: "Name",
@@ -61,6 +53,36 @@
             },
         },
     ];
+
+    const table = createTable({
+        get features() {
+            return features;
+        },
+
+        get columns() {
+            return columns;
+        },
+
+        get data() {
+            return data.academic_years;
+        },
+        enableSorting: true,
+        enableMultiSort: true,
+        enableColumnFilters: true,
+        enableFilters: true,
+        enableRowSelection: true,
+        enableMultiRowSelection: false,
+    });
+
+    const selectedAcademicYear = $derived(
+        table.getSelectedRowModel().rows[0]?.original ?? null,
+    );
+
+    $effect(() => {
+        if (selectedAcademicYear) {
+            toast.info(`${selectedAcademicYear.name} Selected`);
+        }
+    });
 </script>
 
 <svelte:head>
@@ -68,5 +90,5 @@
 </svelte:head>
 
 <div class="">
-    <DataTable table_title={title} {columns} {data} />
+    <DataTable table_title={title} {table} />
 </div>
