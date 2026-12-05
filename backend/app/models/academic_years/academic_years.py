@@ -25,6 +25,12 @@ class AcademicYear(Base):
     end_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
+    enrollment_starts_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=None, nullable=True
+    )
+    enrollment_ends_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=None, nullable=True
+    )
     description: Mapped[str] = mapped_column(String(255), index=True)
     status: Mapped[str] = mapped_column(String(100))
     created_date: Mapped[datetime] = mapped_column(

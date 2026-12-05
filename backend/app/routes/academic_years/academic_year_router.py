@@ -111,7 +111,7 @@ async def create_academic_year(
     academic_year_data_dict = academic_year_data.model_dump()
 
     new_academic_year = AcademicYear(**academic_year_data_dict)
-    new_academic_year.tenant_id = tenant.id
+    new_academic_year.tenant = tenant
     new_academic_year.created_date = datetime.now(UTC)
 
     session.add(new_academic_year)
