@@ -1,10 +1,11 @@
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.config.database.app_database import app_session
 from app.models.academic_years.academic_years import AcademicYear
@@ -136,8 +137,9 @@ async def create_academic_year(
 
 # we will attempt to get a single academic year
 @academic_years_router.get(
-    "/{user_id}/academic-years/{academic_year_id}",
+    "/{user_id}/academic-year/{academic_year_id}",
     response_model=AcademicYearResponseSchema,
+    status_code=status.HTTP_200_OK,
 )
 async def get_single_academic_year(
     user_id: uuid.UUID,
@@ -151,3 +153,31 @@ async def get_single_academic_year(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Academic year not found",
         )
+
+    # we will attempt to get all the academic terms associated with the academic year
+    statement = await session.execute(
+        select(Tenant)
+        .join(TenantUser, TenantUser.tenant_id == Tenant.id)
+        .where(TenantUser.application_user_id == user_id)
+    )
+
+    tenant = statement.scalars().first()
+
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Tenant not found"
+        )
+
+    statement = await session.execute(
+        select(AcademicYear)
+        .options(selectinload(AcademicYear.academic_terms))
+        .where(AcademicYear.tenant_id == tenant.id)
+    )
+
+    academic_year = statement.scalars().first()
+
+    if not academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Academic year not found"
+        )
+    return academic_year
