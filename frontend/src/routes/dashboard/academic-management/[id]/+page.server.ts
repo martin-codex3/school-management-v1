@@ -1,6 +1,7 @@
 import { error, redirect } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
+import type { AcademicYearTermResponse } from "#lib/types/academic-years/academic_year_term_response.ts";
 
 export const load: PageServerLoad = async ({ locals, fetch, params }) => {
     const user = locals.user;
@@ -19,7 +20,7 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
         error(response.status, "Failed to load the data");
     }
 
-    const academic_year = await response.json();
+    const academic_year: AcademicYearTermResponse = await response.json();
 
     console.log(academic_year);
 
