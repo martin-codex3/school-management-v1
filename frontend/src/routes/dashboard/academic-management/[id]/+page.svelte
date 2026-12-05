@@ -4,6 +4,15 @@
     import IconChevron from "@iconify-svelte/tabler/chevron-left";
     import type { PageProps } from "./$types";
     import { format, formatRFC7231 } from "date-fns";
+    import CalendarStatsIcon from "@iconify-svelte/tabler/calendar-stats";
+    import CalendarEventIcon from "@iconify-svelte/tabler/calendar-event";
+    import CalendarCheckIcon from "@iconify-svelte/tabler/calendar-check";
+    import ClockPlayIcon from "@iconify-svelte/tabler/clock-play";
+    import ClockStopIcon from "@iconify-svelte/tabler/clock-stop";
+    import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
+    import ActivityIcon from "@iconify-svelte/tabler/activity";
+    import CalendarPlusIcon from "@iconify-svelte/tabler/calendar-plus";
+    import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
 
     const { data }: PageProps = $props();
 
@@ -20,7 +29,80 @@
         name: string;
     }
 
-    const academicYearsData = $derived();
+    const academicYearsData: Props[] = $derived([
+        {
+            label: "Name",
+            title: "Academic year name",
+            description: "Display name or label for the academic year",
+            iconData: CalendarStatsIcon,
+            value: data.academic_year.name,
+            name: "name",
+        },
+        {
+            label: "Start date",
+            title: "Academic year start date",
+            description: "Date when the academic year begins",
+            iconData: CalendarEventIcon,
+            value: data.academic_year.start_date,
+            name: "start_date",
+        },
+        {
+            label: "End date",
+            title: "Academic year end date",
+            description: "Date when the academic year concludes",
+            iconData: CalendarCheckIcon,
+            value: data.academic_year.end_date,
+            name: "end_date",
+        },
+        {
+            label: "Enrollment starts at",
+            title: "Enrollment start date",
+            description: "Date and time when student enrollment opens",
+            iconData: ClockPlayIcon,
+            value: data.academic_year.enrollment_starts_at,
+            name: "enrollment_starts_at",
+        },
+        {
+            label: "Enrollment ends at",
+            title: "Enrollment end date",
+            description: "Date and time when student enrollment closes",
+            iconData: ClockStopIcon,
+            value: data.academic_year.enrollment_ends_at,
+            name: "enrollment_ends_at",
+        },
+        {
+            label: "Description",
+            title: "Academic year description",
+            description: "Notes or summary for the academic year",
+            iconData: FileDescriptionIcon,
+            value: data.academic_year.description,
+            name: "description",
+        },
+        {
+            label: "Status",
+            title: "Academic year status",
+            description: "Current lifecycle status of the academic year",
+            iconData: ActivityIcon,
+            value: data.academic_year.status,
+            name: "status",
+        },
+        {
+            label: "Created date",
+            title: "Created date",
+            description: "Timestamp when the record was created",
+            iconData: CalendarPlusIcon,
+            value: data.academic_year.created_date,
+            name: "created_date",
+        },
+        {
+            label: "Updated date",
+            title: "Last updated date",
+            description: "Timestamp when the record was last modified",
+            iconData: CalendarCogIcon,
+            value: data.academic_year.updated_date,
+            name: "updated_date",
+        },
+    ]);
 </script>
 
 <div class="h-screen flex items-center justify-center">
