@@ -4,8 +4,22 @@
     import TextInput from "#lib/components/inputs/TextInput.svelte";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
+    import type { PageProps } from "./$types";
 
     let isCreatingAcademic: boolean = $state(false);
+
+    const { form }: PageProps = $props();
+    let errorText: string = $state("");
+
+    $effect(() => {
+        if (form?.problem?.detail) {
+            errorText = form?.problem?.detail;
+        }
+
+        if (form?.problem?.title) {
+            errorText = form?.problem?.title;
+        }
+    });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
@@ -30,11 +44,11 @@
                         isCreatingAcademic = false;
 
                         if (result.type === "failure") {
-                            toast.error("Error");
+                            toast.error(errorText);
                         }
 
                         if (result.type === "error") {
-                            toast.error("Error");
+                            toast.error(errorText);
                         }
 
                         if (result.type === "success") {
