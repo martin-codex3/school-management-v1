@@ -15,6 +15,7 @@
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
     import AcademicYearDetailsCard from "#lib/components/cards/AcademicYearDetailsCard.svelte";
     import UpdateAcademicYearModal from "#lib/components/modals/academic-years/UpdateAcademicYearModal.svelte";
+    import IconEmptyImogi from "@iconify-svelte/tabler/file-broken";
 
     const { data, form }: PageProps = $props();
 
@@ -178,29 +179,66 @@
             </div>
 
             <!-- for the main content here -->
-            <div class="space-y-1">
-                {#each academicYearsData as academicYears, index (academicYears.name)}
-                    <AcademicYearDetailsCard
-                        title={academicYears.title}
-                        value={academicYears.label === "Description"
-                            ? academicYears.value.slice(0, 20)
-                            : academicYears.value ||
-                                academicYears.label === "Name"
-                              ? academicYears.value.slice(0, 20)
-                              : academicYears.value}
-                        label={academicYears.label}
-                        {index}
-                        Icon={academicYears.iconData}
-                        length={academicYearsData.length}
-                        description={academicYears.description}
-                        openModal={() =>
-                            handleOpenUpdateModal(
-                                academicYears.name,
-                                academicYears.value,
-                                academicYears.label,
-                            )}
-                    />
-                {/each}
+            <div class="space-y-10">
+                <div class="space-y-1">
+                    {#each academicYearsData as academicYears, index (academicYears.name)}
+                        <AcademicYearDetailsCard
+                            title={academicYears.title}
+                            value={academicYears.label === "Description"
+                                ? academicYears.value.slice(0, 20)
+                                : academicYears.value ||
+                                    academicYears.label === "Name"
+                                  ? academicYears.value.slice(0, 20)
+                                  : academicYears.value}
+                            label={academicYears.label}
+                            {index}
+                            Icon={academicYears.iconData}
+                            length={academicYearsData.length}
+                            description={academicYears.description}
+                            openModal={() =>
+                                handleOpenUpdateModal(
+                                    academicYears.name,
+                                    academicYears.value,
+                                    academicYears.label,
+                                )}
+                        />
+                    {/each}
+                </div>
+
+                <!-- for the associated academic terms -->
+                <div class="space-y-5">
+                    <div>
+                        <h1 class="text-xl font-semibold capitalize">
+                            academic terms
+                        </h1>
+                    </div>
+
+                    <div>
+                        {#if data.academic_year.academic_terms.length === 0}
+                            <div
+                                class="py-10 flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-xl"
+                            >
+                                <IconEmptyImogi
+                                    height="2.5em"
+                                    class="shrink-0"
+                                />
+                                <h1
+                                    class="text-lg font-bold first-letter:capitalize"
+                                >
+                                    empty academic terms
+                                </h1>
+                            </div>
+                        {:else}
+                            {#each data.academic_year.academic_terms as academicTerms}
+                                <div class="grid grid-cols-2 gap-5">
+                                    <div>
+                                        <h1>hey</h1>
+                                    </div>
+                                </div>
+                            {/each}
+                        {/if}
+                    </div>
+                </div>
             </div>
         </div>
     </div>

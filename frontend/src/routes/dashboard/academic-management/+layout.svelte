@@ -93,11 +93,20 @@
             icon: ChalkboardIcon,
         },
     ];
+
+    const handleToggleExtraLinks = () => {
+        toggleLink = !toggleLink;
+
+        if (page.url.pathname === "/dashboard/academic-management/") {
+            toggleLink = true;
+        }
+    };
+
+    handleToggleExtraLinks();
 </script>
 
 {#if !toggleNavigation.togglesecondaryNavigation}
     <nav
-        transition:slide={{ duration: 200, axis: "x" }}
         class="fixed h-screen overflow-hidden w-90 space-y-10 border-x bg-white border-gray-300 py-2 px-3"
     >
         <!-- this is for the close navigation button -->
@@ -130,7 +139,7 @@
                                 <a
                                     href={link.to}
                                     title={link.label}
-                                    onclick={() => (toggleLink = true)}
+                                    onclick={handleToggleExtraLinks}
                                     class={[
                                         "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
                                         page.url.pathname.startsWith(link.to)
@@ -147,14 +156,13 @@
 
                                 {#if toggleLink}
                                     <div
+                                        in:slide={{ axis: "y", duration: 50 }}
                                         class="bg-gray-100 mx-2 rounded-tr-xl rounded-tl-xl px-4 space-y-2 py-2 rounded-bl-4xl rounded-br-4xl"
                                     >
                                         {#each link.extraLinks as child}
                                             <a
                                                 href={child.to}
                                                 title={child.label}
-                                                onclick={() =>
-                                                    toggleLink != toggleLink}
                                                 class={[
                                                     "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-2 px-4 rounded-full",
                                                     activeLink(child.to)
