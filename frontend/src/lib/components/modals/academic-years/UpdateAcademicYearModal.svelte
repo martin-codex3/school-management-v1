@@ -7,9 +7,6 @@
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
     import { fly } from "svelte/transition";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
-    import { elasticInOut } from "svelte/easing";
-    import SelectInput from "#lib/components/inputs/SelectInput.svelte";
-    import { getCountryDataList } from "countries-list";
 
     interface Props {
         closeModal: () => void;
@@ -42,7 +39,7 @@
 
 {#snippet formInput()}
     <form
-        action="?/updateBranch"
+        action="?/updateAcademicYear"
         method="POST"
         use:enhance={() => {
             isUpdatingProfile = true;
@@ -69,15 +66,9 @@
         }}
     >
         <div class="space-y-7">
-            {#if name === "email"}
-                <div class="bg-green-200 text-green-950 px-4 py-2 rounded-lg">
-                    <p class="first-letter:uppercase">
-                        once you chage your email, the changes will be reflected
-                        the next time you try to login.
-                    </p>
-                </div>
+            {#if name === "start_date"}
                 <TextInput
-                    type="email"
+                    type="date"
                     {name}
                     placeholder=""
                     id={label}
@@ -85,40 +76,6 @@
                     valueError={fieldError(`#/${name}`)?.detail}
                     value={fieldValue}
                 />
-            {:else if name === "bio"}
-                <TextAreaInput
-                    {name}
-                    placeholder=""
-                    id={label}
-                    {label}
-                    valueError={fieldError(`#/${name}`)?.detail}
-                    value={fieldValue}
-                />
-            {:else if name === "nationality"}
-                <SelectInput
-                    {name}
-                    placeholder=""
-                    id={label}
-                    {label}
-                    fieldError={fieldError(`#/${name}`)?.detail}
-                >
-                    <option value="">Select option</option>
-                    {#each getCountryDataList() as countries (countries.name)}
-                        <option value={countries.name}>{countries.name}</option>
-                    {/each}
-                </SelectInput>
-            {:else if name === "is_main_branch"}
-                <SelectInput
-                    {name}
-                    placeholder=""
-                    id={label}
-                    {label}
-                    fieldError={fieldError(`#/${name}`)?.detail}
-                >
-                    <option value="">Select option</option>
-                    <option value="yes">Yes</option>
-                    <option value="no">No</option>
-                </SelectInput>
             {:else}
                 <TextInput
                     type="text"
@@ -147,7 +104,7 @@
         in:fly={{ duration: 200, y: 30 }}
         out:fly={{ duration: 200, y: -30 }}
         class={[
-            "bg-white rounded-4xl border border-black/30 w-md h-fit px-10 py-7 space-y-5",
+            "bg-white rounded-4xl border border-black/30 w-sm h-fit px-6 py-5 space-y-5",
         ]}
     >
         <!-- for the header -->

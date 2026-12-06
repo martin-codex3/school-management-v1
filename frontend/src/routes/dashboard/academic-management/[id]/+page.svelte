@@ -3,7 +3,7 @@
     import { page } from "$app/state";
     import IconChevron from "@iconify-svelte/tabler/chevron-left";
     import type { PageProps } from "./$types";
-    import { format, formatDate, formatRFC3339, formatRFC7231 } from "date-fns";
+    import { format, formatISO9075, formatRFC7231 } from "date-fns";
     import CalendarStatsIcon from "@iconify-svelte/tabler/calendar-stats";
     import CalendarEventIcon from "@iconify-svelte/tabler/calendar-event";
     import CalendarCheckIcon from "@iconify-svelte/tabler/calendar-check";
@@ -14,8 +14,6 @@
     import CalendarPlusIcon from "@iconify-svelte/tabler/calendar-plus";
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
     import AcademicYearDetailsCard from "#lib/components/cards/AcademicYearDetailsCard.svelte";
-    import { fly } from "svelte/transition";
-    import { elasticIn } from "svelte/easing";
     import UpdateAcademicYearModal from "#lib/components/modals/academic-years/UpdateAcademicYearModal.svelte";
 
     const { data, form }: PageProps = $props();
@@ -47,7 +45,9 @@
             title: "Academic year start date",
             description: "Date for academic year",
             iconData: CalendarEventIcon,
-            value: data.academic_year.start_date,
+            value: formatISO9075(data.academic_year.start_date, {
+                representation: "date",
+            }),
             name: "start_date",
         },
         {
@@ -55,7 +55,9 @@
             title: "Academic year end date",
             description: "Date for academic year",
             iconData: CalendarCheckIcon,
-            value: data.academic_year.end_date,
+            value: formatISO9075(data.academic_year.end_date, {
+                representation: "date",
+            }),
             name: "end_date",
         },
         {

@@ -28,5 +28,9 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 }
 
 export const actions: Actions = {
-    updateAcademicYear: async () => { }
+    updateAcademicYear: async ({ locals, request, fetch }) => {
+        const data = await request.formData();
+
+        console.log(data);
+    }
 }
