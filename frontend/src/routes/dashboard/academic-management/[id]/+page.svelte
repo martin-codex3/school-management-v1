@@ -16,8 +16,9 @@
     import AcademicYearDetailsCard from "#lib/components/cards/AcademicYearDetailsCard.svelte";
     import { fly } from "svelte/transition";
     import { elasticIn } from "svelte/easing";
+    import UpdateAcademicYearModal from "#lib/components/modals/academic-years/UpdateAcademicYearModal.svelte";
 
-    const { data }: PageProps = $props();
+    const { data, form }: PageProps = $props();
 
     const handleNavigateBack = () => {
         goto("/dashboard/academic-management");
@@ -107,15 +108,27 @@
         },
     ]);
 
-    let openUpdateModal: boolean = $state(false);
+    let fieldName: string = $state("");
+    let fieldLabel: string = $state("");
+    let fieldValue: string | boolean | undefined | object = $state("");
+
+    let toggleUpdateModal: boolean = $state(false);
 
     // for opening the update modal
-    const handleOpenUpdateModal = () => {
-        openUpdateModal = true;
+    const handleOpenUpdateModal = (
+        name: string,
+        value: string | boolean | undefined | object,
+        label: string,
+    ) => {
+        toggleUpdateModal = true;
+
+        if (toggleUpdateModal) {
+            (fieldName = name), (fieldValue = value), (fieldLabel = label);
+        }
     };
 
     const handleCloseUpdateModal = () => {
-        openUpdateModal = false;
+        toggleUpdateModal = false;
     };
 </script>
 
@@ -173,7 +186,12 @@
                         Icon={academicYears.iconData}
                         length={academicYearsData.length}
                         description={academicYears.description}
-                        openModal={handleOpenUpdateModal}
+                        openModal={() =>
+                            handleOpenUpdateModal(
+                                academicYears.name,
+                                academicYears.value,
+                                academicYears.label,
+                            )}
                     />
                 {/each}
             </div>
@@ -181,6 +199,12 @@
     </div>
 </div>
 
-{#if openUpdateModal}
-
+{#if toggleUpdateModal}
+    <UpdateAcademicYearModal
+        closeModal={handleCloseUpdateModal}
+        name={fieldName}
+        label={fieldLabel}
+        fieldValue={`${fieldValue}`}
+        {form}
+    />
 {/if}

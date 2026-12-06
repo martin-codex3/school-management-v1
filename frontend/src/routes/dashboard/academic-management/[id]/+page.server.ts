@@ -1,4 +1,4 @@
-import { error, redirect } from "@sveltejs/kit";
+import { error, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
 import type { AcademicYearTermResponse } from "#lib/types/academic-years/academic_year_term_response.ts";
@@ -25,4 +25,8 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
     console.log(academic_year);
 
     return { academic_year }
+}
+
+export const actions: Actions = {
+    updateAcademicYear: async () => { }
 }
