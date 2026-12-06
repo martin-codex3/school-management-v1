@@ -42,7 +42,7 @@ export const actions: Actions = {
 
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/academic-year/${current_id}`, {
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/update-academic_year/${current_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -53,6 +53,7 @@ export const actions: Actions = {
 
         if (!response.ok) {
             const problem: ValidationErrors = await response.json();
+            console.log(problem)
             return fail(response.status, { problem });
         }
 

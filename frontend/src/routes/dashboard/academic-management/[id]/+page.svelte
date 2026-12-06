@@ -182,7 +182,12 @@
                 {#each academicYearsData as academicYears, index (academicYears.name)}
                     <AcademicYearDetailsCard
                         title={academicYears.title}
-                        value={academicYears.value}
+                        value={academicYears.label === "Description"
+                            ? academicYears.value.slice(0, 20)
+                            : academicYears.value ||
+                                academicYears.label === "Name"
+                              ? academicYears.value.slice(0, 20)
+                              : academicYears.value}
                         label={academicYears.label}
                         {index}
                         Icon={academicYears.iconData}
