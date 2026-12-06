@@ -22,7 +22,6 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 
     const academic_year: AcademicYearTermResponse = await response.json();
 
-    console.log(academic_year);
 
     return { academic_year }
 }
@@ -31,6 +30,8 @@ export const actions: Actions = {
     updateAcademicYear: async ({ locals, request, fetch }) => {
         const data = await request.formData();
 
-        console.log(data);
+        const payload = Object.fromEntries(data);
+
+        console.log(payload)
     }
 }

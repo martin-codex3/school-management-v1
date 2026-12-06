@@ -76,6 +76,25 @@
                     valueError={fieldError(`#/${name}`)?.detail}
                     value={fieldValue}
                 />
+            {:else if name === "end_date"}
+                <TextInput
+                    type="date"
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    valueError={fieldError(`#/${name}`)?.detail}
+                    value={fieldValue}
+                />
+            {:else if name === "description"}
+                <TextAreaInput
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    valueError={fieldError(`#/${name}`)?.detail}
+                    value={fieldValue}
+                />
             {:else}
                 <TextInput
                     type="text"
@@ -109,8 +128,8 @@
     >
         <!-- for the header -->
         <div class="flex items-center justify-between">
-            <h1 class="text-2xl first-letter:capitalize font-bold">
-                Update branch
+            <h1 class="text-xl first-letter:capitalize font-bold">
+                Update academic year
             </h1>
             <button
                 aria-label="close button"
