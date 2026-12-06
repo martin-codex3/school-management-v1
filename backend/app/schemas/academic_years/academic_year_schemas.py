@@ -18,10 +18,10 @@ class CreateAcademicYearSchema(BaseModel):
 class UpdateAcademicYearSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     name: str | None = Field(default=None, min_length=2, max_length=100)
-    start_date: datetime | None
-    end_date: datetime | None
-    enrollment_starts_at: datetime | None
-    enrollment_ends_at: datetime | None
+    start_date: datetime | None = Field(default=None)
+    end_date: datetime | None = Field(default=None)
+    enrollment_starts_at: datetime | None = Field(default=None)
+    enrollment_ends_at: datetime | None = Field(default=None)
     description: str | None = Field(default=None, min_length=10, max_length=100)
     status: str | None = Field(default="draft")
 

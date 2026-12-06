@@ -20,12 +20,10 @@ class UpdateAcademicTermSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     name: str | None = Field(default=None, min_length=2, max_length=100)
     sequence: str | None = Field(default=None, min_length=1, max_length=20)
-    start_date: datetime | None
-    end_date: datetime | None
+    start_date: datetime | None = Field(default=None)
+    end_date: datetime | None = Field(default=None)
     description: str | None = Field(default=None, min_length=10, max_length=100)
     status: str | None = Field(default="draft")
-    created_date: datetime | None
-    updated_date: datetime | None
 
 
 class AcademicTermResponseSchema(BaseModel):

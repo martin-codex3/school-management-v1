@@ -2,7 +2,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.utils.base import Base
@@ -29,10 +29,13 @@ class AcademicTerm(Base):
     status: Mapped[str] = mapped_column(String(100), default="draft")
     description: Mapped[str] = mapped_column(String(255))
     created_date: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+        DateTime(timezone=True), server_default=func.now(), nullable=False
     )
     updated_date: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+        DateTime(timezone=True),
+        server_default=func.now(),
+        onupdate=func.now(),
+        nullable=False,
     )
     academic_year_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("academic_years.id"))
     academic_year: Mapped[AcademicYear] = relationship(

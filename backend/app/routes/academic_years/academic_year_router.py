@@ -188,7 +188,7 @@ async def get_single_academic_year(
 
 
 # for updating the academic year
-@academic_years_router.patch("/{user_id}/academic_year/{academic_year_id}")
+@academic_years_router.patch("/{user_id}/update-academic_year/{academic_year_id}")
 async def update_acadmic_year(
     user_id: uuid.UUID,
     academic_year_id: uuid.UUID,
@@ -237,6 +237,6 @@ async def update_acadmic_year(
         setattr(academic_year, keys, values)
 
     session.add(academic_year)
-    await session.commit(academic_year)
+    await session.commit()
     await session.refresh(academic_year)
     return academic_year
