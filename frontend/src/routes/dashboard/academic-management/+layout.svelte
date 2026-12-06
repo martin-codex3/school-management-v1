@@ -66,6 +66,13 @@
             label: "Academic terms",
             to: "/dashboard/academic-management/academic-terms",
             icon: CalendarTimeIcon,
+            extraLinks: [
+                {
+                    label: "Create academic terms",
+                    to: "/dashboard/academic-management/create-academic-term",
+                    icon: BookIcon,
+                },
+            ],
         },
         {
             label: "Academic calendar",
@@ -99,6 +106,8 @@
 
         if (page.url.pathname === "/dashboard/academic-management/") {
             toggleLink = true;
+        } else if (page.url.pathname !== "/dashboard/academic-management") {
+            toggleLink = false;
         }
     };
 
@@ -142,7 +151,7 @@
                                     onclick={handleToggleExtraLinks}
                                     class={[
                                         "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
-                                        page.url.pathname.startsWith(link.to)
+                                        page.url.pathname === link.to
                                             ? "bg-purple-300 text-purple-950"
                                             : "",
                                     ]}
@@ -222,7 +231,6 @@
 
 <main>
     <section
-        transition:slide={{ duration: 300, axis: "x" }}
         class={[
             !toggleNavigation.togglesecondaryNavigation
                 ? "ms-90 px-5"
