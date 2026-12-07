@@ -1,5 +1,4 @@
 import uuid
-from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -9,6 +8,8 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 from app.config.database.app_database import app_session
 from app.models.academic_terms.academic_term import AcademicTerm
 from app.models.academic_years.academic_years import AcademicYear
+from app.models.tenant.tenant import Tenant
+from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.academic_terms.academic_term_schemas import (
     AcademicTermResponseSchema,
     CreateAcademicTermSchema,
@@ -52,12 +53,12 @@ async def crate_academic_term(
 
     # we will check for duplicates
     statement = await session.execute(
-        select(func.lower(AcademicYear.name) == academic_term_data.name.lower())
+        select(func.lower(AcademicTerm.name) == academic_term_data.name.lower())
     )
 
-    academic_year = statement.scalars().first()
+    academic_term = statement.scalars().first()
 
-    if academic_year:
+    if academic_term:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="That academic term already created",
@@ -79,9 +80,44 @@ async def crate_academic_term(
     academic_term_dict = academic_term_data.model_dump()
     new_academic_term = AcademicTerm(**academic_term_dict)
     new_academic_term.academic_year = academic_year
-    new_academic_term.created_date = datetime.now(UTC)
+
     # we will assign the tenant_id and the dates here
     session.add(new_academic_term)
     await session.commit()
     await session.refresh(new_academic_term)
     return new_academic_term
+
+
+@academic_terms_router.get(
+    "/{user_id}",
+    response_model=list[AcademicTermResponseSchema],
+)
+async def get_all_academic_terms(
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get all the academic terms"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticate",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # we will fetch the tenant
+    statement = await session.execute(
+        select(Tenant)
+        .join(TenantUser, Tenant.id == TenantUser.tenant_id)
+        .where(TenantUser.application_user_id == user_id)
+    )
+
+    tenant = statement.scalars().first()
+
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Failed to get thet tenant"
+        )
+
+    # we will fetch all the academic terms based on the
+    statement = await session.execute(select(AcademicTerm).where(AcademicTerm))

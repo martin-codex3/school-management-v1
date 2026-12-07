@@ -9,6 +9,7 @@ from app.utils.base import Base
 
 if TYPE_CHECKING:
     from app.models.academic_years.academic_years import AcademicYear
+    from app.models.tenant.tenant import Tenant
 
 
 class AcademicTerm(Base):
@@ -39,5 +40,11 @@ class AcademicTerm(Base):
     )
     academic_year_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("academic_years.id"))
     academic_year: Mapped[AcademicYear] = relationship(
+        back_populates="academic_terms", lazy="selectin"
+    )
+
+    # for the tenant
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
+    tenant: Mapped[Tenant] = relationship(
         back_populates="academic_terms", lazy="selectin"
     )
