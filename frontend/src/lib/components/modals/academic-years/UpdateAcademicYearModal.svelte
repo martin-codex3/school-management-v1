@@ -5,7 +5,7 @@
     import CloseIcon from "@iconify-svelte/material-symbols/close";
     import { toast } from "svelte-sonner";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
-    import { fly } from "svelte/transition";
+    import { fade, fly } from "svelte/transition";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
 
     interface Props {
@@ -66,7 +66,7 @@
         }}
     >
         <div class="space-y-7">
-            {#if name === "start_date"}
+            {#if name === "start_date" || name === "enrollment_starts_at"}
                 <TextInput
                     type="date"
                     {name}
@@ -117,11 +117,13 @@
 {/snippet}
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed bg-black/20 backdrop-blur-sm flex items-center justify-center inset-0 z-100"
 >
     <div
-        in:fly={{ duration: 200, y: 30 }}
-        out:fly={{ duration: 200, y: -30 }}
+        in:fly={{ duration: 300, y: -100 }}
+        out:fly={{ duration: 300, y: -100 }}
         class={[
             "bg-white rounded-4xl border border-black/30 w-sm h-fit px-6 py-5 space-y-5",
         ]}

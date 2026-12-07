@@ -66,7 +66,9 @@
             title: "Enrollment start date",
             description: "Date and time",
             iconData: ClockPlayIcon,
-            value: data.academic_year.enrollment_starts_at,
+            value: formatISO9075(data.academic_year.enrollment_starts_at, {
+                representation: "date",
+            }),
             name: "enrollment_starts_at",
         },
         {
@@ -74,7 +76,9 @@
             title: "Enrollment end date",
             description: "Date and time",
             iconData: ClockStopIcon,
-            value: data.academic_year.enrollment_ends_at,
+            value: formatISO9075(data.academic_year.enrollment_ends_at, {
+                representation: "date",
+            }),
             name: "enrollment_ends_at",
         },
         {
@@ -137,9 +141,9 @@
 
 <div class="h-screen flex items-center justify-center">
     <div
-        class="h-[calc(100vh-1rem)] w-full bg-white border px-3 py-4 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
+        class="h-[calc(100vh-1rem)] w-full bg-white border px-3 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
     >
-        <div class="h-full px-5 overflow-auto scrollbar-thin space-y-10">
+        <div class="h-full px-5 overflow-auto scrollbar-thin space-y-10 py-4">
             <!-- for the header -->
             <div class="flex items-center gap-5">
                 <button
