@@ -69,7 +69,7 @@
             extraLinks: [
                 {
                     label: "Create academic terms",
-                    to: "/dashboard/academic-management/create-academic-term",
+                    to: "/dashboard/academic-management/academic-terms/create-academic-term",
                     icon: BookIcon,
                 },
             ],
@@ -100,18 +100,6 @@
             icon: ChalkboardIcon,
         },
     ];
-
-    const handleToggleExtraLinks = () => {
-        toggleLink = !toggleLink;
-
-        if (page.url.pathname === "/dashboard/academic-management/") {
-            toggleLink = true;
-        } else if (page.url.pathname !== "/dashboard/academic-management") {
-            toggleLink = false;
-        }
-    };
-
-    handleToggleExtraLinks();
 </script>
 
 {#if !toggleNavigation.togglesecondaryNavigation}
@@ -150,7 +138,7 @@
                                     title={link.label}
                                     class={[
                                         "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
-                                        page.url.pathname.startsWith(link.to)
+                                        page.url.pathname === link.to
                                             ? "bg-purple-300 text-purple-950"
                                             : "",
                                     ]}

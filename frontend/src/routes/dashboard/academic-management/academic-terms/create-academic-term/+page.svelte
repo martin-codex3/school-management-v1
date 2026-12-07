@@ -5,6 +5,7 @@
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
     import type { PageProps } from "./$types";
+    import { formatISO9075 } from "date-fns";
 
     let isCreatingAcademic: boolean = $state(false);
 
@@ -24,13 +25,19 @@
     const fieldErrors = $derived((field: string) => {
         return form?.problem?.errors?.find((e) => field === e.pointer);
     });
+
+    const newDate = new Date();
+
+    const currentDate = $derived(
+        formatISO9075(newDate, { representation: "date" }),
+    );
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
     <div
-        class="bg-white rounded-4xl py-5 w-full h-[calc(100vh-1rem)] border border-gray-300 overflow-auto px-5"
+        class="bg-white rounded-4xl w-full h-[calc(100vh-1rem)] border border-gray-300 overflow-auto px-5"
     >
-        <div class="h-full scrollbar-thin overflow-auto px-5 space-y-10">
+        <div class="h-full scrollbar-thin overflow-auto px-5 space-y-10 py-5">
             <div class="">
                 <h1 class="text-xl font-semibold capitalize">
                     create academic term
@@ -40,7 +47,7 @@
             <!-- for the form here -->
             <div class="">
                 <form
-                    action="?/createAcademicYear"
+                    action="?/createAcademicTerm"
                     method="POST"
                     use:enhance={() => {
                         isCreatingAcademic = true;
@@ -84,7 +91,7 @@
                                 valueError={fieldErrors("#/start_date")
                                     ?.detail || errorText}
                                 placeholder=""
-                                value=""
+                                value={currentDate}
                                 label="Start date"
                                 id="Start date"
                             />
@@ -100,28 +107,15 @@
                             />
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
                             <TextInput
-                                type="date"
-                                name="enrollment_starts_at"
-                                valueError={fieldErrors(
-                                    "#/enrollment_starts_at",
-                                )?.detail}
+                                type="text"
+                                name="sequence"
+                                valueError={fieldErrors("#/sequence")?.detail}
                                 placeholder=""
                                 value=""
-                                label="Enrollment opens at"
-                                id="Enrollment"
-                            />
-
-                            <TextInput
-                                type="date"
-                                name="enrollment_ends_at"
-                                valueError={fieldErrors("#/enrollment_ends_at")
-                                    ?.detail}
-                                placeholder=""
-                                value=""
-                                label="Enrollment closes at"
-                                id="Enrollment"
+                                label="Term Sequence"
+                                id="Sequence"
                             />
                         </div>
 
@@ -140,7 +134,7 @@
                         <StyledButton
                             isLoading={isCreatingAcademic}
                             title="Save academic year"
-                            label="Create year"
+                            label="Create Term"
                         />
                     </div>
                 </form>

@@ -161,9 +161,9 @@
                                                     height="1.5em"
                                                     class="shrink-0"
                                                 />
-                                                <span class=""
-                                                    >{child.label}</span
-                                                >
+                                                <span class="">
+                                                    {child.label}
+                                                </span>
                                             </a>
                                         {/each}
                                     </div>

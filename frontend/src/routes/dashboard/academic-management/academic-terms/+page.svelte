@@ -10,7 +10,7 @@
     import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 
     const { data }: PageProps = $props();
-    let title: string = $state("Academic years");
+    let title: string = $state("Academic Terms");
 
     const columns: ColumnDef<typeof features, AcademicTermResponse>[] = [
         {
@@ -93,7 +93,7 @@
 </script>
 
 <svelte:head>
-    <title>All Academic Years</title>
+    <title>All Academic Terms</title>
 </svelte:head>
 
 <div class="">
