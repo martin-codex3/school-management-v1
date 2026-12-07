@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
+    from app.models.academic_terms.academic_term import AcademicTerm
     from app.models.academic_years.academic_years import AcademicYear
     from app.models.branches.branch import Branch
     from app.models.tenant_user.tenant_user import TenantUser
@@ -62,3 +63,5 @@ class Tenant(Base):
     branches: Mapped[list[Branch]] = relationship(back_populates="tenant")
     # for the academic years
     academic_years: Mapped[list[AcademicYear]] = relationship(back_populates="tenant")
+    # for the academic terms
+    academic_terms: Mapped[list[AcademicTerm]] = relationship(back_populates="tenant")
