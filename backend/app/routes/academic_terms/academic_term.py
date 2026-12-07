@@ -38,6 +38,18 @@ async def crate_academic_term(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    if academic_term_data.start_date > academic_term_data.end_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Starting date cannot exceed the end date",
+        )
+
+    if academic_term_data.start_date == academic_term_data.end_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter valid duration between the dates",
+        )
+
     # we will check for duplicates
     statement = await session.execute(
         select(func.lower(AcademicYear.name) == academic_term_data.name.lower())
