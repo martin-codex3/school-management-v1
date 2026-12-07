@@ -101,7 +101,7 @@
                                 name="end_date"
                                 valueError={fieldErrors("#/end_date")?.detail}
                                 placeholder=""
-                                value=""
+                                value={currentDate}
                                 label="End date"
                                 id="End Date"
                             />
