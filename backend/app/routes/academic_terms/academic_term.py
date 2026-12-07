@@ -89,7 +89,7 @@ async def crate_academic_term(
 
 
 @academic_terms_router.get(
-    "/{user_id}",
+    "/{user_id}/all-academic-terms",
     response_model=list[AcademicTermResponseSchema],
 )
 async def get_all_academic_terms(
@@ -120,4 +120,10 @@ async def get_all_academic_terms(
         )
 
     # we will fetch all the academic terms based on the
-    statement = await session.execute(select(AcademicTerm).where(AcademicTerm))
+    statement = await session.execute(
+        select(AcademicTerm).where(AcademicTerm.tenant_id == Tenant.id)
+    )
+
+    academic_terms = statement.scalars().all()
+
+    return academic_terms
