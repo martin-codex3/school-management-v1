@@ -11,9 +11,6 @@ class CreateAcademicTermSchema(BaseModel):
     start_date: datetime
     end_date: datetime
     description: str = Field(min_length=10, max_length=100)
-    status: str = Field(default="draft")
-    created_date: datetime
-    updated_date: datetime
 
 
 class UpdateAcademicTermSchema(BaseModel):

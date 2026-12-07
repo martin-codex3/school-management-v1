@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.config.database.app_database import app_session
@@ -39,7 +39,9 @@ async def crate_academic_term(
         )
 
     # we will check for duplicates
-    statement = await session.execute(select(AcademicYear))
+    statement = await session.execute(
+        select(func.lower(AcademicYear.name) == academic_term_data.name.lower())
+    )
 
     academic_year = statement.scalars().first()
 
