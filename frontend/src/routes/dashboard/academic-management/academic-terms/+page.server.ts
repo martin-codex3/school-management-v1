@@ -1,7 +1,8 @@
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
-import { redirect, fail } from "@sveltejs/kit";
+import { redirect, fail, error } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
+import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
     const user = locals.user;
@@ -15,19 +16,20 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
     const payload = {}
 
     const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}`, {
-        method: "POST",
+        method: "GET",
         headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${access_token}`
         },
-        body: JSON.stringify(payload)
+
     });
 
 
     if (!response.ok) {
-        const problem: ValidationErrors = await response.json();
-        return fail(response.status, { problem });
+        error(response.status, "Failed to load the data")
     }
 
-    return { success: true }
+    const academic_terms: AcademicTermResponse[] = await response.json();
+
+    return { academic_terms }
 }

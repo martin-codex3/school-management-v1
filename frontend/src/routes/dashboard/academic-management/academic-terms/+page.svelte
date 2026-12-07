@@ -1,150 +1,101 @@
 <script lang="ts">
-    import StyledButton from "#lib/components/buttons/StyledButton.svelte";
-    import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
-    import TextInput from "#lib/components/inputs/TextInput.svelte";
-    import { enhance } from "$app/forms";
-    import { toast } from "svelte-sonner";
+    import { features } from "#lib/components/tables/table_features.ts";
+    import { createTable, type ColumnDef } from "@tanstack/svelte-table";
+    import { format } from "date-fns";
     import type { PageProps } from "./$types";
+    import DataTable from "#lib/components/tables/DataTable.svelte";
+    import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
+    import { toast } from "svelte-sonner";
+    import { goto } from "$app/navigation";
+    import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 
-    let isCreatingAcademic: boolean = $state(false);
+    const { data }: PageProps = $props();
+    let title: string = $state("Academic years");
 
-    const { form }: PageProps = $props();
-    let errorText: string = $state("");
+    const columns: ColumnDef<typeof features, AcademicTermResponse>[] = [
+        {
+            accessorKey: "name",
+            header: "Name",
+            sortFn: "auto",
+            filterFn: "includesString",
+        },
 
-    $effect(() => {
-        if (form?.problem?.detail) {
-            errorText = form?.problem?.detail;
-        }
+        {
+            accessorKey: "start_date",
+            header: "Start date",
+            sortFn: "datetime",
+            filterFn: "includesString",
+            cell: ({ row }) => {
+                return format(row.original.created_date, "MM/dd/yyyy");
+            },
+        },
 
-        if (form?.problem?.title) {
-            errorText = form?.problem?.detail;
-        }
+        {
+            accessorKey: "end_date",
+            header: "End date",
+            sortFn: "datetime",
+            cell: ({ cell, row }) => {
+                return format(row.original.created_date, "MM/dd/yyyy");
+            },
+        },
+
+        {
+            accessorKey: "status",
+            header: "Status",
+            sortFn: "alphaNumeric",
+            filterFn: "includesString",
+        },
+
+        {
+            accessorKey: "created_date",
+            header: "Created date",
+            sortFn: "datetime",
+            cell: ({ cell, row }) => {
+                return format(row.original.created_date, "MM/dd/yyyy");
+            },
+        },
+    ];
+
+    const table = createTable({
+        get features() {
+            return features;
+        },
+
+        get columns() {
+            return columns;
+        },
+
+        get data() {
+            return data.academic_terms;
+        },
+        enableSorting: true,
+        enableMultiSort: true,
+        enableColumnFilters: true,
+        enableFilters: true,
+        enableRowSelection: true,
+        enableMultiRowSelection: false,
     });
 
-    const fieldErrors = $derived((field: string) => {
-        return form?.problem?.errors?.find((e) => field === e.pointer);
+    const selectedAcademicYear = $derived(
+        table.getSelectedRowModel().rows[0]?.original ?? null,
+    );
+
+    $effect(() => {
+        if (selectedAcademicYear) {
+            toast.info(`${selectedAcademicYear.name} Selected`);
+
+            // we will navigate here
+            goto(`/dashboard/academic-management/${selectedAcademicYear.id}`, {
+                replace: false,
+            });
+        }
     });
 </script>
 
-<div class="h-screen overflow-hidden flex items-center justify-center">
-    <div
-        class="bg-white rounded-4xl py-5 w-full h-[calc(100vh-1rem)] border border-gray-300 overflow-auto px-5"
-    >
-        <div class="h-full scrollbar-thin overflow-auto px-5 space-y-10">
-            <div class="">
-                <h1 class="text-xl font-semibold capitalize">
-                    create academic term
-                </h1>
-            </div>
+<svelte:head>
+    <title>All Academic Years</title>
+</svelte:head>
 
-            <!-- for the form here -->
-            <div class="">
-                <form
-                    action="?/createAcademicYear"
-                    method="POST"
-                    use:enhance={() => {
-                        isCreatingAcademic = true;
-                        return async ({ result, update }) => {
-                            await update({ refreshAll: true });
-                            isCreatingAcademic = false;
-
-                            if (result.type === "failure") {
-                                toast.error(errorText);
-                            }
-
-                            if (result.type === "error") {
-                                toast.error(errorText);
-                            }
-
-                            if (result.type === "success") {
-                                toast.success(
-                                    "Academic year created successfully",
-                                );
-                            }
-                        };
-                    }}
-                >
-                    <div class="form__wrapper space-y-7">
-                        <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
-                            <TextInput
-                                type="text"
-                                name="name"
-                                valueError={fieldErrors("#/name")?.detail}
-                                placeholder=""
-                                value=""
-                                label="Name"
-                                id="Name"
-                            />
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <TextInput
-                                type="date"
-                                name="start_date"
-                                valueError={fieldErrors("#/start_date")
-                                    ?.detail || errorText}
-                                placeholder=""
-                                value=""
-                                label="Start date"
-                                id="Start date"
-                            />
-
-                            <TextInput
-                                type="date"
-                                name="end_date"
-                                valueError={fieldErrors("#/end_date")?.detail}
-                                placeholder=""
-                                value=""
-                                label="End date"
-                                id="End Date"
-                            />
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <TextInput
-                                type="date"
-                                name="enrollment_starts_at"
-                                valueError={fieldErrors(
-                                    "#/enrollment_starts_at",
-                                )?.detail}
-                                placeholder=""
-                                value=""
-                                label="Enrollment opens at"
-                                id="Enrollment"
-                            />
-
-                            <TextInput
-                                type="date"
-                                name="enrollment_ends_at"
-                                valueError={fieldErrors("#/enrollment_ends_at")
-                                    ?.detail}
-                                placeholder=""
-                                value=""
-                                label="Enrollment closes at"
-                                id="Enrollment"
-                            />
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
-                            <TextAreaInput
-                                name="description"
-                                valueError={fieldErrors("#/description")
-                                    ?.detail}
-                                placeholder=""
-                                value=""
-                                label="Description"
-                                id="Description"
-                            />
-                        </div>
-
-                        <StyledButton
-                            isLoading={isCreatingAcademic}
-                            title="Save academic year"
-                            label="Create year"
-                        />
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
+<div class="">
+    <DataTable table_title={title} {table} />
 </div>

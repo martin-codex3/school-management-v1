@@ -148,10 +148,9 @@
                                 <a
                                     href={link.to}
                                     title={link.label}
-                                    onclick={handleToggleExtraLinks}
                                     class={[
                                         "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
-                                        page.url.pathname === link.to
+                                        page.url.pathname.startsWith(link.to)
                                             ? "bg-purple-300 text-purple-950"
                                             : "",
                                     ]}
@@ -163,33 +162,30 @@
                                     <span class="">{link.label}</span>
                                 </a>
 
-                                {#if toggleLink}
-                                    <div
-                                        in:slide={{ axis: "y", duration: 50 }}
-                                        class="bg-gray-100 mx-2 rounded-tr-xl rounded-tl-xl px-4 space-y-2 py-2 rounded-bl-4xl rounded-br-4xl"
-                                    >
-                                        {#each link.extraLinks as child}
-                                            <a
-                                                href={child.to}
-                                                title={child.label}
-                                                class={[
-                                                    "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-2 px-4 rounded-full",
-                                                    activeLink(child.to)
-                                                        ? "bg-purple-200 text-purple-950"
-                                                        : "",
-                                                ]}
-                                            >
-                                                <link.icon
-                                                    height="1.5em"
-                                                    class="shrink-0"
-                                                />
-                                                <span class="">
-                                                    {child.label}
-                                                </span>
-                                            </a>
-                                        {/each}
-                                    </div>
-                                {/if}
+                                <div
+                                    class="bg-gray-100 mx-2 rounded-tr-xl rounded-tl-xl px-4 space-y-2 py-2 rounded-bl-4xl rounded-br-4xl"
+                                >
+                                    {#each link.extraLinks as child}
+                                        <a
+                                            href={child.to}
+                                            title={child.label}
+                                            class={[
+                                                "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-2 px-4 rounded-full",
+                                                activeLink(child.to)
+                                                    ? "bg-purple-200 text-purple-950"
+                                                    : "",
+                                            ]}
+                                        >
+                                            <link.icon
+                                                height="1.5em"
+                                                class="shrink-0"
+                                            />
+                                            <span class="">
+                                                {child.label}
+                                            </span>
+                                        </a>
+                                    {/each}
+                                </div>
                             {:else}
                                 <a
                                     href={link.to}
