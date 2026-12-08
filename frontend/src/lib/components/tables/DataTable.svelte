@@ -1,4 +1,7 @@
-<script lang="ts">
+<script
+    lang="ts"
+    generics="TFeatures extends TableFeatures, TData extends RowData"
+>
     import { createTable, FlexRender } from "@tanstack/svelte-table";
 
     import IconArrowsUpDown from "@iconify-svelte/tabler/arrows-up-down";
@@ -8,11 +11,33 @@
     import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
     import { features } from "./table_features";
+    import type {
+        SvelteTable,
+        TableFeatures,
+        RowData,
+    } from "@tanstack/svelte-table";
+
+    interface Props {
+        table_title: string;
+        table: SvelteTable<TFeatures, TData>;
+    }
 
     let { table_title, table } = $props();
 
     // for the pages count
     const allPagesCount: number[] = [10, 20, 30, 40, 50];
+
+    const rowStatus = {
+        draft: "bg-red-200 text-red-900",
+        upcoming: "bg-blue-200 text-blue-900",
+        active: "bg-green-200 text-green-900",
+        completed: "bg-orange-200 text-orange-900",
+        archived: "bg-red-200 text-red-900",
+    };
+
+    $effect(() => {
+        console.log(table);
+    });
 </script>
 
 <div class="h-screen flex items-center justify-between overflow-hidden">
@@ -88,6 +113,8 @@
 
                 <tbody>
                     {#each table.getRowModel().rows as rows (rows.id)}
+                        {@const status = rows.original.status}
+
                         <tr
                             onclick={rows.getToggleSelectedHandler()}
                             class={[
@@ -95,6 +122,9 @@
                                 rows.getIsSelected()
                                     ? "bg-green-50 text-green-950"
                                     : "odd:bg-gray-100 even:bg-white",
+                                status === "draft"
+                                    ? "bg-yellow-200 text-yellow-800"
+                                    : "",
                             ]}
                         >
                             {#each rows.getAllCells() as cell (cell.id)}

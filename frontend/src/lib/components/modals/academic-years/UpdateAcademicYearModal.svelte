@@ -7,6 +7,7 @@
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
     import { fade, fly } from "svelte/transition";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
+    import SelectInput from "#lib/components/inputs/SelectInput.svelte";
 
     interface Props {
         closeModal: () => void;
@@ -95,6 +96,20 @@
                     valueError={fieldError(`#/${name}`)?.detail}
                     value={fieldValue}
                 />
+            {:else if name === "status"}
+                <SelectInput
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    fieldError={fieldError(`#/${name}`)?.detail}
+                >
+                    <option value="">Select status</option>
+                    <option value="draft">Draft</option>
+                    <option value="upcoming">Upcomming</option>
+                    <option value="pending">Pending</option>
+                    <option value="active">Active</option>
+                </SelectInput>
             {:else}
                 <TextInput
                     type="text"
