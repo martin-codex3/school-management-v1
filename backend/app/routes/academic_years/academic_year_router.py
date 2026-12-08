@@ -99,19 +99,6 @@ async def create_academic_year(
             detail="Enter dates with a valid duration",
         )
 
-    # we will check if there is already an active academic year
-    statement = await session.execute(
-        select(AcademicYear).where(AcademicYear.status == "active")
-    )
-
-    academic_year_status = statement.scalars().first()
-
-    if academic_year_status:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="You can only have one academic year per cycle",
-        )
-
     statement = await session.execute(
         select(AcademicYear).where(AcademicYear.name == academic_year_data.name)
     )
@@ -210,7 +197,8 @@ async def update_acadmic_year(
     academic_year_data: UpdateAcademicYearSchema,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
-    """This will be used to update the academic years"""
+    """This will be used to update the academic years."""
+
     if user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -218,7 +206,7 @@ async def update_acadmic_year(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    # we will get the academic year want to update
+    # Get the tenant
     statement = await session.execute(
         select(Tenant)
         .join(TenantUser, TenantUser.tenant_id == Tenant.id)
@@ -229,28 +217,56 @@ async def update_acadmic_year(
 
     if not tenant:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Tenant not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Tenant not found",
         )
 
+    # Get the academic year being updated
     statement = await session.execute(
         select(AcademicYear)
         .options(selectinload(AcademicYear.academic_terms))
-        .where(AcademicYear.tenant_id == tenant.id, AcademicYear.id == academic_year_id)
+        .where(
+            AcademicYear.tenant_id == tenant.id,
+            AcademicYear.id == academic_year_id,
+        )
     )
 
     academic_year = statement.scalars().first()
 
     if not academic_year:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Academic year not found"
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Academic year not found",
         )
 
+    # Get the requested update fields
     academic_year_data_dict = academic_year_data.model_dump(exclude_unset=True)
 
-    for keys, values in academic_year_data_dict.items():
-        setattr(academic_year, keys, values)
+    # Only check when assigning the active status
+    if academic_year_data_dict.get("status") == "active":
+        statement = await session.execute(
+            select(AcademicYear.id)
+            .where(
+                AcademicYear.status == "active",
+                AcademicYear.tenant_id == tenant.id,
+                AcademicYear.id != academic_year_id,
+            )
+            .limit(1)
+        )
 
-    session.add(academic_year)
+        active_academic_year = statement.scalar_one_or_none()
+
+        if active_academic_year is not None:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="An active academic year already exists for this school.",
+            )
+
+    # Apply updates
+    for key, value in academic_year_data_dict.items():
+        setattr(academic_year, key, value)
+
     await session.commit()
     await session.refresh(academic_year)
+
     return academic_year
