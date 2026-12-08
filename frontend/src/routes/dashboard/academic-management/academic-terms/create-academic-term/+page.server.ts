@@ -7,12 +7,25 @@ export const actions: Actions = {
         const user = locals.user;
 
         if (!user) {
-            redirect(307, "/")
+            redirect(307, "/");
         }
 
         const access_token = locals.token;
 
-        const payload = {}
+        const data = await request.formData();
+        const name = data.get("name")?.toString().trim() ?? "";
+        const start_date = data.get("start_date")?.toString().trim() ?? "";
+        const end_date = data.get("end_date")?.toString().trim() ?? "";
+        const sequence = data.get("sequence")?.toString().trim() ?? "";
+        const description = data.get("description")?.toString().trim() ?? "";
+
+        const payload = {
+            "name": name,
+            "start_date": start_date,
+            "end_date": end_date,
+            "sequence": sequence,
+            "description": description
+        }
 
         const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}`, {
             method: "POST",
@@ -23,13 +36,12 @@ export const actions: Actions = {
             body: JSON.stringify(payload)
         });
 
-
         if (!response.ok) {
             const problem: ValidationErrors = await response.json();
-            return fail(response.status, { problem });
+
+            return fail(response.status, { problem })
         }
 
         return { success: true }
-
     }
 } 

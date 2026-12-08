@@ -6,6 +6,7 @@
     import { toast } from "svelte-sonner";
     import type { PageProps } from "./$types";
     import { formatISO9075 } from "date-fns";
+    import SelectInput from "#lib/components/inputs/SelectInput.svelte";
 
     let isCreatingAcademic: boolean = $state(false);
 
@@ -72,7 +73,7 @@
                     }}
                 >
                     <div class="form__wrapper space-y-7">
-                        <div class="grid grid-cols-1 md:grid-cols-1 gap-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <TextInput
                                 type="text"
                                 name="name"
@@ -82,14 +83,23 @@
                                 label="Name"
                                 id="Name"
                             />
+
+                            <SelectInput
+                                name="name"
+                                fieldError={fieldErrors("#/name")?.detail}
+                                placeholder=""
+                                label="Academic year"
+                                id="AcademicYear"
+                            >
+                                <option value="">Select academic year</option>
+                            </SelectInput>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <TextInput
                                 type="date"
                                 name="start_date"
-                                valueError={fieldErrors("#/start_date")
-                                    ?.detail || errorText}
+                                valueError={fieldErrors("#/start_date")?.detail}
                                 placeholder=""
                                 value={currentDate}
                                 label="Start date"
@@ -114,7 +124,7 @@
                                 valueError={fieldErrors("#/sequence")?.detail}
                                 placeholder=""
                                 value=""
-                                label="Term Sequence"
+                                label="Term sequence"
                                 id="Sequence"
                             />
                         </div>
