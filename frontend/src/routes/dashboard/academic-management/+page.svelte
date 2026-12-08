@@ -88,6 +88,8 @@
                 replace: false,
             });
         }
+
+        $inspect(table.getRowModel().rows[0].original.status);
     });
 </script>
 

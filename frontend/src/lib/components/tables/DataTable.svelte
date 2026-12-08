@@ -10,7 +10,7 @@
     import IconSearch from "@iconify-svelte/tabler/refresh";
     import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
-    import { features } from "./table_features";
+
     import type {
         SvelteTable,
         TableFeatures,
@@ -27,12 +27,19 @@
     // for the pages count
     const allPagesCount: number[] = [10, 20, 30, 40, 50];
 
-    const rowStatus = {
-        draft: "bg-red-200 text-red-900",
-        upcoming: "bg-blue-200 text-blue-900",
-        active: "bg-green-200 text-green-900",
-        completed: "bg-orange-200 text-orange-900",
-        archived: "bg-red-200 text-red-900",
+    const getRowStatus = (rowStatus: string) => {
+        switch (rowStatus.toLowerCase()) {
+            case "draft":
+                return "bg-yellow-100 text-yellow-900 rounded-lg px-2 py-2 capitalize text-sm";
+            case "upcoming":
+                return "bg-blue-200 text-blue-900 rounded-lg px-2 py-2 capitalize text-sm";
+            case "active":
+                return "bg-green-200 text-green-900 rounded-lg px-2 py-2 capitalize text-sm";
+            case "completed":
+                return "bg-orange-200 text-orange-900 rounded-lg px-2 py-2 capitalize text-sm";
+            case "archived":
+                return "bg-red-200 text-red-900 rounded-lg px-2 py-2 capitalize text-sm";
+        }
     };
 
     $effect(() => {
@@ -122,14 +129,23 @@
                                 rows.getIsSelected()
                                     ? "bg-green-50 text-green-950"
                                     : "odd:bg-gray-100 even:bg-white",
-                                status === "draft"
-                                    ? "bg-yellow-200 text-yellow-800"
-                                    : "",
                             ]}
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
-                                <td class="p-4 py-4 text-start">
-                                    <FlexRender {cell} />
+                                <td class="text-start p-4">
+                                    {#if cell.column.id === "status"}
+                                        <span
+                                            class={[
+                                                getRowStatus(
+                                                    cell.getValue().toString(),
+                                                ),
+                                            ]}
+                                        >
+                                            {cell.getValue()}
+                                        </span>
+                                    {:else}
+                                        <FlexRender {cell} />
+                                    {/if}
                                 </td>
                             {/each}
                         </tr>
