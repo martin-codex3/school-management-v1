@@ -20,7 +20,7 @@ academic_terms_router = APIRouter()
 
 
 @academic_terms_router.post(
-    "/{user_id}/academic-term/{academic_year_id}",
+    "/{user_id}/create-academic-term/{academic_year_id}",
     status_code=status.HTTP_201_CREATED,
     response_model=AcademicTermResponseSchema,
 )

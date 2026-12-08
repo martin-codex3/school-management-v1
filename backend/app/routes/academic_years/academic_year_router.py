@@ -64,6 +64,7 @@ async def get_all_academic_years(
     return academic_years
 
 
+# for creating a new academic year
 @academic_years_router.post(
     "/{user_id}",
     status_code=status.HTTP_201_CREATED,
@@ -96,6 +97,19 @@ async def create_academic_year(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Enter dates with a valid duration",
+        )
+
+    # we will check if there is already an active academic year
+    statement = await session.execute(
+        select(AcademicYear).where(AcademicYear.status == "active")
+    )
+
+    academic_year_status = statement.scalars().first()
+
+    if academic_year_status:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="You can only have one academic year per cycle",
         )
 
     statement = await session.execute(
