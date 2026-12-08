@@ -106,9 +106,10 @@
                 >
                     <option value="">Select status</option>
                     <option value="draft">Draft</option>
-                    <option value="upcoming">Upcomming</option>
                     <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
                     <option value="active">Active</option>
+                    <option value="archived">Archived</option>
                 </SelectInput>
             {:else}
                 <TextInput

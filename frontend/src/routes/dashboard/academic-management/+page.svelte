@@ -1,7 +1,7 @@
 <script lang="ts">
     import { features } from "#lib/components/tables/table_features.ts";
     import { createTable, type ColumnDef } from "@tanstack/svelte-table";
-    import { format } from "date-fns";
+    import { format, formatISO9075 } from "date-fns";
     import type { PageProps } from "./$types";
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
@@ -17,6 +17,9 @@
             header: "Name",
             sortFn: "auto",
             filterFn: "includesString",
+            cell: ({ row }) => {
+                return `${row.original.name.slice(0, 15)} ...`;
+            },
         },
 
         {
@@ -25,7 +28,9 @@
             sortFn: "datetime",
             filterFn: "includesString",
             cell: ({ row }) => {
-                return format(row.original.created_date, "MM/dd/yyyy");
+                return formatISO9075(row.original.start_date, {
+                    representation: "date",
+                });
             },
         },
 
@@ -33,8 +38,10 @@
             accessorKey: "end_date",
             header: "End date",
             sortFn: "datetime",
-            cell: ({ cell, row }) => {
-                return format(row.original.created_date, "MM/dd/yyyy");
+            cell: ({ row }) => {
+                return formatISO9075(row.original.end_date, {
+                    representation: "date",
+                });
             },
         },
 
@@ -49,8 +56,10 @@
             accessorKey: "created_date",
             header: "Created date",
             sortFn: "datetime",
-            cell: ({ cell, row }) => {
-                return format(row.original.created_date, "MM/dd/yyyy");
+            cell: ({ row }) => {
+                return formatISO9075(row.original.created_date, {
+                    representation: "date",
+                });
             },
         },
     ];

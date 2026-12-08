@@ -2,7 +2,7 @@
     lang="ts"
     generics="TFeatures extends TableFeatures, TData extends RowData"
 >
-    import { createTable, FlexRender } from "@tanstack/svelte-table";
+    import { FlexRender } from "@tanstack/svelte-table";
 
     import IconArrowsUpDown from "@iconify-svelte/tabler/arrows-up-down";
     import IconSortAscending from "@iconify-svelte/tabler/sort-ascending";
@@ -30,8 +30,8 @@
     const getRowStatus = (rowStatus: string) => {
         switch (rowStatus.toLowerCase()) {
             case "draft":
-                return "bg-yellow-100 text-yellow-900 rounded-lg px-2 py-2 capitalize text-sm";
-            case "upcoming":
+                return "bg-yellow-200 text-yellow-900 rounded-lg px-2 py-2 capitalize text-sm";
+            case "pending":
                 return "bg-blue-200 text-blue-900 rounded-lg px-2 py-2 capitalize text-sm";
             case "active":
                 return "bg-green-200 text-green-900 rounded-lg px-2 py-2 capitalize text-sm";
@@ -41,10 +41,6 @@
                 return "bg-red-200 text-red-900 rounded-lg px-2 py-2 capitalize text-sm";
         }
     };
-
-    $effect(() => {
-        console.log(table);
-    });
 </script>
 
 <div class="h-screen flex items-center justify-between overflow-hidden">
