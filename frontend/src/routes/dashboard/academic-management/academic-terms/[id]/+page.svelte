@@ -38,15 +38,23 @@
             title: "Academic year name",
             description: "Display name",
             iconData: CalendarStatsIcon,
-            value: data.academic_year.name,
+            value: data.academic_term.name,
             name: "name",
+        },
+        {
+            label: "Name",
+            title: "Academic term sequence",
+            description: "Sequence",
+            iconData: CalendarStatsIcon,
+            value: data.academic_term.sequence,
+            name: "sequence",
         },
         {
             label: "Start date",
             title: "Academic year start date",
             description: "Date for academic year",
             iconData: CalendarEventIcon,
-            value: formatISO9075(data.academic_year.start_date, {
+            value: formatISO9075(data.academic_term.start_date, {
                 representation: "date",
             }),
             name: "start_date",
@@ -56,37 +64,18 @@
             title: "Academic year end date",
             description: "Date for academic year",
             iconData: CalendarCheckIcon,
-            value: formatISO9075(data.academic_year.end_date, {
+            value: formatISO9075(data.academic_term.end_date, {
                 representation: "date",
             }),
             name: "end_date",
         },
-        {
-            label: "Enrollment starts at",
-            title: "Enrollment start date",
-            description: "Date and time",
-            iconData: ClockPlayIcon,
-            value: formatISO9075(data.academic_year.enrollment_starts_at, {
-                representation: "date",
-            }),
-            name: "enrollment_starts_at",
-        },
-        {
-            label: "Enrollment ends at",
-            title: "Enrollment end date",
-            description: "Date and time",
-            iconData: ClockStopIcon,
-            value: formatISO9075(data.academic_year.enrollment_ends_at, {
-                representation: "date",
-            }),
-            name: "enrollment_ends_at",
-        },
+
         {
             label: "Description",
             title: "Academic year description",
             description: "Notes or summary",
             iconData: FileDescriptionIcon,
-            value: data.academic_year.description,
+            value: data.academic_term.description,
             name: "description",
         },
         {
@@ -94,7 +83,7 @@
             title: "Status",
             description: "Current lifecycle status",
             iconData: ActivityIcon,
-            value: data.academic_year.status,
+            value: data.academic_term.status,
             name: "status",
         },
         {
@@ -102,7 +91,7 @@
             title: "Created Date",
             description: "Timestamp",
             iconData: CalendarPlusIcon,
-            value: formatISO9075(data.academic_year.created_date, {
+            value: formatISO9075(data.academic_term.created_date, {
                 representation: "date",
             }),
             name: "created_date",
@@ -112,7 +101,7 @@
             title: "Updated Date",
             description: "Timestamp",
             iconData: CalendarCogIcon,
-            value: formatISO9075(data.academic_year.updated_date, {
+            value: formatISO9075(data.academic_term.updated_date, {
                 representation: "date",
             }),
             name: "updated_date",
@@ -162,7 +151,7 @@
                 <!-- for the content here -->
                 <div class="space-y-2">
                     <h1 class="font-semibold text-xl first-letter:uppercase">
-                        {data.academic_year.name}
+                        {data.academic_term.name}
                     </h1>
                     <div class="flex items-center gap-5">
                         <p
@@ -170,7 +159,7 @@
                         >
                             <span class="font-semibold">ends at:</span>
                             <span>
-                                {formatISO9075(data.academic_year.start_date, {
+                                {formatISO9075(data.academic_term.start_date, {
                                     representation: "date",
                                 })}
                             </span>
@@ -181,7 +170,7 @@
                         >
                             <span class="font-semibold">ends at:</span>
                             <span>
-                                {formatISO9075(data.academic_year.end_date, {
+                                {formatISO9075(data.academic_term.end_date, {
                                     representation: "date",
                                 })}
                             </span>
@@ -215,41 +204,6 @@
                                 )}
                         />
                     {/each}
-                </div>
-
-                <!-- for the associated academic terms -->
-                <div class="space-y-5">
-                    <div>
-                        <h1 class="text-xl font-semibold capitalize">
-                            academic terms
-                        </h1>
-                    </div>
-
-                    <div>
-                        {#if data.academic_year.academic_terms.length === 0}
-                            <div
-                                class="py-10 flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-xl"
-                            >
-                                <IconEmptyImogi
-                                    height="2.5em"
-                                    class="shrink-0"
-                                />
-                                <h1
-                                    class="text-lg font-bold first-letter:capitalize"
-                                >
-                                    empty academic terms
-                                </h1>
-                            </div>
-                        {:else}
-                            {#each data.academic_year.academic_terms as academicTerms}
-                                <div class="grid grid-cols-2 gap-5">
-                                    <div>
-                                        <h1>hey</h1>
-                                    </div>
-                                </div>
-                            {/each}
-                        {/if}
-                    </div>
                 </div>
             </div>
         </div>
