@@ -16,6 +16,8 @@
     import AcademicYearDetailsCard from "#lib/components/cards/AcademicYearDetailsCard.svelte";
     import UpdateAcademicYearModal from "#lib/components/modals/academic-years/UpdateAcademicYearModal.svelte";
     import IconEmptyImogi from "@iconify-svelte/tabler/file-broken";
+    import AcademicTermDetailsCard from "#lib/components/cards/AcademicTermDetailsCard.svelte";
+    import UpdateAcademicTermModal from "#lib/components/modals/academic-terms/UpdateAcademicTermModal.svelte";
 
     const { data, form }: PageProps = $props();
 
@@ -183,7 +185,7 @@
             <div class="space-y-10">
                 <div class="space-y-1">
                     {#each academicYearsData as academicYears, index (academicYears.name)}
-                        <AcademicYearDetailsCard
+                        <AcademicTermDetailsCard
                             title={academicYears.title}
                             value={academicYears.label === "Description"
                                 ? academicYears.value.slice(0, 20)
@@ -211,7 +213,7 @@
 </div>
 
 {#if toggleUpdateModal}
-    <UpdateAcademicYearModal
+    <UpdateAcademicTermModal
         closeModal={handleCloseUpdateModal}
         name={fieldName}
         label={fieldLabel}
