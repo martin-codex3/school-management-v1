@@ -14,6 +14,7 @@ from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.academic_terms.academic_term_schemas import (
     AcademicTermResponseSchema,
     CreateAcademicTermSchema,
+    UpdateAcademicTermSchema,
 )
 from app.services.user_service import CurrentUser
 
@@ -224,3 +225,51 @@ async def get_single_academic_term(
         )
 
     return academic_term
+
+
+# for updating the academic term
+@academic_terms_router.patch(
+    "/{user_id}/update-academic-term/${academic_term_id}",
+    response_model=AcademicTermResponseSchema,
+)
+async def update_academic_term(
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    academic_term_id: uuid.UUID,
+    academic_term_data: UpdateAcademicTermSchema,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will be used to update the academic terms"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    statement = await session.execute(
+        select(Tenant)
+        .join(TenantUser, Tenant.id == TenantUser.tenant_id)
+        .where(TenantUser.application_user_id == user_id)
+    )
+
+    tenant = statement.scalars().first()
+
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST, detail="Failed to get thet tenant"
+        )
+
+    # we will fetch the academic term details
+    statement = await session.execute(
+        select(AcademicTerm).where(
+            AcademicTerm.id == academic_term_id, AcademicTerm.tenant_id == tenant.id
+        )
+    )
+
+    academic_term = statement.scalars().first()
+
+    if not academic_term:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Academic term not found"
+        )
