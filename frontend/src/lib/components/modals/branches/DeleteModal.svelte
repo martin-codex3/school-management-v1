@@ -1,7 +1,7 @@
 <script lang="ts">
     import IconAlert from "@iconify-svelte/tabler/alert-triangle";
     import { cubicOut } from "svelte/easing";
-    import { fly } from "svelte/transition";
+    import { fade, fly } from "svelte/transition";
     import LoadingSvg from "@iconify-svelte/svg-spinners/180-ring";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
@@ -31,11 +31,13 @@
 </script>
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed inset-0 flex items-center justify-center z-50 bg-black/30 backdrop-blur-xs"
 >
     <div
-        in:fly={{ y: -30, duration: 200 }}
-        out:fly={{ y: 30, easing: cubicOut, duration: 200 }}
+        in:fly={{ y: -100, duration: 300 }}
+        out:fly={{ y: -100, duration: 300 }}
         class="bg-white rounded-4xl w-sm space-y-5 px-8 py-5"
     >
         <div class="flex items-center gap-3">
