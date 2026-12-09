@@ -11,7 +11,9 @@
     import CalendarPlusIcon from "@iconify-svelte/tabler/calendar-plus";
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
     import AcademicTermDetailsCard from "#lib/components/cards/AcademicTermDetailsCard.svelte";
+    import IconBin from "@iconify-svelte/tabler/trash";
     import UpdateAcademicTermModal from "#lib/components/modals/academic-terms/UpdateAcademicTermModal.svelte";
+    import DeleteModal from "#lib/components/modals/branches/DeleteModal.svelte";
 
     const { data, form }: PageProps = $props();
 
@@ -126,6 +128,16 @@
     const handleCloseUpdateModal = () => {
         toggleUpdateModal = false;
     };
+
+    let openDeleteModal: boolean = $state(false);
+
+    const handleOpenDeleteModal = () => {
+        openDeleteModal = true;
+    };
+
+    const handleCloseDeleteModal = () => {
+        openDeleteModal = false;
+    };
 </script>
 
 <svelte:head>
@@ -134,7 +146,7 @@
 
 <div class="h-screen flex items-center justify-center">
     <div
-        class="h-[calc(100vh-1rem)] w-full bg-white border px-3 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
+        class="relative h-[calc(100vh-1rem)] w-full bg-white border px-3 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
     >
         <div class="h-full px-5 overflow-auto scrollbar-thin space-y-10 py-4">
             <!-- for the header -->
@@ -207,6 +219,21 @@
                 </div>
             </div>
         </div>
+
+        <!-- for the delete button here -->
+        <div
+            class="absolute bottom-3 right-0 left-0 flex items-center justify-center"
+        >
+            <button
+                aria-label="delete button"
+                title="Delete Academic Year"
+                onclick={handleOpenDeleteModal}
+                class="flex items-center justify-center p-2 gap-2 rounded-full cursor-pointer drop-shadow-sm bg-red-200 text-red-600"
+            >
+                <IconBin height="1.7em" class="shrink-0" />
+                <span>Delete</span>
+            </button>
+        </div>
     </div>
 </div>
 
@@ -218,4 +245,8 @@
         fieldValue={`${fieldValue}`}
         {form}
     />
+{/if}
+
+{#if openDeleteModal}
+    <DeleteModal closeModal={handleCloseDeleteModal} {form} />
 {/if}
