@@ -78,6 +78,20 @@ async def crate_academic_term(
             detail="That academic term already created",
         )
 
+    # we will check if the sequence already exists
+    statement = await session.execute(
+        select(func.lower(AcademicTerm.sequence) == academic_term_data.sequence.lower())
+    )
+
+    academic_term_sequence = statement.scalars().first()
+
+    if academic_term_sequence:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="That academic term sequence already created",
+        )
+
+    # we will get the associated academic term here
     statement = await session.execute(
         select(AcademicYear).where(AcademicYear.id == academic_year_id)
     )

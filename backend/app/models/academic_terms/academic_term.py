@@ -20,7 +20,7 @@ class AcademicTerm(Base):
     )
 
     name: Mapped[str] = mapped_column(String(255), index=True)
-    sequence: Mapped[str] = mapped_column(String(255))
+    sequence: Mapped[str] = mapped_column(String(255), unique=True)
     start_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
