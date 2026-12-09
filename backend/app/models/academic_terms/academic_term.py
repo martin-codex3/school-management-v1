@@ -19,7 +19,7 @@ class AcademicTerm(Base):
         primary_key=True, default=lambda: uuid.uuid4()
     )
 
-    name: Mapped[str] = mapped_column(String(255), index=True)
+    name: Mapped[str] = mapped_column(String(255), index=True, unique=True)
     sequence: Mapped[str] = mapped_column(String(255), unique=True)
     start_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)

@@ -308,7 +308,7 @@ async def update_academic_term(
 
 
 # for deleting the academic term
-@academic_terms_router.delete("/{user_id}/delete-academic-term/${academic_term_id}")
+@academic_terms_router.delete("/{user_id}/delete-academic-term/{academic_term_id}")
 async def delete_academic_year(
     user_id: uuid.UUID,
     current_user: CurrentUser,
