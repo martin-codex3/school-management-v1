@@ -32,6 +32,9 @@ class DepartmentService:
         """This will check if the departmenmt already exists"""
         tenant = await self.get_current_tenant(current_user, session)
 
+        if not tenant:
+            return None
+
         statement = await session.execute(
             select(Department).where(
                 func.lower(Department.department_name)
