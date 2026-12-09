@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
+    from app.models.departments.department_model import Department
     from app.models.tenant.tenant import Tenant
 
 
@@ -43,3 +44,4 @@ class Branch(Base):
         ForeignKey("tenants.id"), primary_key=True
     )
     tenant: Mapped[Tenant] = relationship(back_populates="branches")
+    departments = Mapped[list[Department]] = relationship(back_populates="branch")

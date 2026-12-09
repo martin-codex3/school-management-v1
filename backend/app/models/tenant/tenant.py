@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from app.models.academic_terms.academic_term import AcademicTerm
     from app.models.academic_years.academic_years import AcademicYear
     from app.models.branches.branch import Branch
+    from app.models.departments.department_model import Department
     from app.models.tenant_user.tenant_user import TenantUser
 
 
@@ -65,3 +66,5 @@ class Tenant(Base):
     academic_years: Mapped[list[AcademicYear]] = relationship(back_populates="tenant")
     # for the academic terms
     academic_terms: Mapped[list[AcademicTerm]] = relationship(back_populates="tenant")
+    # for the departments
+    departments: Mapped[list[Department]] = relationship(back_populates="tenant")
