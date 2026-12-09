@@ -4,6 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.config.database.app_database import app_session
 from app.models.academic_terms.academic_term import AcademicTerm
@@ -39,6 +40,18 @@ async def crate_academic_term(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    statement = await session.execute(
+        select(AcademicYear).options(selectinload(AcademicYear.academic_terms))
+    )
+
+    academic_terms = statement.scalars().all()
+
+    if len(academic_terms) >= 4:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You cannot have more 4 academic terms per one academic year",
+        )
+
     if academic_term_data.start_date > academic_term_data.end_date:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -67,7 +80,9 @@ async def crate_academic_term(
 
     # we will check for duplicates
     statement = await session.execute(
-        select(func.lower(AcademicTerm.name) == academic_term_data.name.lower())
+        select(AcademicTerm).where(
+            func.lower(AcademicTerm.name) == academic_term_data.name.lower()
+        )
     )
 
     academic_term = statement.scalars().first()
@@ -80,7 +95,9 @@ async def crate_academic_term(
 
     # we will check if the sequence already exists
     statement = await session.execute(
-        select(func.lower(AcademicTerm.sequence) == academic_term_data.sequence.lower())
+        select(AcademicTerm.sequence).where(
+            AcademicTerm.sequence == academic_term_data.sequence
+        )
     )
 
     academic_term_sequence = statement.scalars().first()
@@ -117,6 +134,7 @@ async def crate_academic_term(
     return new_academic_term
 
 
+# for fetching all the academic terms
 @academic_terms_router.get(
     "/{user_id}/all-academic-terms",
     response_model=list[AcademicTermResponseSchema],
@@ -156,3 +174,13 @@ async def get_all_academic_terms(
     academic_terms = statement.scalars().all()
 
     return academic_terms
+
+
+@academic_terms_router.get("/{user_id}/academic-term-details/{academic_term_id}")
+async def get_single_academic_term(
+    user_id: uuid.UUID,
+    academic_term_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get an academic year by id"""
