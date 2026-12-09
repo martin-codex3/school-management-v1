@@ -273,3 +273,34 @@ async def update_academic_term(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Academic term not found"
         )
+
+    # we will check if there is alredy an active academic term
+    academic_term_data_dict = academic_term_data.model_dump(
+        exclude_unset=True, exclude_none=True
+    )
+
+    if academic_term_data_dict.get("status") == "active":
+        # we will fetch all the academic years
+        statement = await session.execute(
+            select(AcademicTerm).where(
+                AcademicTerm.status == "active",
+                AcademicTerm.tenant_id == tenant.id,
+                AcademicTerm.id != academic_term.id,
+            )
+        )
+
+        is_active_academic_term = statement.scalars().first()
+
+        if is_active_academic_term:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="There is already an active academic year",
+            )
+
+    for keys, values in academic_term_data_dict.items():
+        setattr(academic_term, keys, values)
+
+    session.add(academic_term)
+    await session.commit()
+    await session.refresh(academic_term)
+    return academic_term
