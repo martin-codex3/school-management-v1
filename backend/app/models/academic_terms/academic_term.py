@@ -37,6 +37,7 @@ class AcademicTerm(Base):
     )
     updated_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
         server_default=func.now(),
         onupdate=func.now(),
         nullable=False,
