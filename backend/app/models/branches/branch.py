@@ -44,4 +44,4 @@ class Branch(Base):
         ForeignKey("tenants.id"), primary_key=True
     )
     tenant: Mapped[Tenant] = relationship(back_populates="branches")
-    departments = Mapped[list[Department]] = relationship(back_populates="branch")
+    departments: Mapped[list[Department]] = relationship(back_populates="branch")
