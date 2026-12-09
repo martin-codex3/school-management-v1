@@ -51,6 +51,20 @@ async def crate_academic_term(
             detail="Enter valid duration between the dates",
         )
 
+    # we will get the tenant
+    statement = await session.execute(
+        select(Tenant)
+        .join(TenantUser, TenantUser.tenant_id == Tenant.id)
+        .where(TenantUser.application_user_id == user_id)
+    )
+
+    tenant = statement.scalars().first()
+
+    if not tenant:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Tenant not found"
+        )
+
     # we will check for duplicates
     statement = await session.execute(
         select(func.lower(AcademicTerm.name) == academic_term_data.name.lower())
@@ -80,6 +94,7 @@ async def crate_academic_term(
     academic_term_dict = academic_term_data.model_dump()
     new_academic_term = AcademicTerm(**academic_term_dict)
     new_academic_term.academic_year = academic_year
+    new_academic_term.tenant = tenant
 
     # we will assign the tenant_id and the dates here
     session.add(new_academic_term)
