@@ -76,18 +76,21 @@
         enableMultiRowSelection: false,
     });
 
-    const selectedAcademicYear = $derived(
+    const selectedAcademicTerm = $derived(
         table.getSelectedRowModel().rows[0]?.original ?? null,
     );
 
     $effect(() => {
-        if (selectedAcademicYear) {
-            toast.info(`${selectedAcademicYear.name} Selected`);
+        if (selectedAcademicTerm) {
+            toast.info(`${selectedAcademicTerm.name} Selected`);
 
             // we will navigate here
-            goto(`/dashboard/academic-management/${selectedAcademicYear.id}`, {
-                replace: false,
-            });
+            goto(
+                `/dashboard/academic-management/academic-terms/${selectedAcademicTerm.id}`,
+                {
+                    replace: false,
+                },
+            );
         }
     });
 </script>

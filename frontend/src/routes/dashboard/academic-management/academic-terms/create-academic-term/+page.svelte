@@ -36,13 +36,19 @@
 
     // we will filter only the academic years with the active status
     const activeAcademicYears = $derived(
-        data.academic_years.filter((academic) => academic.status === "active"),
+        data?.academic_years?.filter(
+            (academic) => academic.status === "active",
+        ),
     );
 
     $effect(() => {
         $inspect(activeAcademicYears);
     });
 </script>
+
+<svelte:head>
+    <title>Create Academic Term</title>
+</svelte:head>
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
     <div
