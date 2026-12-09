@@ -10,16 +10,17 @@
 
     let isCreatingAcademic: boolean = $state(false);
 
-    const { form }: PageProps = $props();
+    const { form, data }: PageProps = $props();
+
     let errorText: string = $state("");
 
     $effect(() => {
-        if (form?.problem?.detail) {
-            errorText = form?.problem?.detail;
+        if (form?.problem?.title) {
+            errorText = form?.problem?.title;
         }
 
-        if (form?.problem?.title) {
-            errorText = form?.problem?.detail;
+        if (form?.problem?.detail) {
+            errorText = form.problem.detail;
         }
     });
 
@@ -32,6 +33,15 @@
     const currentDate = $derived(
         formatISO9075(newDate, { representation: "date" }),
     );
+
+    // we will filter only the academic years with the active status
+    const activeAcademicYears = $derived(
+        data.academic_years.filter((academic) => academic.status === "active"),
+    );
+
+    $effect(() => {
+        $inspect(activeAcademicYears);
+    });
 </script>
 
 <div class="h-screen overflow-hidden flex items-center justify-center">
@@ -85,13 +95,24 @@
                             />
 
                             <SelectInput
-                                name="name"
-                                fieldError={fieldErrors("#/name")?.detail}
+                                name="academic_year_id"
+                                fieldError={fieldErrors("#/academic_year_id")
+                                    ?.detail}
                                 placeholder=""
                                 label="Academic year"
                                 id="AcademicYear"
                             >
-                                <option value="">Select academic year</option>
+                                {#if activeAcademicYears.length === 0}
+                                    <option value="">
+                                        Empty academic years
+                                    </option>
+                                {:else}
+                                    {#each activeAcademicYears as academicYear}
+                                        <option value={academicYear.id}>
+                                            {academicYear.name}
+                                        </option>
+                                    {/each}
+                                {/if}
                             </SelectInput>
                         </div>
 
