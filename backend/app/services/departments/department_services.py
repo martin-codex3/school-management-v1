@@ -2,24 +2,58 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.models.departments.department_model import Department
+from app.models.tenant.tenant import Tenant
+from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.departments.department_schemas import CreateDepartmentSchema
+from app.services.user_service import CurrentUser
 
 
 class DepartmentService:
-    async def get_current_tenant(session: AsyncSession):
+    async def get_current_tenant(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
         """This will get tenant for the logged in user"""
+        statement = await session.execute(
+            select(Tenant)
+            .join(TenantUser, TenantUser.tenant_id == Tenant.id)
+            .where(TenantUser.application_user_id == current_user.id)
+        )
+
+        tenant = statement.scalars().first()
+
+        return tenant
 
     async def check_if_department_exists(
-        departmenmt_data: CreateDepartmentSchema, session: AsyncSession
+        self,
+        current_user: CurrentUser,
+        departmenmt_data: CreateDepartmentSchema,
+        session: AsyncSession,
     ):
         """This will check if the departmenmt already exists"""
+        tenant = await self.get_current_tenant(current_user, session)
+
         statement = await session.execute(
             select(Department).where(
                 func.lower(Department.department_name)
-                == departmenmt_data.department_name.lower()
+                == departmenmt_data.department_name.lower(),
+                Department.tenant_id == tenant.id,
             )
         )
 
         departmenmt_exists = statement.scalars().first()
 
         return bool(departmenmt_exists)
+
+    async def create_new_department(
+        self,
+        department_data: CreateDepartmentSchema,
+        session: AsyncSession,
+    ):
+        """This will create a new department"""
+        department_data_dict = department_data.model_dump()
+
+        new_department = Department(**department_data_dict)
+
+        session.add(new_department)
+        await session.commit()
+        await session.refresh(new_department)
