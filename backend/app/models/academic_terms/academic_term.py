@@ -30,7 +30,10 @@ class AcademicTerm(Base):
     status: Mapped[str] = mapped_column(String(100), default="draft")
     description: Mapped[str] = mapped_column(String(255))
     created_date: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), nullable=False
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        server_default=func.now(),
+        nullable=False,
     )
     updated_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

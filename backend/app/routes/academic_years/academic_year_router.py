@@ -221,7 +221,6 @@ async def update_acadmic_year(
             detail="Tenant not found",
         )
 
-    # Get the academic year being updated
     statement = await session.execute(
         select(AcademicYear)
         .options(selectinload(AcademicYear.academic_terms))
@@ -239,10 +238,8 @@ async def update_acadmic_year(
             detail="Academic year not found",
         )
 
-    # Get the requested update fields
     academic_year_data_dict = academic_year_data.model_dump(exclude_unset=True)
 
-    # Only check when assigning the active status
     if academic_year_data_dict.get("status") == "active":
         statement = await session.execute(
             select(AcademicYear.id)
@@ -262,7 +259,6 @@ async def update_acadmic_year(
                 detail="An active academic year already exists for this school.",
             )
 
-    # Apply updates
     for key, value in academic_year_data_dict.items():
         setattr(academic_year, key, value)
 
