@@ -87,9 +87,7 @@
             // we will navigate here
             goto(
                 `/dashboard/academic-management/academic-terms/${selectedAcademicTerm.id}`,
-                {
-                    replace: false,
-                },
+                { persistState: true },
             );
         }
     });

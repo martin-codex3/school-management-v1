@@ -1,28 +1,22 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { page } from "$app/state";
     import IconChevron from "@iconify-svelte/tabler/chevron-left";
     import type { PageProps } from "./$types";
-    import { format, formatISO9075 } from "date-fns";
+    import { formatISO9075 } from "date-fns";
     import CalendarStatsIcon from "@iconify-svelte/tabler/calendar-stats";
     import CalendarEventIcon from "@iconify-svelte/tabler/calendar-event";
     import CalendarCheckIcon from "@iconify-svelte/tabler/calendar-check";
-    import ClockPlayIcon from "@iconify-svelte/tabler/clock-play";
-    import ClockStopIcon from "@iconify-svelte/tabler/clock-stop";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
     import ActivityIcon from "@iconify-svelte/tabler/activity";
     import CalendarPlusIcon from "@iconify-svelte/tabler/calendar-plus";
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
-    import AcademicYearDetailsCard from "#lib/components/cards/AcademicYearDetailsCard.svelte";
-    import UpdateAcademicYearModal from "#lib/components/modals/academic-years/UpdateAcademicYearModal.svelte";
-    import IconEmptyImogi from "@iconify-svelte/tabler/file-broken";
     import AcademicTermDetailsCard from "#lib/components/cards/AcademicTermDetailsCard.svelte";
     import UpdateAcademicTermModal from "#lib/components/modals/academic-terms/UpdateAcademicTermModal.svelte";
 
     const { data, form }: PageProps = $props();
 
     const handleNavigateBack = () => {
-        goto("/dashboard/academic-management");
+        goto("/dashboard/academic-management/academic-terms");
     };
 
     interface Props {
@@ -44,7 +38,7 @@
             name: "name",
         },
         {
-            label: "Name",
+            label: "Sequence",
             title: "Academic term sequence",
             description: "Sequence",
             iconData: CalendarStatsIcon,
@@ -133,6 +127,10 @@
         toggleUpdateModal = false;
     };
 </script>
+
+<svelte:head>
+    <title>Academic Term Details</title>
+</svelte:head>
 
 <div class="h-screen flex items-center justify-center">
     <div

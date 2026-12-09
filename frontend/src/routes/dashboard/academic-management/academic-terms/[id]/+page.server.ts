@@ -1,7 +1,8 @@
-import { error, redirect, type Actions } from "@sveltejs/kit";
+import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
 import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
+import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 
 export const load: PageServerLoad = async ({ locals, fetch, params }) => {
     const user = locals.user;
@@ -42,5 +43,26 @@ export const actions: Actions = {
         const access_token = locals.token;
 
         const current_id = params?.id;
+
+        const data = await request.formData();
+
+        const payload = Object.fromEntries(data);
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/update-academic-term/${current_id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+            const problem: ValidationErrors = await response.json();
+            console.log(problem)
+            return fail(response.status, { problem });
+        }
+
+        return { success: true }
     }
 }
