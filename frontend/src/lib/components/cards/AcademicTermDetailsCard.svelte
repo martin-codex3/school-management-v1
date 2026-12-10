@@ -53,7 +53,7 @@
         </div>
 
         <div>
-            {#if !(title === "Created Date" || title === "Updated Date")}
+            {#if !(title === "Created Date" || title === "Updated Date" || label === "Start Date" || label === "End Date")}
                 <button
                     aria-label="for opening the modal"
                     {title}

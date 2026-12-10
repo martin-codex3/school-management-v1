@@ -57,7 +57,6 @@
 
                 if (result.type === "success") {
                     toast.success("Logged in successfully");
-                    goto("/dashboard");
                 }
             };
         }}
@@ -70,9 +69,9 @@
                     class="w-full bg-gray-100 border border-gray-300 cursor-pointer rounded-full py-2 flex items-center justify-center gap-3"
                 >
                     <GoogleIcon height="1.5em" class="shrink-0" />
-                    <span class="first-letter:capitalize font-semibold"
-                        >continue with google</span
-                    >
+                    <span class="first-letter:capitalize font-semibold">
+                        continue with google
+                    </span>
                 </button>
             </div>
             <div class="space-y-5">
@@ -82,6 +81,7 @@
                     placeholder="user@example.com"
                     id="Email"
                     label="Email"
+                    value=""
                     valueError={fieldErrors("#/username")?.detail}
                 />
 
@@ -91,6 +91,7 @@
                     placeholder=""
                     id="Password"
                     label="Password"
+                    value=""
                     valueError={fieldErrors("#/password")?.detail}
                 />
 

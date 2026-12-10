@@ -1,11 +1,3 @@
-export interface ApplicationUsers {
-    application_user_id: string,
-    tenant_id: string,
-    updated_date: string,
-    id: string,
-    created_date: string
-}
-
 export interface SchoolResponse {
     id: string;
     school_name: string
@@ -29,5 +21,4 @@ export interface SchoolResponse {
     district: string | undefined
     region: string | undefined
     postal_code: string | undefined
-    application_users: ApplicationUsers[]
 }

@@ -59,7 +59,7 @@ export const actions: Actions = {
 
         if (!response.ok) {
             const problem: ValidationErrors = await response.json();
-            console.log(problem)
+            console.log(payload)
             return fail(response.status, { problem });
         }
 

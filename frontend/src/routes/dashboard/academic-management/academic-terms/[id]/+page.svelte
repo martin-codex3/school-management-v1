@@ -48,7 +48,7 @@
             name: "sequence",
         },
         {
-            label: "Start date",
+            label: "Start Date",
             title: "Academic year start date",
             description: "Date for academic year",
             iconData: CalendarEventIcon,
@@ -58,7 +58,7 @@
             name: "start_date",
         },
         {
-            label: "End date",
+            label: "End Date",
             title: "Academic year end date",
             description: "Date for academic year",
             iconData: CalendarCheckIcon,

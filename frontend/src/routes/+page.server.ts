@@ -45,11 +45,12 @@ export const actions: Actions = {
         });
 
         if (!response.ok) {
-            const responseData: ValidationErrors = await response.json();
-            return fail(response.status, { problem: responseData });
+            const problem: ValidationErrors = await response.json();
+            return fail(response.status, { problem });
         }
 
-        return { success: true }
+        // we will redirect the users here 
+        redirect(303, "/dashboard");
 
     },
 
@@ -86,6 +87,6 @@ export const actions: Actions = {
 
         }
 
-        return { success: true }
+        redirect(303, "/dashboard");
     }
 }

@@ -26,20 +26,12 @@
         extraLinks?: ExtraLinks[];
     }
 
-    const BRANCH_PATH = "/dashboard/school-management/branch";
-
-    let toggleLink = $state(
-        page.url.pathname === BRANCH_PATH ||
-            page.url.pathname.startsWith(`${BRANCH_PATH}/`),
-    );
-
-    let activeLink = (path: string) =>
-        page.url.pathname === path || page.url.pathname.startsWith(`${path}/`);
-
     const handleToggleSidePanel = () => {
         toggleNavigation.togglesecondaryNavigation =
             !toggleNavigation.togglesecondaryNavigation;
     };
+
+    let toggleLink: boolean = $state(false);
 
     let SchoolManagementLinks: Props[] = [
         {
@@ -54,13 +46,13 @@
             extraLinks: [
                 {
                     label: "Create branch",
-                    to: `${BRANCH_PATH}`,
+                    to: ``,
                     icon: BuildingIcon,
                 },
 
                 {
                     label: "Manage branches",
-                    to: `${BRANCH_PATH}/manage-branches`,
+                    to: `/manage-branches`,
                     icon: BuildingIcon,
                 },
             ],
@@ -69,21 +61,19 @@
             label: "Departments",
             to: "/dashboard/school-management/departments",
             icon: HierarchyIcon,
-        },
-        {
-            label: "Users",
-            to: "/dashboard/school-management/users",
-            icon: UsersIcon,
-        },
-        {
-            label: "Roles & Permissions",
-            to: "/dashboard/school-management/roles-permissions",
-            icon: ShieldCheckIcon,
-        },
-        {
-            label: "School Settings",
-            to: "/dashboard/school-management/school-settings",
-            icon: SettingsIcon,
+            extraLinks: [
+                {
+                    label: "Create branch",
+                    to: ``,
+                    icon: BuildingIcon,
+                },
+
+                {
+                    label: "Manage branches",
+                    to: `/manage-branches`,
+                    icon: BuildingIcon,
+                },
+            ],
         },
     ];
 </script>
@@ -140,7 +130,7 @@
                                     <span class="">{link.label}</span>
                                 </a>
 
-                                {#if toggleLink}
+                                {#if true}
                                     <div
                                         class="bg-gray-100 mx-2 rounded-tr-xl rounded-tl-xl px-4 space-y-2 py-2 rounded-bl-4xl rounded-br-4xl"
                                     >
@@ -148,13 +138,8 @@
                                             <a
                                                 href={child.to}
                                                 title={child.label}
-                                                onclick={() =>
-                                                    toggleLink != toggleLink}
                                                 class={[
                                                     "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-2 px-4 rounded-full",
-                                                    activeLink(child.to)
-                                                        ? "bg-purple-200 text-purple-950"
-                                                        : "",
                                                 ]}
                                             >
                                                 <link.icon
