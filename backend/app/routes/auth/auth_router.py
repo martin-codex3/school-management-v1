@@ -37,9 +37,9 @@ async def create_tenant_account(
     data: CreateAccountSchema, session: Annotated[AsyncSession, Depends(app_session)]
 ):
     """This will create the tenant account"""
-    role_exists = await authentication_service.check_if_role_exists(session=session)
+    role = await authentication_service.check_if_role_exists(session=session)
 
-    if not role_exists:
+    if not role:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Role not found"
         )
@@ -55,9 +55,16 @@ async def create_tenant_account(
         )
 
     # we will check if the tenant already exists
-    tenant = await tenant_service.check_if_tenant_exists(
-        tenant_data=data, session=session
-    )
+    tenant = await tenant_service.check_tenant_email(tenant_data=data, session=session)
+
+    if tenant:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="School with those details already exists",
+        )
+
+    # we will check the school name here
+    tenant = await tenant_service.check_tenant_name(tenant_data=data, session=session)
 
     if tenant:
         raise HTTPException(

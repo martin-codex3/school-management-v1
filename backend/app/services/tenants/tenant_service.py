@@ -23,13 +23,26 @@ class TenantService:
 
         return tenant if not None else None
 
-    async def check_if_tenant_exists(
+    async def check_tenant_email(
         self, tenant_data: CreateAccountSchema, session: AsyncSession
     ):
         """This will check the tenant email is it is already taken"""
         statement = await session.execute(
             select(Tenant).where(
                 Tenant.school_email == tenant_data.school_email,
+            )
+        )
+
+        tenant_exists = statement.scalars().first()
+
+        return bool(tenant_exists)
+
+    async def check_tenant_name(
+        self, tenant_data: CreateAccountSchema, session: AsyncSession
+    ):
+        """This will check tenants names"""
+        statement = await session.execute(
+            select(Tenant).where(
                 Tenant.school_name == tenant_data.school_name,
             )
         )
