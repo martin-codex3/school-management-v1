@@ -1,3 +1,5 @@
+import uuid
+
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
@@ -54,6 +56,7 @@ class DepartmentService:
         department_data_dict = department_data.model_dump()
 
         new_department = Department(**department_data_dict)
+
         new_department.tenant = await self.get_current_tenant(
             current_user=current_user, session=session
         )
@@ -62,3 +65,33 @@ class DepartmentService:
         await session.commit()
         await session.refresh(new_department)
         return new_department
+
+    # for all the departments
+    async def get_all_departments(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
+        """This will get all the departments"""
+        tenant = await self.get_current_tenant(
+            current_user=current_user, session=session
+        )
+        statement = await session.execute(
+            select(Department).where(Department.tenant_id == tenant.id)
+        )
+
+        all_departments = statement.scalars().all()
+
+        return all_departments
+
+    async def get_department(
+        self, current_user: CurrentUser, department_id: uuid.UUID, session: AsyncSession
+    ):
+        """This will get the department"""
+        tenant = await self.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(Department).where(
+                Department.id == department_id, Department.tenant_id == tenant.id
+            )
+        )
