@@ -13,7 +13,7 @@ department_router = APIRouter()
 department_service = DepartmentService()
 
 
-@department_router.create("/{user_ud}/create-department")
+@department_router.post("/{user_ud}/create-department")
 async def get_all_departments(
     current_user: CurrentUser,
     user_id: uuid.UUID,

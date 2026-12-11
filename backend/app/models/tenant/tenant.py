@@ -2,7 +2,7 @@ import secrets
 import uuid
 from typing import TYPE_CHECKING
 
-from sqlalchemy import JSON, String
+from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.utils.base import Base
@@ -10,7 +10,6 @@ from app.utils.base import Base
 if TYPE_CHECKING:
     from app.models.academic_terms.academic_term import AcademicTerm
     from app.models.academic_years.academic_years import AcademicYear
-    from app.models.branches.branch import Branch
     from app.models.departments.department_model import Department
     from app.models.tenant_user.tenant_user import TenantUser
 
@@ -30,7 +29,7 @@ class Tenant(Base):
     website_url: Mapped[str | None] = mapped_column(String(255), nullable=True)
     registration_number: Mapped[str | None] = mapped_column(String(30), nullable=True)
     school_code: Mapped[str | None] = mapped_column(
-        String(50), nullable=True, default=f"SCH-{secrets.token_hex(10)}"
+        String(50), nullable=True, default=f"SCH-{secrets.token_hex(5)}"
     )
 
     # additional fields
@@ -51,7 +50,6 @@ class Tenant(Base):
     postal_code: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     description: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    settings: Mapped[dict[str, any]] = mapped_column(JSON, default={}, nullable=True)
 
     is_deleted: Mapped[bool | None] = mapped_column(default=False)
     status: Mapped[str | None] = mapped_column(default="active", nullable=True)
@@ -60,8 +58,6 @@ class Tenant(Base):
         back_populates="tenant", lazy="selectin"
     )
 
-    # for the branch relationship
-    branches: Mapped[list[Branch]] = relationship(back_populates="tenant")
     # for the academic years
     academic_years: Mapped[list[AcademicYear]] = relationship(back_populates="tenant")
     # for the academic terms

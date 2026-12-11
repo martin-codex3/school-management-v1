@@ -9,7 +9,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.utils.base import Base
 
 if TYPE_CHECKING:
-    from app.models.branches.branch import Branch
     from app.models.tenant.tenant import Tenant
 
 
@@ -35,9 +34,6 @@ class Department(Base):
         onupdate=func.now(),
     )
 
-    branch_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("branches.id"))
-    branch: Mapped[Branch] = relationship(back_populates="departments", lazy="selectin")
-
     # for the tenant
     tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
-    tenant: Mapped[Tenant] = relationship(back_populates="tenants", lazy="selectin")
+    tenant: Mapped[Tenant] = relationship(back_populates="departments", lazy="selectin")
