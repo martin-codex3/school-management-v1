@@ -150,3 +150,33 @@ async def update_department(
     )
 
     return updated_department
+
+
+@department_router.delete("/{user_id}/delete-department/{department_id}")
+async def delete_department(
+    user_id: uuid.UUID,
+    department_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will delete the department"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    department = await department_service.get_department(
+        current_user=current_user, department_id=department_id, session=session
+    )
+
+    if not department:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department with that id not found",
+        )
+
+    await department_service.delete_department(
+        current_user=current_user, department_id=department_id, session=session
+    )

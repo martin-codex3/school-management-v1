@@ -126,3 +126,17 @@ class DepartmentService:
         await session.commit()
         await session.refresh(department)
         return department
+
+    async def delete_department(
+        self,
+        current_user: CurrentUser,
+        department_id: uuid.UUID,
+        session: AsyncSession,
+    ):
+        """For deleting the department"""
+        department = await self.get_department(
+            current_user=current_user, department_id=department_id, session=session
+        )
+
+        await session.delete(department)
+        await session.commit()
