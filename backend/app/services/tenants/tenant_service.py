@@ -24,3 +24,21 @@ class TenantService:
         current_user: CurrentUser, tenant_data: TenantSchemaBase, session: AsyncSession
     ):
         """This will check the tenant email is it is already taken"""
+        statement = await session.execute(
+            select(Tenant).where(Tenant.school_email == tenant_data.school_email)
+        )
+
+        tenant_exists = statement.scalars().first()
+
+        return bool(tenant_exists)
+
+    async def create_new_tenant(tenant_data: TenantSchemaBase, session: AsyncSession):
+        """This will create the new tenant"""
+        tenant_data_dict = tenant_data.model_dump()
+
+        new_tenant = Tenant(**tenant_data_dict)
+
+        session.add(new_tenant)
+        await session.commit()
+        await session.refresh(new_tenant)
+        return new_tenant
