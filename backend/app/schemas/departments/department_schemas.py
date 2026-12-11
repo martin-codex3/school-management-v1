@@ -11,6 +11,15 @@ class CreateDepartmentSchema(BaseModel):
     department_description: str = Field(min_length=2, max_length=255)
 
 
+class UpdateDepartmentSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    department_name: str | None = Field(default=None, min_length=2, max_length=80)
+    department_type: str | None = Field(default=None, min_length=2, max_length=80)
+    department_description: str | None = Field(
+        default=None, min_length=2, max_length=255
+    )
+
+
 # for the response
 class DepartmentResponseSchema(BaseModel):
     id: uuid.UUID
