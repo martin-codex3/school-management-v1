@@ -1,20 +1,17 @@
-import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.config.database.app_database import app_session
 from app.config.settings.app_settings import AppSettings
 from app.models.application_user.application_user import ApplicationUser
-from app.models.roles.role import Role
 from app.models.tenant.tenant import Tenant
 from app.models.tenant_user.tenant_user import TenantUser
-from app.models.user_roles.user_role import UserRole
 from app.schemas.application_users.application_user_schemas import (
     ApplicationUserResponse,
 )
@@ -22,11 +19,13 @@ from app.schemas.authentication.create_account_schema import (
     CreateAccountSchema,
 )
 from app.schemas.tenants.tenant_schemas import TenantResponseSchema
+from app.services.authentication.authentication_service import AuthenticationService
 from app.services.user_service import CurrentUser
 from app.utils.password_management import verify_hashed_password
 from app.utils.token_management import Token, create_jwt_token
 
 auth_router = APIRouter()
+authentication_service = AuthenticationService()
 
 
 @auth_router.post(
@@ -35,7 +34,30 @@ auth_router = APIRouter()
 async def create_tenant_account(
     data: CreateAccountSchema, session: Annotated[AsyncSession, Depends(app_session)]
 ):
-    pass
+    """This will create the tenant account"""
+    role_exists = await authentication_service.check_if_role_exists(session=session)
+
+    if not role_exists:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Role not found"
+        )
+
+    user_exists = await authentication_service.check_if_user_exists(
+        application_user_data=data, session=session
+    )
+
+    if user_exists:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The provided credentials already taken",
+        )
+
+    # we will create the account here
+    new_account = await authentication_service.create_new_tenant_account(
+        new_account_data=data, session=session
+    )
+
+    return new_account
 
 
 @auth_router.post("/token", status_code=status.HTTP_200_OK, response_model=Token)
