@@ -8,6 +8,7 @@ from app.config.database.app_database import app_session
 from app.schemas.departments.department_schemas import (
     CreateDepartmentSchema,
     DepartmentResponseSchema,
+    UpdateDepartmentSchema,
 )
 from app.services.departments.department_services import DepartmentService
 from app.services.user_service import CurrentUser
@@ -80,7 +81,9 @@ async def get_all_departments(
 
 
 @department_router.get(
-    "/{user_id}/department/{department_id}", response_model=DepartmentResponseSchema
+    "/{user_id}/department/{department_id}",
+    response_model=DepartmentResponseSchema,
+    status_code=status.HTTP_200_OK,
 )
 async def get_department(
     user_id: uuid.UUID,
@@ -107,3 +110,17 @@ async def get_department(
         )
 
     return department
+
+
+@department_router.patch(
+    "/{user_id}/update-department/{department_id}",
+    response_model=DepartmentResponseSchema,
+)
+async def update_department(
+    user_id: uuid.UUID,
+    department_id: uuid.UUID,
+    current_user: CurrentUser,
+    department_data: UpdateDepartmentSchema,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will update the department"""
