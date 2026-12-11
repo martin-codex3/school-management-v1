@@ -54,7 +54,11 @@ async def create_new_department(
     return new_department
 
 
-@department_router.get("/{user_id}", response_model=list[DepartmentResponseSchema])
+@department_router.get(
+    "/{user_id}",
+    response_model=list[DepartmentResponseSchema],
+    status_code=status.HTTP_200_OK,
+)
 async def get_all_departments(
     user_id: uuid.UUID,
     current_user: CurrentUser,
@@ -73,3 +77,33 @@ async def get_all_departments(
     )
 
     return departments
+
+
+@department_router.get(
+    "/{user_id}/department/{department_id}", response_model=DepartmentResponseSchema
+)
+async def get_department(
+    user_id: uuid.UUID,
+    department_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get the department details"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    department = await department_service.get_department(
+        current_user=current_user, department_id=department_id, session=session
+    )
+
+    if not department:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department with that id not found",
+        )
+
+    return department

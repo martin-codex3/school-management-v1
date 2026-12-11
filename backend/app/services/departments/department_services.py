@@ -95,3 +95,7 @@ class DepartmentService:
                 Department.id == department_id, Department.tenant_id == tenant.id
             )
         )
+
+        department = statement.scalars().first()
+
+        return department
