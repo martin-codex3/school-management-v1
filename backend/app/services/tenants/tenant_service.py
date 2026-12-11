@@ -25,7 +25,10 @@ class TenantService:
     ):
         """This will check the tenant email is it is already taken"""
         statement = await session.execute(
-            select(Tenant).where(Tenant.school_email == tenant_data.school_email)
+            select(Tenant).where(
+                Tenant.school_email == tenant_data.school_email,
+                Tenant.school_name == tenant_data.school_name,
+            )
         )
 
         tenant_exists = statement.scalars().first()
