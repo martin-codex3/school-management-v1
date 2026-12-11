@@ -6,7 +6,10 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 from app.models.departments.department_model import Department
 from app.models.tenant.tenant import Tenant
 from app.models.tenant_user.tenant_user import TenantUser
-from app.schemas.departments.department_schemas import CreateDepartmentSchema
+from app.schemas.departments.department_schemas import (
+    CreateDepartmentSchema,
+    UpdateDepartmentSchema,
+)
 from app.services.user_service import CurrentUser
 
 
@@ -98,4 +101,28 @@ class DepartmentService:
 
         department = statement.scalars().first()
 
+        return department
+
+    async def update_department(
+        self,
+        current_user: CurrentUser,
+        department_id: uuid.UUID,
+        department_data: UpdateDepartmentSchema,
+        session: AsyncSession,
+    ):
+        """This will update the department"""
+
+        department_data_dict = department_data.model_dump(exclude_unset=True)
+
+        # we will get the department based on the id
+        department = await self.get_department(
+            current_user=current_user, department_id=department_id, session=session
+        )
+
+        for keys, values in department_data_dict.items():
+            setattr(department, keys, values)
+
+        session.add(department)
+        await session.commit()
+        await session.refresh(department)
         return department
