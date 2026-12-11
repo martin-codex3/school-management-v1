@@ -115,6 +115,7 @@ async def get_department(
 @department_router.patch(
     "/{user_id}/update-department/{department_id}",
     response_model=DepartmentResponseSchema,
+    status_code=status.HTTP_200_OK,
 )
 async def update_department(
     user_id: uuid.UUID,
@@ -124,3 +125,28 @@ async def update_department(
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will update the department"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    department = await department_service.get_department(
+        current_user=current_user, department_id=department_id, session=session
+    )
+
+    if not department:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Department with that id not found",
+        )
+
+    updated_department = await department_service.update_department(
+        current_user=current_user,
+        department_id=department_id,
+        department_data=department_data,
+        session=session,
+    )
+
+    return updated_department
