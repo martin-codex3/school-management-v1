@@ -60,3 +60,4 @@ class DepartmentService:
         session.add(new_department)
         await session.commit()
         await session.refresh(new_department)
+        return new_department
