@@ -30,7 +30,7 @@ async def get_all_departments(
 
     # we will check if the department exists
     department_exists = await department_service.check_if_department_exists(
-        current_user, session
+        current_user=current_user, departmenmt_data=department_data, session=session
     )
 
     if department_exists:

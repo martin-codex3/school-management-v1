@@ -21,7 +21,7 @@ class DepartmentService:
 
         tenant = statement.scalars().first()
 
-        return tenant
+        return tenant if not None else None
 
     async def check_if_department_exists(
         self,
@@ -31,9 +31,6 @@ class DepartmentService:
     ):
         """This will check if the departmenmt already exists"""
         tenant = await self.get_current_tenant(current_user, session)
-
-        if not tenant:
-            return None
 
         statement = await session.execute(
             select(Department).where(
@@ -50,12 +47,16 @@ class DepartmentService:
     async def create_new_department(
         self,
         department_data: CreateDepartmentSchema,
+        current_user: CurrentUser,
         session: AsyncSession,
     ):
         """This will create a new department"""
         department_data_dict = department_data.model_dump()
 
         new_department = Department(**department_data_dict)
+        new_department.tenant = await self.get_current_tenant(
+            current_user=current_user, session=session
+        )
 
         session.add(new_department)
         await session.commit()

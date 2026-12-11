@@ -15,7 +15,9 @@ if TYPE_CHECKING:
 class Department(Base):
     __tablename__ = "departments"
 
-    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=lambda: uuid.uuid4)
+    id: Mapped[uuid.UUID] = mapped_column(
+        primary_key=True, default=lambda: uuid.uuid4()
+    )
     department_name: Mapped[str] = mapped_column(String(255), unique=True)
     department_code: Mapped[str] = mapped_column(
         String(255), default=lambda: token_hex(10)
