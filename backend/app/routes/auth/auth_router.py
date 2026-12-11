@@ -20,12 +20,14 @@ from app.schemas.authentication.create_account_schema import (
 )
 from app.schemas.tenants.tenant_schemas import TenantResponseSchema
 from app.services.authentication.authentication_service import AuthenticationService
+from app.services.tenants.tenant_service import TenantService
 from app.services.user_service import CurrentUser
 from app.utils.password_management import verify_hashed_password
 from app.utils.token_management import Token, create_jwt_token
 
 auth_router = APIRouter()
 authentication_service = AuthenticationService()
+tenant_service = TenantService()
 
 
 @auth_router.post(
@@ -50,6 +52,17 @@ async def create_tenant_account(
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="The provided credentials already taken",
+        )
+
+    # we will check if the tenant already exists
+    tenant = await tenant_service.check_if_tenant_exists(
+        tenant_data=data, session=session
+    )
+
+    if tenant:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="School with those details already exists",
         )
 
     # we will create the account here

@@ -3,12 +3,15 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.models.tenant.tenant import Tenant
 from app.models.tenant_user.tenant_user import TenantUser
+from app.schemas.authentication.create_account_schema import CreateAccountSchema
 from app.schemas.tenants.tenant_schemas import TenantSchemaBase
 from app.services.user_service import CurrentUser
 
 
 class TenantService:
-    async def get_current_tenant(current_user: CurrentUser, session: AsyncSession):
+    async def get_current_tenant(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
         """This will get the tenant for the current logged in user"""
         statement = await session.execute(
             select(Tenant)
@@ -21,7 +24,7 @@ class TenantService:
         return tenant if not None else None
 
     async def check_if_tenant_exists(
-        current_user: CurrentUser, tenant_data: TenantSchemaBase, session: AsyncSession
+        self, tenant_data: CreateAccountSchema, session: AsyncSession
     ):
         """This will check the tenant email is it is already taken"""
         statement = await session.execute(
@@ -35,7 +38,9 @@ class TenantService:
 
         return bool(tenant_exists)
 
-    async def create_new_tenant(tenant_data: TenantSchemaBase, session: AsyncSession):
+    async def create_new_tenant(
+        self, tenant_data: TenantSchemaBase, session: AsyncSession
+    ):
         """This will create the new tenant"""
         tenant_data_dict = tenant_data.model_dump()
 

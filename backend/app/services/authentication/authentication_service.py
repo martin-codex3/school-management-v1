@@ -22,7 +22,7 @@ class AuthenticationService:
     async def check_if_role_exists(self, session: AsyncSession):
         """This will check if there is a role to assign to the admin"""
         statement = await session.execute(
-            select(Role).where(func.lower(Role.name) == "School Administrator")
+            select(Role).where(func.lower(Role.name) == "School Administrator".lower())
         )
         role = statement.scalars().first()
 
@@ -83,7 +83,7 @@ class AuthenticationService:
         await session.flush()
 
         # we will create the tenant user role
-        role = self.check_if_role_exists(session=session)
+        role = await self.check_if_role_exists(session=session)
         new_tenant_user_role = UserRole(tenant_user=new_tenant_user, role=role)
 
         session.add(new_tenant_user_role)
