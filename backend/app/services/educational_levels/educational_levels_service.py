@@ -11,7 +11,7 @@ tenant_service = TenantService()
 
 class EducationalLevelService:
     async def check_educational_level_exists(
-        current_user: CurrentUser, name: str, session: AsyncSession
+        self, current_user: CurrentUser, name: str, session: AsyncSession
     ):
         """This will check if the educational level name already exists"""
         tenant = await tenant_service.get_current_tenant(
@@ -52,4 +52,14 @@ class EducationalLevelService:
         self, current_user: CurrentUser, session: AsyncSession
     ):
         """This will get all the educational levels"""
-        tenant = await tenant_service.get_current_tenant()
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(EducationalLevel).where(EducationalLevel.tenant_id == tenant.id)
+        )
+
+        all_educational_levels = statement.scalars().all()
+
+        return all_educational_levels
