@@ -17,6 +17,7 @@ from app.models.roles.role import Role  # noqa: F401
 from app.models.tenant.tenant import Tenant  # noqa: F401
 from app.models.tenant_user.tenant_user import TenantUser  # noqa: F401
 from app.models.user_roles.user_role import UserRole  # noqa: F401
+from app.utils.base import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -34,7 +35,7 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-target_metadata = None
+target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
