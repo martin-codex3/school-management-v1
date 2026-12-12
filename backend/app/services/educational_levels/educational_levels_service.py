@@ -47,3 +47,9 @@ class EducationalLevelService:
         await session.commit()
         await session.refresh(new_educational_level)
         return new_educational_level
+
+    async def get_all_educational_levels(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
+        """This will get all the educational levels"""
+        tenant = await tenant_service.get_current_tenant()
