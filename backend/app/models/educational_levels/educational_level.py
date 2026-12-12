@@ -41,7 +41,7 @@ class EducationalLevel(Base):
 
     # for the tenant
     tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id"))
-    tenant: Mapped[Tenant] = relationship(back_populates="education_levels")
+    tenant: Mapped[Tenant] = relationship(back_populates="educational_levels")
 
     # for the grade levels
     grade_levels: Mapped[list[GradeLevel]] = relationship(
