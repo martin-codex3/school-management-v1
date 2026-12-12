@@ -1,15 +1,29 @@
 import asyncio
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from alembic import context
+from app.config.settings.app_settings import AppSettings
+from app.models.academic_terms.academic_term import AcademicTerm  # noqa: F401
+from app.models.academic_years.academic_years import AcademicYear  # noqa: F401
+from app.models.application_user.application_user import ApplicationUser  # noqa: F401
+from app.models.departments.department_model import Department  # noqa: F401
+from app.models.educational_levels.educational_level import EducationalLevel  # noqa: F401
+from app.models.grade_levels.grade_level import GradeLevel  # noqa: F401
+from app.models.roles.role import Role  # noqa: F401
+from app.models.tenant.tenant import Tenant  # noqa: F401
+from app.models.tenant_user.tenant_user import TenantUser  # noqa: F401
+from app.models.user_roles.user_role import UserRole  # noqa: F401
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
+
+database_url = AppSettings.database_url.render_as_string(hide_password=False)
 config = context.config
+config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

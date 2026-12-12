@@ -47,5 +47,5 @@ class GradeLevel(Base):
         ForeignKey("educational_levels.id")
     )
     education_level: Mapped[EducationalLevel] = relationship(
-        back_populates="grade_levels"
+        back_populates="grade_levels", lazy="selectin"
     )
