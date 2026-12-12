@@ -1,3 +1,6 @@
+import uuid
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -17,3 +20,13 @@ class UpdateEducationalLevel(BaseModel):
     category: str | None = Field(default=None, min_length=3)
     description: str | None = Field(default=None, min_length=3, max_length=255)
     status: str | None = Field(default=None, min_length=3, max_length=50)
+
+
+class EducationalLevelResponse(BaseModel):
+    id: uuid.UUID
+    name: str
+    sequence: str
+    code: str
+    description: str
+    created_date: datetime
+    updated_date: datetime
