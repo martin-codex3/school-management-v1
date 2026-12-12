@@ -16,7 +16,18 @@ class EducationalLevel(Base):
     )
     name: Mapped[str] = mapped_column(String(100), unique=True)
     code: Mapped[str] = mapped_column(default=lambda: f"EDU-LV-{token_hex(5)}")
-    sequence: Mapped[int] = mapped_column(autoincrement=True, unique=True)
+    sequence: Mapped[int] = mapped_column(autoincrement=True, unique=True, default=1)
     category: Mapped[str] = mapped_column(String(200))
     description: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(100), default="active")
+    created_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        server_default=func.now(),
+    )
+    updated_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        server_default=func.now(),
+        onupdate=func.now(),
+    )
