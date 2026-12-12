@@ -1,0 +1,34 @@
+import uuid
+from datetime import UTC, datetime
+from secrets import token_hex
+
+from sqlalchemy import DateTime, String, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.utils.base import Base
+
+
+class GradeLevel(Base):
+    __tablename__ = "grade_levels"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        primary_key=True, default=lambda: uuid.uuid4()
+    )
+    name: Mapped[str] = mapped_column(String(200), index=True, unique=True)
+    code: Mapped[str] = mapped_column(
+        String(100), default=lambda: f"GRADE-LV-{token_hex(5)}"
+    )
+    sequence: Mapped[int] = mapped_column(autoincrement=True, unique=True, default=1)
+    description: Mapped[str] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(100), default="active")
+    created_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        server_default=func.now(),
+    )
+    updated_date: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(UTC),
+        server_default=func.now(),
+        onupdate=func.now(),
+    )

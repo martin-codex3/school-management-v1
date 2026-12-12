@@ -15,7 +15,9 @@ class EducationalLevel(Base):
         primary_key=True, default=lambda: uuid.uuid4()
     )
     name: Mapped[str] = mapped_column(String(100), unique=True)
-    code: Mapped[str] = mapped_column(default=lambda: f"EDU-LV-{token_hex(5)}")
+    code: Mapped[str] = mapped_column(
+        String(100), default=lambda: f"EDU-LV-{token_hex(5)}"
+    )
     sequence: Mapped[int] = mapped_column(autoincrement=True, unique=True, default=1)
     category: Mapped[str] = mapped_column(String(200))
     description: Mapped[str] = mapped_column(String(255))
