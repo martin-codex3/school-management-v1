@@ -24,8 +24,9 @@
     import CompassIcon from "@iconify-svelte/tabler/compass";
     import MapIcon from "@iconify-svelte/tabler/map";
     import MailboxIcon from "@iconify-svelte/tabler/mailbox";
+    import UpdateSchoolModal from "#lib/components/school/UpdateSchoolModal.svelte";
 
-    let { data }: PageProps = $props();
+    let { data, form }: PageProps = $props();
 
     interface Props {
         label: string;
@@ -38,19 +39,11 @@
 
     const schoolData: Props[] = $derived([
         {
-            label: "ID",
-            title: "School ID",
-            description: "Unique identifier for the school",
-            iconData: IdIcon,
-            value: data.school.id,
-            name: "id",
-        },
-        {
             label: "School name",
             title: "School name",
             description: "Official name of the school",
             iconData: SchoolIcon,
-            value: data.school.school_name,
+            value: data.school.school_name ?? "Not set",
             name: "school_name",
         },
         {
@@ -58,7 +51,7 @@
             title: "School type",
             description: "Category or level of the institution",
             iconData: CategoryIcon,
-            value: data.school.school_type,
+            value: data.school.school_type ?? "Not set",
             name: "school_type",
         },
         {
@@ -66,7 +59,7 @@
             title: "School email",
             description: "Primary email address for the school",
             iconData: MailIcon,
-            value: data.school.school_email,
+            value: data.school.school_email ?? "Not set",
             name: "school_email",
         },
         {
@@ -74,7 +67,7 @@
             title: "School phone",
             description: "Primary telephone number for the school",
             iconData: PhoneIcon,
-            value: data.school.school_phone,
+            value: data.school.school_phone ?? "Not set",
             name: "school_phone",
         },
         {
@@ -82,7 +75,7 @@
             title: "School address",
             description: "Physical street address of the school",
             iconData: MapPinIcon,
-            value: data.school.address,
+            value: data.school.address ?? "Not set",
             name: "address",
         },
         {
@@ -90,7 +83,7 @@
             title: "City",
             description: "City where the school is located",
             iconData: BuildingCommunityIcon,
-            value: data.school.city,
+            value: data.school.city ?? "Not set",
             name: "city",
         },
         {
@@ -98,7 +91,7 @@
             title: "Country",
             description: "Country where the school operates",
             iconData: FlagIcon,
-            value: data.school.country,
+            value: data.school.country ?? "Not set",
             name: "country",
         },
         {
@@ -138,7 +131,7 @@
             title: "School settings",
             description: "Configuration options for the school",
             iconData: SettingsIcon,
-            value: data.school.settings,
+            value: data.school.settings ?? "Not set",
             name: "settings",
         },
         {
@@ -284,11 +277,7 @@
                     <SchoolDetailsCard
                         title={school.title}
                         name={school.name}
-                        value={school.label === "Description"
-                            ? school.value.slice(0, 20)
-                            : school.value || school.label === "Name"
-                              ? `${school.value.slice(0, 20)}...`
-                              : school.value}
+                        value={school.value}
                         {index}
                         Icon={school.iconData}
                         length={schoolData.length}
@@ -305,3 +294,14 @@
         </div>
     </div>
 </div>
+
+<!-- for the update modal -->
+{#if toggleUpdateModal}
+    <UpdateSchoolModal
+        closeModal={handleCloseUpdateModal}
+        name={fieldName}
+        label={fieldLabel}
+        fieldValue={`${fieldValue}`}
+        {form}
+    />
+{/if}

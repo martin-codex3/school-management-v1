@@ -54,7 +54,5 @@ export const actions: Actions = {
         if (!user) {
             redirect(307, "/")
         }
-
-        console.log("We will start here tomorrow");
     }
 }

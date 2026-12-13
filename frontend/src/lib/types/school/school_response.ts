@@ -11,7 +11,6 @@ export interface SchoolResponse {
     registration_number: string | undefined
     school_code: string | undefined
     description: string | undefined
-    settings: object
     display_name: string | undefined
     secondary_email: string | undefined
     ownership_type: string | undefined

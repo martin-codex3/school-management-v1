@@ -5,31 +5,30 @@
     import CloseIcon from "@iconify-svelte/material-symbols/close";
     import { toast } from "svelte-sonner";
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
-    import type { ActionData } from "../../../../../routes/$types";
+    import { fade, fly } from "svelte/transition";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
     import SelectInput from "#lib/components/inputs/SelectInput.svelte";
 
     interface Props {
-        toggleModal: boolean;
         closeModal: () => void;
         name: string;
         label: string;
-        fieldValue: string | boolean | undefined | object;
-        form: ActionData;
+        fieldValue: string;
+        form: FormProp | null;
     }
 
-    let { closeModal, toggleModal, name, label, fieldValue, form }: Props =
-        $props();
+    let { closeModal, name, label, fieldValue, form }: Props = $props();
 
     let isUpdatingProfile: boolean = $state(false);
     let errorTitle: string = $state("");
 
     $effect(() => {
         if (form?.problem?.title) {
-            errorTitle = form?.problem?.title;
+            errorTitle = form.problem.title;
         }
 
         if (form?.problem?.detail) {
-            errorTitle = form?.problem?.detail;
+            errorTitle = form.problem.detail;
         }
     });
 
@@ -41,7 +40,7 @@
 
 {#snippet formInput()}
     <form
-        action="?/updateSchoolDetails"
+        action="?/updateAcademicTerm"
         method="POST"
         use:enhance={() => {
             isUpdatingProfile = true;
@@ -68,15 +67,9 @@
         }}
     >
         <div class="space-y-7">
-            {#if name === "email"}
-                <div class="bg-green-200 text-green-950 px-4 py-2 rounded-lg">
-                    <p class="first-letter:uppercase">
-                        once you chage your email, the changes will be reflected
-                        the next time you try to login.
-                    </p>
-                </div>
+            {#if name === "start_date" || name === "end_date"}
                 <TextInput
-                    type="email"
+                    type="date"
                     {name}
                     placeholder=""
                     id={label}
@@ -84,32 +77,29 @@
                     valueError={fieldError(`#/${name}`)?.detail}
                     value={fieldValue}
                 />
-            {:else if name === "bio"}
+            {:else if name === "description"}
                 <TextAreaInput
                     {name}
                     placeholder=""
                     id={label}
                     {label}
                     valueError={fieldError(`#/${name}`)?.detail}
-                    value={`${fieldValue}`}
+                    value={fieldValue}
                 />
-            {:else if name === "school_type"}
+            {:else if name === "status"}
                 <SelectInput
                     {name}
                     placeholder=""
                     id={label}
                     {label}
                     fieldError={fieldError(`#/${name}`)?.detail}
-                    value={`${fieldValue}`}
                 >
-                    <option value="">Select option</option>
-                    <option value="Primary School">Primary School</option>
-                    <option value="Secondary School">Secondary School</option>
-                    <option value="Combined School">Combined School</option>
-                    <option value="International School"
-                        >International School</option
-                    >
-                    <option value="Other">Other</option>
+                    <option value="">Select status</option>
+                    <option value="draft">Draft</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                    <option value="active">Active</option>
+                    <option value="archived">Archived</option>
                 </SelectInput>
             {:else}
                 <TextInput
@@ -133,20 +123,21 @@
 {/snippet}
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed bg-black/20 backdrop-blur-sm flex items-center justify-center inset-0 z-100"
 >
     <div
+        in:fly={{ duration: 300, y: -100 }}
+        out:fly={{ duration: 300, y: -100 }}
         class={[
-            "bg-white rounded-4xl border border-black/30 w-lg h-fit px-10 py-7 space-y-5",
-            toggleModal
-                ? "motion-preset-slide-down-sm motion-duration-200"
-                : "motion-translate-y-out-150 motion-duration-300",
+            "bg-white rounded-4xl border border-black/30 w-sm h-fit px-6 py-5 space-y-5",
         ]}
     >
         <!-- for the header -->
         <div class="flex items-center justify-between">
-            <h1 class="text-3xl first-letter:capitalize font-bold">
-                Update detail
+            <h1 class="text-xl first-letter:capitalize font-bold">
+                Update academic term
             </h1>
             <button
                 aria-label="close button"

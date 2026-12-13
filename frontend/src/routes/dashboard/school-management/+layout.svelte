@@ -39,24 +39,7 @@
             to: "/dashboard/school-management",
             icon: BuildingIcon,
         },
-        {
-            label: "Branches",
-            to: "/dashboard/school-management/branch",
-            icon: SitemapIcon,
-            extraLinks: [
-                {
-                    label: "Create branch",
-                    to: ``,
-                    icon: BuildingIcon,
-                },
 
-                {
-                    label: "Manage branches",
-                    to: `/manage-branches`,
-                    icon: BuildingIcon,
-                },
-            ],
-        },
         {
             label: "Departments",
             to: "/dashboard/school-management/departments",
@@ -115,7 +98,7 @@
                                     title={link.label}
                                     onclick={() => (toggleLink = true)}
                                     class={[
-                                        "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full",
+                                        "flex items-center gap-3 w-full hover:bg-purple-200 hover:text-purple-950 transition duration-300 py-3 px-4 rounded-full bg-gray-50",
                                         page.url.pathname.startsWith(
                                             `${link.to}`,
                                         )
