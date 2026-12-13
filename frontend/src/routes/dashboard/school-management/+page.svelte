@@ -2,7 +2,6 @@
     import SchoolDetailsCard from "#lib/components/cards/SchoolDetailsCard.svelte";
     import type { PageProps } from "./$types";
     import IconImage from "@iconify-svelte/tabler/photo";
-    import IdIcon from "@iconify-svelte/tabler/id";
     import SchoolIcon from "@iconify-svelte/tabler/school";
     import CategoryIcon from "@iconify-svelte/tabler/category";
     import MailIcon from "@iconify-svelte/tabler/mail";
@@ -14,7 +13,6 @@
     import FileCertificateIcon from "@iconify-svelte/tabler/file-certificate";
     import BarcodeIcon from "@iconify-svelte/tabler/barcode";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
-    import SettingsIcon from "@iconify-svelte/tabler/settings";
     import TagIcon from "@iconify-svelte/tabler/tag";
     import MailPlusIcon from "@iconify-svelte/tabler/mail-plus";
     import BriefcaseIcon from "@iconify-svelte/tabler/briefcase";
@@ -43,7 +41,7 @@
             title: "School name",
             description: "Official name of the school",
             iconData: SchoolIcon,
-            value: data.school.school_name ?? "Not set",
+            value: data.school.school_name ?? "",
             name: "school_name",
         },
         {
@@ -51,7 +49,7 @@
             title: "School type",
             description: "Category or level of the institution",
             iconData: CategoryIcon,
-            value: data.school.school_type ?? "Not set",
+            value: data.school.school_type ?? "",
             name: "school_type",
         },
         {
@@ -59,7 +57,7 @@
             title: "School email",
             description: "Primary email address for the school",
             iconData: MailIcon,
-            value: data.school.school_email ?? "Not set",
+            value: data.school.school_email ?? "",
             name: "school_email",
         },
         {
@@ -67,7 +65,7 @@
             title: "School phone",
             description: "Primary telephone number for the school",
             iconData: PhoneIcon,
-            value: data.school.school_phone ?? "Not set",
+            value: data.school.school_phone ?? "",
             name: "school_phone",
         },
         {
@@ -75,7 +73,7 @@
             title: "School address",
             description: "Physical street address of the school",
             iconData: MapPinIcon,
-            value: data.school.address ?? "Not set",
+            value: data.school.address ?? "",
             name: "address",
         },
         {
@@ -83,7 +81,7 @@
             title: "City",
             description: "City where the school is located",
             iconData: BuildingCommunityIcon,
-            value: data.school.city ?? "Not set",
+            value: data.school.city ?? "",
             name: "city",
         },
         {
@@ -91,7 +89,7 @@
             title: "Country",
             description: "Country where the school operates",
             iconData: FlagIcon,
-            value: data.school.country ?? "Not set",
+            value: data.school.country ?? "",
             name: "country",
         },
         {
@@ -99,7 +97,7 @@
             title: "Website URL",
             description: "Official website link for the school",
             iconData: WorldIcon,
-            value: data.school.website_url ?? "Not set",
+            value: data.school.website_url ?? "",
             name: "website_url",
         },
         {
@@ -107,7 +105,7 @@
             title: "Registration number",
             description: "Official registration or accreditation number",
             iconData: FileCertificateIcon,
-            value: data.school.registration_number ?? "Not set",
+            value: data.school.registration_number ?? "",
             name: "registration_number",
         },
         {
@@ -115,7 +113,7 @@
             title: "School code",
             description: "Internal or regulatory school identifier code",
             iconData: BarcodeIcon,
-            value: data.school.school_code ?? "Not set",
+            value: data.school.school_code ?? "",
             name: "school_code",
         },
         {
@@ -123,7 +121,7 @@
             title: "School description",
             description: "Overview or summary of the school",
             iconData: FileDescriptionIcon,
-            value: data.school.description ?? "Not set",
+            value: data.school.description ?? "",
             name: "description",
         },
 
@@ -132,7 +130,7 @@
             title: "Display name",
             description: "Public display name shown across the portal",
             iconData: TagIcon,
-            value: data.school.display_name ?? "Not set",
+            value: data.school.display_name ?? "",
             name: "display_name",
         },
         {
@@ -140,7 +138,7 @@
             title: "Secondary email",
             description: "Backup or alternative contact email",
             iconData: MailPlusIcon,
-            value: data.school.secondary_email ?? "Not set",
+            value: data.school.secondary_email ?? "",
             name: "secondary_email",
         },
         {
@@ -148,7 +146,7 @@
             title: "Ownership type",
             description: "Public, private, faith-based, or board ownership",
             iconData: BriefcaseIcon,
-            value: data.school.ownership_type ?? "Not set",
+            value: data.school.ownership_type ?? "",
             name: "ownership_type",
         },
         {
@@ -156,7 +154,7 @@
             title: "Official contact person",
             description: "Primary administrator or representative",
             iconData: UserCheckIcon,
-            value: data.school.official_contact_person ?? "Not set",
+            value: data.school.official_contact_person ?? "",
             name: "official_contact_person",
         },
         {
@@ -164,7 +162,7 @@
             title: "Contact person email",
             description: "Email address of the official contact person",
             iconData: AtIcon,
-            value: data.school.contact_person_email ?? "Not set",
+            value: data.school.contact_person_email ?? "",
             name: "contact_person_email",
         },
         {
@@ -172,7 +170,7 @@
             title: "Contact person phone",
             description: "Phone number of the official contact person",
             iconData: DeviceMobileIcon,
-            value: data.school.contact_person_phone ?? "Not set",
+            value: data.school.contact_person_phone ?? "",
             name: "contact_person_phone",
         },
         {
@@ -180,7 +178,7 @@
             title: "District",
             description: "Administrative district of the school",
             iconData: CompassIcon,
-            value: data.school.district ?? "Not set",
+            value: data.school.district ?? "",
             name: "district",
         },
         {
@@ -188,7 +186,7 @@
             title: "Region",
             description: "Geographic or administrative region",
             iconData: MapIcon,
-            value: data.school.region ?? "Not set",
+            value: data.school.region ?? "",
             name: "region",
         },
         {
@@ -196,7 +194,7 @@
             title: "Postal code",
             description: "Postal or mail box code",
             iconData: MailboxIcon,
-            value: data.school.postal_code ?? "Not set",
+            value: data.school.postal_code ?? "",
             name: "postal_code",
         },
     ]);

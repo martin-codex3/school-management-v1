@@ -11,16 +11,21 @@ export const actions: Actions = {
 
         const access_token = locals.token;
 
+        const data = await request.formData();
+        const payload = Object.fromEntries(data);
+
         const response = await fetch(`${PUBLIC_BACKEND_API}/tenants/${user.id}/update-tenant`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${access_token}`
-            }
+            },
+            body: JSON.stringify(payload)
         });
 
         if (!response.ok) {
             const problem: ValidationErrors = await response.json();
+
             return fail(response.status, { problem });
         }
 
