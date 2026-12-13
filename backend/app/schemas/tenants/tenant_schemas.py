@@ -61,7 +61,6 @@ class TenantResponseSchema(BaseModel):
     registration_number: str | None
     school_code: str | None
     description: str | None
-    settings: dict | None
     display_name: str | None
     secondary_email: EmailStr | None
     ownership_type: str | None

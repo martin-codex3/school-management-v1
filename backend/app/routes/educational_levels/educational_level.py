@@ -25,7 +25,7 @@ education_level_service = EducationalLevelService()
 async def get_all_educational_levels(
     user_id: uuid.UUID,
     current_user: CurrentUser,
-    session: Annotated[AsyncSession, Depends()],
+    session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will get all the educational levels"""
     if user_id != current_user.id:

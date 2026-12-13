@@ -9,18 +9,29 @@ from app.config.database.app_database import app_session
 from app.models.tenant.tenant import Tenant
 from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.tenants.tenant_schemas import TenantResponseSchema, UpdateTenantSchema
+from app.services.tenants.tenant_service import TenantService
 from app.services.user_service import CurrentUser
 
 tenant_router = APIRouter()
+tenant_service = TenantService()
 
 
 @tenant_router.get(
-    "/", status_code=status.HTTP_200_OK, response_model=TenantResponseSchema
+    "/{user_id}", status_code=status.HTTP_200_OK, response_model=TenantResponseSchema
 )
 async def get_current_tenant(
-    current_user: CurrentUser, session: Annotated[AsyncSession, Depends(app_session)]
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will get the current tenant base on the logged in user"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authorized to update the record",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
     statement = await session.execute(
         select(Tenant)
         .join(TenantUser, TenantUser.tenant_id == Tenant.id)
@@ -33,7 +44,9 @@ async def get_current_tenant(
 
 
 @tenant_router.patch(
-    "/{user_id}", response_model=TenantResponseSchema, status_code=status.HTTP_200_OK
+    "/{user_id}/update-tenant",
+    response_model=TenantResponseSchema,
+    status_code=status.HTTP_200_OK,
 )
 async def update_tenant_details(
     user_id: uuid.UUID,
@@ -50,7 +63,7 @@ async def update_tenant_details(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    tenant_to_update = await get_current_tenant(
+    tenant_to_update = await tenant_service.get_current_tenant(
         current_user=current_user, session=session
     )
 

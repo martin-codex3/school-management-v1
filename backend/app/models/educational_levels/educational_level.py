@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from secrets import token_hex
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import DateTime, ForeignKey, Integer, Sequence, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.utils.base import Base
@@ -23,7 +23,9 @@ class EducationalLevel(Base):
     code: Mapped[str] = mapped_column(
         String(100), default=lambda: f"EDU-LV-{token_hex(5)}"
     )
-    sequence: Mapped[int] = mapped_column(autoincrement=True, unique=True, default=1)
+    sequence: Mapped[int] = mapped_column(
+        Integer, unique=True, nullable=False, default=1
+    )
     category: Mapped[str] = mapped_column(String(200))
     description: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(100), default="active")

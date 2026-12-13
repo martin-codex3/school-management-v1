@@ -25,7 +25,7 @@ class UpdateEducationalLevel(BaseModel):
 class EducationalLevelResponse(BaseModel):
     id: uuid.UUID
     name: str
-    sequence: str
+    sequence: int
     code: str
     description: str
     created_date: datetime
