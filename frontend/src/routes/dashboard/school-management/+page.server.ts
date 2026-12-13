@@ -41,6 +41,10 @@ export const actions: Actions = {
 
         const data = await request.formData();
 
-        console.log("We are hitting here");
+        const file = data.get("file");
+
+        if (!(file instanceof File) || file.size === 0) {
+            return fail(400, "Enter valid image type");
+        }
     }
 }

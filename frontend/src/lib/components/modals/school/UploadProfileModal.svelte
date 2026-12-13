@@ -6,10 +6,22 @@
     import { fade, fly } from "svelte/transition";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
 
-    let { closeModal } = $props();
+    interface Props {
+        closeModal: () => void;
+        form: FormProp | null;
+    }
+
+    let { closeModal, form }: Props = $props();
 
     let isUploadingLogo: boolean = $state(false);
+    let errorText: string = $state("");
+
+    $effect(() => {
+        if (form?.problem) {
+        }
+    });
 </script>
 
 <div
@@ -100,6 +112,7 @@
                         <input
                             type="file"
                             accept="image/*"
+                            name="file"
                             class="w-full border border-gray-300 rounded-full focus:border-none outline-0 bg-gray-100 px-3 py-3 cursor-pointer"
                         />
                         <button
@@ -107,7 +120,11 @@
                             title="Upload Logo"
                             class="flex items-center justify-center p-3 text-purple-100 cursor-pointer rounded-full bg-primary-main-purple"
                         >
-                            <IconPencil height="1.5em" class="shrink-0" />
+                            {#if isUploadingLogo}
+                                <LoadingSVG height="1.5em" class="shrink-0" />
+                            {:else}
+                                <IconPencil height="1.5em" class="shrink-0" />
+                            {/if}
                         </button>
                     </div>
                 </form>
