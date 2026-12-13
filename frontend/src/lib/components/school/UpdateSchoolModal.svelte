@@ -40,7 +40,7 @@
 
 {#snippet formInput()}
     <form
-        action="?/updateAcademicTerm"
+        action="?/updateSchoolDetails"
         method="POST"
         use:enhance={() => {
             isUpdatingProfile = true;

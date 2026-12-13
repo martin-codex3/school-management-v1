@@ -126,14 +126,7 @@
             value: data.school.description ?? "Not set",
             name: "description",
         },
-        {
-            label: "Settings",
-            title: "School settings",
-            description: "Configuration options for the school",
-            iconData: SettingsIcon,
-            value: data.school.settings ?? "Not set",
-            name: "settings",
-        },
+
         {
             label: "Display name",
             title: "Display name",

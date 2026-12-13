@@ -27,7 +27,7 @@ export const load: LayoutServerLoad = async ({ locals, fetch }) => {
 
     const school: SchoolResponse = await response.json();
 
-    console.log(school);
+
     return { school }
 
 }
