@@ -55,7 +55,7 @@ class Tenant(Base):
 
     is_deleted: Mapped[bool | None] = mapped_column(default=False)
     status: Mapped[str | None] = mapped_column(default="active", nullable=True)
-    school_logo_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    profile_image_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     application_users: Mapped[list[TenantUser]] = relationship(
         back_populates="tenant", lazy="selectin"

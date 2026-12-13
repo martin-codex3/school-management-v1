@@ -124,8 +124,8 @@ async def upload_profile_picture(
             detail="Invalid image file. Please upload a valid image file (JPEG, JPG, PNG)",
         ) from err
 
-    old_filename = tenant.school_logo_path
-    tenant.school_logo_path = filename
+    old_filename = tenant.profile_image_name
+    tenant.profile_image_name = filename
 
     await session.commit()
     await session.refresh(tenant)
