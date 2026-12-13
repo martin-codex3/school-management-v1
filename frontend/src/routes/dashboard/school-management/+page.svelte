@@ -22,7 +22,8 @@
     import CompassIcon from "@iconify-svelte/tabler/compass";
     import MapIcon from "@iconify-svelte/tabler/map";
     import MailboxIcon from "@iconify-svelte/tabler/mailbox";
-    import UpdateSchoolModal from "#lib/components/school/UpdateSchoolModal.svelte";
+    import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
+    import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
 
     let { data, form }: PageProps = $props();
 
@@ -204,6 +205,7 @@
     let fieldValue: string | boolean | undefined | object = $state("");
 
     let toggleUpdateModal: boolean = $state(false);
+    let toggleFileUploadingModal: boolean = $state(false);
 
     // for opening the update modal
     const handleOpenUpdateModal = (
@@ -220,6 +222,14 @@
 
     const handleCloseUpdateModal = () => {
         toggleUpdateModal = false;
+    };
+
+    const handleOpenFileUploadingModal = () => {
+        toggleFileUploadingModal = true;
+    };
+
+    const handleCloseFileUploadingModal = () => {
+        toggleFileUploadingModal = false;
     };
 </script>
 
@@ -252,6 +262,7 @@
                             <button
                                 aria-label="update profile modal"
                                 title="Open Modal"
+                                onclick={handleOpenFileUploadingModal}
                                 class="flex items-center justify-center bg-green-200 text-green-900 rounded-full px-4 py-2 font-semibold gap-2 capitalize"
                             >
                                 <IconImage height="1.5em" class="shrink-0" />
@@ -295,4 +306,8 @@
         fieldValue={`${fieldValue}`}
         {form}
     />
+{/if}
+
+{#if toggleFileUploadingModal}
+    <UploadProfileModal />
 {/if}
