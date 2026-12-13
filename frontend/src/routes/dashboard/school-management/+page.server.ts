@@ -30,5 +30,17 @@ export const actions: Actions = {
         }
 
         return { success: true }
+    },
+
+    uploadSchoolLogo: async ({ locals, request, fetch }) => {
+        const user = locals.user;
+
+        if (!user) { redirect(307, "/") }
+
+        const access_token = locals.token;
+
+        const data = await request.formData();
+
+        console.log("We are hitting here");
     }
 }

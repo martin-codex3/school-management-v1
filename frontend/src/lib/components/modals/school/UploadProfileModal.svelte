@@ -1,15 +1,38 @@
 <script lang="ts">
     import SampleImage from "/src/lib/assets/birds.jpg";
+    import IconPencil from "@iconify-svelte/tabler/pencil";
+    import LoadingSVG from "@iconify-svelte/svg-spinners/180-ring";
+    import IconCancel from "@iconify-svelte/tabler/x";
+    import { fade, fly } from "svelte/transition";
+    import { enhance } from "$app/forms";
+    import { toast } from "svelte-sonner";
+
+    let { closeModal } = $props();
+
+    let isUploadingLogo: boolean = $state(false);
 </script>
 
 <div
+    in:fade={{ duration: 300 }}
+    out:fade={{ duration: 300 }}
     class="fixed inset-0 z-100 flex items-center justify-center bg-black/20 backdrop-blur-sm"
 >
     <div
+        in:fly={{ y: -100, duration: 300 }}
+        out:fly={{ y: -100, duration: 300 }}
         class="relative w-full max-w-md rounded-4xl bg-white border border-gray-300"
     >
         <!-- for the modal header -->
-        <div class="absolute"></div>
+        <div class="absolute right-3 top-3">
+            <button
+                aria-label="upload logo"
+                title="Upload Logo"
+                onclick={closeModal}
+                class="flex items-center justify-center p-2 cursor-pointer rounded-full bg-white"
+            >
+                <IconCancel height="1.3em" class="shrink-0" />
+            </button>
+        </div>
 
         <!-- for the image -->
         <div class="flex items-center justify-center">
@@ -21,11 +44,11 @@
         </div>
 
         <div class="px-5 py-3">
-            <div>
+            <div class="space-y-5">
                 <h1 class="first-letter:capitalize text-2xl font-semibold">
                     upload school logo
                 </h1>
-                <div>
+                <div class="space-y-2">
                     <p class="text-lg">
                         Upload logos in the following formarts
                     </p>
@@ -48,15 +71,44 @@
                     </div>
                 </div>
 
-                <form action="" method="POST" enctype="multipart/form-data">
+                <form
+                    action="?/uploadSchoolLogo"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    use:enhance={() => {
+                        isUploadingLogo = true;
+                        return async ({ result, update }) => {
+                            await update();
+                            isUploadingLogo = false;
+
+                            if (result.type === "failure") {
+                                toast.error("Error");
+                            }
+
+                            if (result.type === "error") {
+                                toast.error("Error");
+                            }
+
+                            if (result.type === "success") {
+                                toast.success("Success");
+                            }
+                        };
+                    }}
+                >
                     <!-- form input -->
                     <div class="flex items-center gap-5">
-                        <input type="file" accept="" class="w-full" />
+                        <input
+                            type="file"
+                            accept="image/*"
+                            class="w-full border border-gray-300 rounded-full focus:border-none outline-0 bg-gray-100 px-3 py-3 cursor-pointer"
+                        />
                         <button
                             aria-label="upload logo"
                             title="Upload Logo"
-                            class="flex items-center justify-center p-2 rounded-full bg-primary-main-purple"
-                        ></button>
+                            class="flex items-center justify-center p-3 text-purple-100 cursor-pointer rounded-full bg-primary-main-purple"
+                        >
+                            <IconPencil height="1.5em" class="shrink-0" />
+                        </button>
                     </div>
                 </form>
             </div>

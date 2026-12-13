@@ -263,7 +263,7 @@
                                 aria-label="update profile modal"
                                 title="Open Modal"
                                 onclick={handleOpenFileUploadingModal}
-                                class="flex items-center justify-center bg-green-200 text-green-900 rounded-full px-4 py-2 font-semibold gap-2 capitalize"
+                                class="flex items-center justify-center cursor-pointer bg-green-200 text-green-900 rounded-full px-4 py-2 font-semibold gap-2 capitalize"
                             >
                                 <IconImage height="1.5em" class="shrink-0" />
                                 <span>upload school logo</span>
@@ -309,5 +309,5 @@
 {/if}
 
 {#if toggleFileUploadingModal}
-    <UploadProfileModal />
+    <UploadProfileModal closeModal={handleCloseFileUploadingModal} />
 {/if}
