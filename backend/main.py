@@ -31,9 +31,7 @@ base_app = FastAPI(
 )
 
 # we will mount the static files here
-base_app.mount(
-    "/static", app=StaticFiles(directory="static/uploads/profiles"), name="static"
-)
+base_app.mount("/static", app=StaticFiles(directory="static/uploads"), name="static")
 
 # we will group all the routes here
 api_router = APIRouter()
