@@ -36,4 +36,16 @@ def process_image(content: bytes) -> str:
 
         # we will save the image here
         image.save(filepath, "JPEG", quality=85, optimize=True)
+
     return filename
+
+
+def delete_profile_image(filename: str | None) -> None:
+
+    if filename is None:
+        return
+
+    filepath = IMAGE_DIR_PATH / filename
+
+    if filepath.exists():
+        filepath.unlink()

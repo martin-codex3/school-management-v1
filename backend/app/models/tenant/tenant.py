@@ -55,6 +55,7 @@ class Tenant(Base):
 
     is_deleted: Mapped[bool | None] = mapped_column(default=False)
     status: Mapped[str | None] = mapped_column(default="active", nullable=True)
+    school_logo_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
     application_users: Mapped[list[TenantUser]] = relationship(
         back_populates="tenant", lazy="selectin"
@@ -70,3 +71,10 @@ class Tenant(Base):
         back_populates="tenant"
     )
     grade_levels: Mapped[list[GradeLevel]] = relationship(back_populates="tenant")
+
+    @property
+    def school_image_path(self):
+        if not self.school_logo_path:
+            return "/static/uploads/birds.jpg"
+        else:
+            return self.school_logo_path
