@@ -49,6 +49,7 @@ class UpdateTenantSchema(BaseModel):
 
 
 class TenantResponseSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     school_name: str
     school_type: str
@@ -70,3 +71,4 @@ class TenantResponseSchema(BaseModel):
     district: str | None
     region: str | None
     postal_code: str | None
+    profile_image_path: str | None
