@@ -101,7 +101,7 @@ async def upload_profile_picture(
     if user_id != current_user.id:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Un authenticated",
+            detail="Not Authenticated",
             headers={"WWW-Authenticate": "Bearer"},
         )
     tenant = await tenant_service.get_current_tenant(

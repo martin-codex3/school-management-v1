@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from app.models.grade_levels.grade_level import GradeLevel
     from app.models.tenant_user.tenant_user import TenantUser
 
-DEFAULT_PROFILE_IMAGE = "/meida/uploads/birds.jpg"
+DEFAULT_PROFILE_IMAGE = "/uploads/birds.jpg"
 
 
 class Tenant(Base):
@@ -79,4 +79,4 @@ class Tenant(Base):
         if not self.profile_image_name:
             return DEFAULT_PROFILE_IMAGE
         else:
-            return f"/media/uploads/logos/{self.profile_image_name}"
+            return f"/uploads/logos/{self.profile_image_name}"

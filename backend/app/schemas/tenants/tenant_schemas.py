@@ -71,4 +71,6 @@ class TenantResponseSchema(BaseModel):
     district: str | None
     region: str | None
     postal_code: str | None
+    status: str | None
+    profile_image_name: str | None
     profile_image_path: str | None
