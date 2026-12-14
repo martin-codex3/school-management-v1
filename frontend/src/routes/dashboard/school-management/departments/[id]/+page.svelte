@@ -1,15 +1,16 @@
 <script lang="ts">
-    import SchoolDetailsCard from "#lib/components/cards/SchoolDetailsCard.svelte";
     import type { PageProps } from "./$types";
-    import SchoolIcon from "@iconify-svelte/tabler/school";
-    import CategoryIcon from "@iconify-svelte/tabler/category";
-    import MailIcon from "@iconify-svelte/tabler/mail";
-    import PhoneIcon from "@iconify-svelte/tabler/phone";
+
     import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
     import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
     import { PUBLIC_BACKEND_API } from "$app/env/public";
-    import { format, formatISO9075 } from "date-fns";
+    import { formatISO9075 } from "date-fns";
     import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
+    import BuildingIcon from "@iconify-svelte/tabler/building";
+    import CategoryIcon from "@iconify-svelte/tabler/category";
+    import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
+    import CalendarPlusIcon from "@iconify-svelte/tabler/calendar-plus";
+    import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
 
     let { data, form }: PageProps = $props();
 
@@ -26,15 +27,15 @@
         {
             label: "Department name",
             title: "Department name",
-            description: "Department name",
-            iconData: SchoolIcon,
+            description: "Official name of the department",
+            iconData: BuildingIcon,
             value: data.department.department_name.slice(0, 20) ?? "",
             name: "department_name",
         },
         {
             label: "Department type",
             title: "Department type",
-            description: "Department type",
+            description: "Academic or administrative category",
             iconData: CategoryIcon,
             value: data.department.department_type ?? "",
             name: "department_type",
@@ -42,28 +43,27 @@
         {
             label: "Department description",
             title: "Department description",
-            description: "Main description",
-            iconData: MailIcon,
+            description: "Brief overview of department responsibilities",
+            iconData: FileDescriptionIcon,
             value: data.department.department_description ?? "",
-            name: "school_email",
+            name: "department_description",
         },
         {
             label: "Created date",
             title: "Created date",
-            description: "Date of creation",
-            iconData: PhoneIcon,
+            description: "When the department was created",
+            iconData: CalendarPlusIcon,
             value:
                 formatISO9075(data.department.created_date, {
                     representation: "date",
                 }) ?? "",
             name: "created_date",
         },
-
         {
             label: "Updated date",
             title: "Updated date",
-            description: "Date of updating",
-            iconData: PhoneIcon,
+            description: "When the department was last modified",
+            iconData: CalendarCogIcon,
             value:
                 formatISO9075(data.department.updated_date, {
                     representation: "date",
