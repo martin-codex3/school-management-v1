@@ -142,5 +142,5 @@
 </div>
 
 {#if toggleAddDepartment}
-    <AddDepartmentModal />
+    <AddDepartmentModal closeModal={handleCloseAddDepartmentModal} />
 {/if}
