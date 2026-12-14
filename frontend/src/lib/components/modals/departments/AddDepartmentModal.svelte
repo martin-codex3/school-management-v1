@@ -16,6 +16,17 @@
     const { closeModal, form }: Props = $props();
 
     let isAddingDepartment: boolean = $state(false);
+    let errorText: string = $state("");
+
+    $effect(() => {
+        if (form?.problem) {
+            errorText = form?.problem?.title;
+        }
+    });
+
+    const fieldErrors = $derived((field: string) => {
+        return form?.problem?.errors?.find((e) => field === e.pointer);
+    });
 </script>
 
 <div
@@ -54,10 +65,10 @@
                         isAddingDepartment = false;
 
                         if (result.type === "failure") {
-                            toast.error("Error mate");
+                            toast.error(errorText);
                         }
                         if (result.type === "error") {
-                            toast.error("Error mate");
+                            toast.error(errorText);
                         }
                         if (result.type === "success") {
                             toast.success("Error mate");
