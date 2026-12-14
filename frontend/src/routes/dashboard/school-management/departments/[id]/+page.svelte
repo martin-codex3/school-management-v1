@@ -1,0 +1,162 @@
+<script lang="ts">
+    import SchoolDetailsCard from "#lib/components/cards/SchoolDetailsCard.svelte";
+    import type { PageProps } from "./$types";
+    import SchoolIcon from "@iconify-svelte/tabler/school";
+    import CategoryIcon from "@iconify-svelte/tabler/category";
+    import MailIcon from "@iconify-svelte/tabler/mail";
+    import PhoneIcon from "@iconify-svelte/tabler/phone";
+    import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
+    import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
+    import { PUBLIC_BACKEND_API } from "$app/env/public";
+
+    let { data, form }: PageProps = $props();
+
+    interface Props {
+        label: string;
+        title: string;
+        description: string;
+        iconData: any;
+        value: any;
+        name: string;
+    }
+
+    const schoolData: Props[] = $derived([
+        {
+            label: "School name",
+            title: "School name",
+            description: "Official name",
+            iconData: SchoolIcon,
+            value: data.school.school_name.slice(0, 20) ?? "",
+            name: "school_name",
+        },
+        {
+            label: "School type",
+            title: "School type",
+            description: "Category or level",
+            iconData: CategoryIcon,
+            value: data.school.school_type ?? "",
+            name: "school_type",
+        },
+        {
+            label: "School email",
+            title: "School email",
+            description: "Primary email",
+            iconData: MailIcon,
+            value: data.school.school_email ?? "",
+            name: "school_email",
+        },
+        {
+            label: "School phone",
+            title: "School phone",
+            description: "Primary telephone",
+            iconData: PhoneIcon,
+            value: data.school.school_phone ?? "",
+            name: "school_phone",
+        },
+    ]);
+
+    let fieldName: string = $state("");
+    let fieldLabel: string = $state("");
+    let fieldValue: string | boolean | undefined | object = $state("");
+
+    let toggleUpdateModal: boolean = $state(false);
+    let toggleFileUploadingModal: boolean = $state(false);
+
+    // for opening the update modal
+    const handleOpenUpdateModal = (
+        name: string,
+        value: string | boolean | undefined | object,
+        label: string,
+    ) => {
+        toggleUpdateModal = true;
+
+        if (toggleUpdateModal) {
+            (fieldName = name), (fieldValue = value), (fieldLabel = label);
+        }
+    };
+
+    const handleCloseUpdateModal = () => {
+        toggleUpdateModal = false;
+    };
+
+    const handleOpenFileUploadingModal = () => {
+        toggleFileUploadingModal = true;
+    };
+
+    const handleCloseFileUploadingModal = () => {
+        toggleFileUploadingModal = false;
+    };
+</script>
+
+<div class="h-screen flex items-center justify-center overflow-hidden">
+    <div
+        class="h-[calc(100vh-1rem)] bg-primary-white rounded-4xl w-full px-3 py-5"
+    >
+        <div class="h-full overflow-auto px-3 space-y-10">
+            <!-- for the header -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-start gap-3">
+                    <div class="flex items-center justify-center">
+                        <img
+                            src={`${PUBLIC_BACKEND_API}${data.school.profile_image_path}`}
+                            alt="School-Profile"
+                            class="h-32 w-32 rounded-full"
+                        />
+                    </div>
+
+                    <div class="space-y-2">
+                        <div>
+                            <h1 class="text-xl font-semibold">
+                                {data.school.school_name}
+                            </h1>
+                            <h2 class="text-lg">{data.school.school_email}</h2>
+                            <p class="text-lg text-gray-600">
+                                {data.school.school_phone}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- for the main content  -->
+            <div class="space-y-1">
+                {#each schoolData as school, index (school.name)}
+                    <SchoolDetailsCard
+                        title={school.title}
+                        name={school.name}
+                        value={school.value}
+                        {index}
+                        Icon={school.iconData}
+                        length={schoolData.length}
+                        description={school.description}
+                        openModal={() =>
+                            handleOpenUpdateModal(
+                                school.name,
+                                school.value,
+                                school.label,
+                            )}
+                    />
+                {/each}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- for the update modal -->
+{#if toggleUpdateModal}
+    <UpdateSchoolModal
+        closeModal={handleCloseUpdateModal}
+        name={fieldName}
+        label={fieldLabel}
+        fieldValue={`${fieldValue}`}
+        {form}
+    />
+{/if}
+
+{#if toggleFileUploadingModal}
+    <UploadProfileModal
+        closeModal={handleCloseFileUploadingModal}
+        {form}
+        data={data.school}
+    />
+{/if}

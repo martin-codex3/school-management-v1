@@ -86,9 +86,9 @@
             toast.info(`${selectedDepartment.department_name} Selected`);
 
             // we will navigate here
-            goto(`/dashboard/academic-management/${selectedDepartment.id}`, {
-                replace: false,
-            });
+            goto(
+                `/dashboard/school-management/departments/${selectedDepartment.id}`,
+            );
         }
     });
 
