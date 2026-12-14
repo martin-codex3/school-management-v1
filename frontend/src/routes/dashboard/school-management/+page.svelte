@@ -309,5 +309,9 @@
 {/if}
 
 {#if toggleFileUploadingModal}
-    <UploadProfileModal closeModal={handleCloseFileUploadingModal} {form} />
+    <UploadProfileModal
+        closeModal={handleCloseFileUploadingModal}
+        {form}
+        data={data.school}
+    />
 {/if}

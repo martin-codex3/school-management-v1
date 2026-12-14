@@ -44,7 +44,26 @@ export const actions: Actions = {
         const file = data.get("file");
 
         if (!(file instanceof File) || file.size === 0) {
-            return fail(400, "Enter valid image type");
+            return fail(400, { message: "Enter valid image type" });
         }
+
+        const payload = new FormData()
+        payload.append("file", file, file.name);
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/tenants/${user.id}/update-profile`, {
+            method: "PATCH",
+            headers: {
+                "Authorization": `Bearer ${access_token}`
+            },
+            body: payload
+        });
+
+        if (!response.ok) {
+            const problem: ValidationErrors = await response.json();
+            console.log(problem)
+            return fail(response.status, { problem });
+        }
+
+        return { success: true }
     }
 }

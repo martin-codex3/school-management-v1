@@ -7,19 +7,27 @@
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
+    import { PUBLIC_BACKEND_API } from "$app/env/public";
+    import type { SchoolResponse } from "#lib/types/school/school_response.ts";
 
     interface Props {
         closeModal: () => void;
         form: FormProp | null;
+        data: SchoolResponse | null;
     }
 
-    let { closeModal, form }: Props = $props();
+    let { closeModal, form, data }: Props = $props();
 
     let isUploadingLogo: boolean = $state(false);
     let errorText: string = $state("");
 
     $effect(() => {
+        if (form?.message) {
+            errorText = form?.message;
+        }
+
         if (form?.problem) {
+            errorText = form.problem.detail;
         }
     });
 </script>
@@ -49,7 +57,7 @@
         <!-- for the image -->
         <div class="flex items-center justify-center">
             <img
-                src={SampleImage}
+                src={`${PUBLIC_BACKEND_API}${data?.profile_image_path}`}
                 alt="School-Logo"
                 class="w-full h-80 rounded-t-4xl shrink-0 object-cover bg-center"
             />
@@ -60,6 +68,7 @@
                 <h1 class="first-letter:capitalize text-2xl font-semibold">
                     upload school logo
                 </h1>
+
                 <div class="space-y-2">
                     <p class="text-lg">
                         Upload logos in the following formarts
@@ -94,11 +103,11 @@
                             isUploadingLogo = false;
 
                             if (result.type === "failure") {
-                                toast.error("Error");
+                                toast.error(errorText);
                             }
 
                             if (result.type === "error") {
-                                toast.error("Error");
+                                toast.error(errorText);
                             }
 
                             if (result.type === "success") {
@@ -113,7 +122,12 @@
                             type="file"
                             accept="image/*"
                             name="file"
-                            class="w-full border border-gray-300 rounded-full focus:border-none outline-0 bg-gray-100 px-3 py-3 cursor-pointer"
+                            class={[
+                                "w-full  rounded-full focus:border-none outline-0 bg-gray-100 px-3 py-3 cursor-pointer",
+                                errorText
+                                    ? "border-red-600 border bg-red-50"
+                                    : "border border-gray-300",
+                            ]}
                         />
                         <button
                             aria-label="upload logo"

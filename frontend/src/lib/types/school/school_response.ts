@@ -20,4 +20,7 @@ export interface SchoolResponse {
     district: string | undefined
     region: string | undefined
     postal_code: string | undefined
+    status: string | undefined
+    profile_image_name: string | undefined
+    profile_image_path: string | undefined
 }
