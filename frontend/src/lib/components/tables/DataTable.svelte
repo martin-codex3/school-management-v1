@@ -1,7 +1,4 @@
-<script
-    lang="ts"
-    generics="TFeatures extends TableFeatures, TData extends RowData"
->
+<script lang="ts">
     import { FlexRender } from "@tanstack/svelte-table";
 
     import IconArrowsUpDown from "@iconify-svelte/tabler/arrows-up-down";
@@ -11,18 +8,7 @@
     import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
 
-    import type {
-        SvelteTable,
-        TableFeatures,
-        RowData,
-    } from "@tanstack/svelte-table";
-
-    interface Props {
-        table_title: string;
-        table: SvelteTable<TFeatures, TData>;
-    }
-
-    let { table_title, table } = $props();
+    let { table_title, table, children } = $props();
 
     // for the pages count
     const allPagesCount: number[] = [10, 20, 30, 40, 50];
@@ -52,29 +38,8 @@
             <h1 class="text-xl font-semibold capitalize">{table_title}</h1>
         </div>
 
-        <div class="flex items-center justify-between px-5">
-            <div>
-                <input
-                    type="search"
-                    class="w-full flex-1 ring-0 outline-none border border-gray-400 rounded-lg"
-                    value={table.atoms.globalFilter.get() ?? ""}
-                    placeholder="Search all columns..."
-                    oninput={(e) =>
-                        table.setGlobalFilter(
-                            (e.target as HTMLInputElement).value,
-                        )}
-                />
-            </div>
-
-            <div class="flex items-center">
-                <button
-                    aria-label="Refresh all data"
-                    title="Refresh"
-                    class="flex items-center justify-center p-2 rounded-full bg-gray-200 cursor-pointer"
-                >
-                    <IconSearch height="1.3em" class="shrink-0" />
-                </button>
-            </div>
+        <div class="px-5">
+            {@render children()}
         </div>
 
         <!-- for the main table controllers -->

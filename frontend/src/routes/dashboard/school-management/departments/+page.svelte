@@ -1,66 +1,59 @@
 <script lang="ts">
+    import { features } from "#lib/components/tables/table_features.ts";
+    import { createTable, type ColumnDef } from "@tanstack/svelte-table";
+    import { formatISO9075 } from "date-fns";
+    import type { PageProps } from "./$types";
+    import DataTable from "#lib/components/tables/DataTable.svelte";
+    import IconPlus from "@iconify-svelte/tabler/plus";
+    import IconRefresh from "@iconify-svelte/tabler/refresh";
+    import { toast } from "svelte-sonner";
+    import { goto } from "$app/navigation";
     import type { DepartmentResponse } from "#lib/types/departments/department_response.ts";
-    import {
-        columnFilteringFeature,
-        createFilteredRowModel,
-        createSortedRowModel,
-        createTable,
-        filterFn_includesString,
-        filterFn_inDateRange,
-        rowPaginationFeature,
-        rowSelectionFeature,
-        rowSortingFeature,
-        tableFeatures,
-        type ColumnDef,
-    } from "@tanstack/svelte-table";
+    import AddDepartmentModal from "#lib/components/modals/departments/AddDepartmentModal.svelte";
 
-    const features = tableFeatures({
-        columnFilteringFeature,
-        rowSortingFeature,
-        rowPaginationFeature,
-        rowSelectionFeature,
-        sortedRowModel: createSortedRowModel(),
-        filteredRowModel: createFilteredRowModel(),
-        filterFns: {
-            includesString: filterFn_includesString,
-            inDateRange: filterFn_inDateRange,
-        },
-    });
+    const { data }: PageProps = $props();
+    let title: string = $state("Departments");
 
     const columns: ColumnDef<typeof features, DepartmentResponse>[] = [
         {
             accessorKey: "department_name",
-            header: "Department name",
+            header: "Name",
+            sortFn: "auto",
             filterFn: "includesString",
-            enableColumnFilter: true,
+            cell: ({ row }) => {
+                return `${row.original.department_name.slice(0, 15)} ...`;
+            },
         },
 
         {
             accessorKey: "department_type",
-            header: "Department type",
+            header: "Type",
+            sortFn: "auto",
             filterFn: "includesString",
-            enableColumnFilter: true,
+            cell: ({ row }) => {
+                return `${row.original.department_type} ...`;
+            },
         },
 
         {
-            accessorKey: "department_description",
-            header: "Department description",
+            accessorKey: "description",
+            header: "Description",
+            sortFn: "auto",
             filterFn: "includesString",
-            enableColumnFilter: true,
+            cell: ({ row }) => {
+                return `${row.original.department_description.slice(0, 15)} ...`;
+            },
         },
 
         {
             accessorKey: "created_date",
             header: "Created date",
-            filterFn: "includesString",
-            enableColumnFilter: true,
-        },
-
-        {
-            accessorKey: "updated_date",
-            header: "Update date",
-            filterFn: "includesString",
-            enableColumnFilter: true,
+            sortFn: "datetime",
+            cell: ({ row }) => {
+                return formatISO9075(row.original.created_date, {
+                    representation: "date",
+                });
+            },
         },
     ];
 
@@ -68,19 +61,86 @@
         get features() {
             return features;
         },
+
         get columns() {
             return columns;
         },
+
         get data() {
-            return [];
+            return data.departments;
         },
+        enableSorting: true,
+        enableMultiSort: true,
+        enableColumnFilters: true,
+        enableFilters: true,
+        enableRowSelection: true,
+        enableMultiRowSelection: false,
     });
+
+    const selectedDepartment = $derived(
+        table.getSelectedRowModel().rows[0]?.original ?? null,
+    );
+
+    $effect(() => {
+        if (selectedDepartment) {
+            toast.info(`${selectedDepartment.department_name} Selected`);
+
+            // we will navigate here
+            goto(`/dashboard/academic-management/${selectedDepartment.id}`, {
+                replace: false,
+            });
+        }
+    });
+
+    let toggleAddDepartment: boolean = $state(false);
+
+    const handleOpenAddDepartmentModal = () => {
+        toggleAddDepartment = true;
+    };
+
+    const handleCloseAddDepartmentModal = () => {
+        toggleAddDepartment = false;
+    };
 </script>
 
-<div class="h-screen flex items-center justify-center">
-    <div class="h-[calc(100vh-1rem)] bg-white rounded-4xl px-3 py-3 w-full">
-        <div>
-            <h1>hey here</h1>
+<svelte:head>
+    <title>All Departments</title>
+</svelte:head>
+
+<div class="">
+    <DataTable table_title={title} {table}>
+        <div class="flex items-center justify-between gap-10">
+            <div class="flex-1">
+                <input
+                    type="search"
+                    class="w-full rounded-lg ring-0 border border-gray-500"
+                    placeholder="search all columns..."
+                />
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button
+                    aria-label="add new department"
+                    title="Add new department"
+                    onclick={handleOpenAddDepartmentModal}
+                    class="flex items-center gap-2 justify-center px-2 py-2 rounded-full cursor-pointer bg-primary-light-gray"
+                >
+                    <IconPlus height="1.3em" class="shrink-0" />
+                    <span>Add department</span>
+                </button>
+
+                <button
+                    aria-label="add new department"
+                    title="Refresh data"
+                    class="flex items-center justify-center p-2 rounded-full cursor-pointer bg-primary-light-gray"
+                >
+                    <IconRefresh height="1.3em" class="shrink-0" />
+                </button>
+            </div>
         </div>
-    </div>
+    </DataTable>
 </div>
+
+{#if toggleAddDepartment}
+    <AddDepartmentModal />
+{/if}

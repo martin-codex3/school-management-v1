@@ -22,7 +22,7 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
         error(response.status, "Failed to fetch the data");
     }
 
-    const departments: DepartmentResponse = await response.json();
+    const departments: DepartmentResponse[] = await response.json();
 
     return { departments }
 }

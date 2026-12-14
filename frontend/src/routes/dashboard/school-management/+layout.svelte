@@ -44,19 +44,6 @@
             label: "Departments",
             to: "/dashboard/school-management/departments",
             icon: HierarchyIcon,
-            extraLinks: [
-                {
-                    label: "Create branch",
-                    to: ``,
-                    icon: BuildingIcon,
-                },
-
-                {
-                    label: "Manage branches",
-                    to: `/manage-branches`,
-                    icon: BuildingIcon,
-                },
-            ],
         },
     ];
 </script>
