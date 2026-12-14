@@ -24,6 +24,7 @@
     import MailboxIcon from "@iconify-svelte/tabler/mailbox";
     import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
     import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
+    import { PUBLIC_BACKEND_API } from "$app/env/public";
 
     let { data, form }: PageProps = $props();
 
@@ -40,15 +41,15 @@
         {
             label: "School name",
             title: "School name",
-            description: "Official name of the school",
+            description: "Official name",
             iconData: SchoolIcon,
-            value: data.school.school_name ?? "",
+            value: data.school.school_name.slice(0, 20) ?? "",
             name: "school_name",
         },
         {
             label: "School type",
             title: "School type",
-            description: "Category or level of the institution",
+            description: "Category or level",
             iconData: CategoryIcon,
             value: data.school.school_type ?? "",
             name: "school_type",
@@ -56,7 +57,7 @@
         {
             label: "School email",
             title: "School email",
-            description: "Primary email address for the school",
+            description: "Primary email",
             iconData: MailIcon,
             value: data.school.school_email ?? "",
             name: "school_email",
@@ -64,7 +65,7 @@
         {
             label: "School phone",
             title: "School phone",
-            description: "Primary telephone number for the school",
+            description: "Primary telephone",
             iconData: PhoneIcon,
             value: data.school.school_phone ?? "",
             name: "school_phone",
@@ -72,7 +73,7 @@
         {
             label: "Address",
             title: "School address",
-            description: "Physical street address of the school",
+            description: "Physical street address",
             iconData: MapPinIcon,
             value: data.school.address ?? "",
             name: "address",
@@ -80,7 +81,7 @@
         {
             label: "City",
             title: "City",
-            description: "City where the school is located",
+            description: "City",
             iconData: BuildingCommunityIcon,
             value: data.school.city ?? "",
             name: "city",
@@ -88,7 +89,7 @@
         {
             label: "Country",
             title: "Country",
-            description: "Country where the school operates",
+            description: "Country",
             iconData: FlagIcon,
             value: data.school.country ?? "",
             name: "country",
@@ -104,7 +105,7 @@
         {
             label: "Registration number",
             title: "Registration number",
-            description: "Official registration or accreditation number",
+            description: "Official registration",
             iconData: FileCertificateIcon,
             value: data.school.registration_number ?? "",
             name: "registration_number",
@@ -112,7 +113,7 @@
         {
             label: "School code",
             title: "School code",
-            description: "Internal or regulatory school identifier code",
+            description: "Internal or regulatory",
             iconData: BarcodeIcon,
             value: data.school.school_code ?? "",
             name: "school_code",
@@ -129,7 +130,7 @@
         {
             label: "Display name",
             title: "Display name",
-            description: "Public display name shown across the portal",
+            description: "Public display",
             iconData: TagIcon,
             value: data.school.display_name ?? "",
             name: "display_name",
@@ -145,7 +146,7 @@
         {
             label: "Ownership type",
             title: "Ownership type",
-            description: "Public, private, faith-based, or board ownership",
+            description: "Public, private",
             iconData: BriefcaseIcon,
             value: data.school.ownership_type ?? "",
             name: "ownership_type",
@@ -153,7 +154,7 @@
         {
             label: "Official contact person",
             title: "Official contact person",
-            description: "Primary administrator or representative",
+            description: "Primary administrator",
             iconData: UserCheckIcon,
             value: data.school.official_contact_person ?? "",
             name: "official_contact_person",
@@ -161,7 +162,7 @@
         {
             label: "Contact person email",
             title: "Contact person email",
-            description: "Email address of the official contact person",
+            description: "Official email address",
             iconData: AtIcon,
             value: data.school.contact_person_email ?? "",
             name: "contact_person_email",
@@ -169,7 +170,7 @@
         {
             label: "Contact person phone",
             title: "Contact person phone",
-            description: "Phone number of the official contact person",
+            description: "Phone number",
             iconData: DeviceMobileIcon,
             value: data.school.contact_person_phone ?? "",
             name: "contact_person_phone",
@@ -241,10 +242,12 @@
             <!-- for the header -->
             <div class="flex items-center justify-between">
                 <div class="flex items-start gap-3">
-                    <div
-                        class="h-28 w-28 rounded-full bg-primary-main-purple flex items-center justify-center text-primary-white"
-                    >
-                        <h1>ST</h1>
+                    <div class="flex items-center justify-center">
+                        <img
+                            src={`${PUBLIC_BACKEND_API}${data.school.profile_image_path}`}
+                            alt="School-Profile"
+                            class="h-32 w-32 rounded-full"
+                        />
                     </div>
 
                     <div class="space-y-2">
