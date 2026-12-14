@@ -11,7 +11,7 @@
     import type { DepartmentResponse } from "#lib/types/departments/department_response.ts";
     import AddDepartmentModal from "#lib/components/modals/departments/AddDepartmentModal.svelte";
 
-    const { data }: PageProps = $props();
+    const { data, form }: PageProps = $props();
     let title: string = $state("Departments");
 
     const columns: ColumnDef<typeof features, DepartmentResponse>[] = [
@@ -142,5 +142,5 @@
 </div>
 
 {#if toggleAddDepartment}
-    <AddDepartmentModal closeModal={handleCloseAddDepartmentModal} />
+    <AddDepartmentModal closeModal={handleCloseAddDepartmentModal} {form} />
 {/if}

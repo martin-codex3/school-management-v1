@@ -6,8 +6,14 @@
     import IconCancel from "@iconify-svelte/tabler/x";
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
 
-    const { closeModal } = $props();
+    interface Props {
+        closeModal: () => void;
+        form: FormProp | null;
+    }
+
+    const { closeModal, form }: Props = $props();
 
     let isAddingDepartment: boolean = $state(false);
 </script>

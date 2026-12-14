@@ -1,7 +1,8 @@
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
-import { error, redirect, type Actions } from "@sveltejs/kit";
+import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { DepartmentResponse } from "#lib/types/departments/department_response.ts";
+import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 
 export const load: PageServerLoad = async ({ locals, fetch }) => {
     const user = locals.user;
@@ -39,6 +40,28 @@ export const actions: Actions = {
         const department_name = data.get("department_name")?.toString().trim() ?? "";
         const department_type = data.get("department_type")?.toString().trim() ?? "";
         const department_description = data.get("department_description")?.toString().trim() ?? "";
-        const department_name = data.get("department_name")?.toString().trim() ?? "";
+
+        const payload = {
+            "department_name": department_name,
+            "department_type": department_type,
+            "department_description": department_description
+        }
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/create-department`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+            body: JSON.stringify(payload)
+        });
+
+
+        if (!response.ok) {
+            const problem: ValidationErrors = await response.json();
+            return fail(response.status, { problem })
+        }
+
+        return { success: true }
     }
 }
