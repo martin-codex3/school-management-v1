@@ -8,6 +8,8 @@
     import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
     import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
     import { PUBLIC_BACKEND_API } from "$app/env/public";
+    import { format, formatISO9075 } from "date-fns";
+    import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
 
     let { data, form }: PageProps = $props();
 
@@ -20,38 +22,53 @@
         name: string;
     }
 
-    const schoolData: Props[] = $derived([
+    const departmentData: Props[] = $derived([
         {
-            label: "School name",
-            title: "School name",
-            description: "Official name",
+            label: "Department name",
+            title: "Department name",
+            description: "Department name",
             iconData: SchoolIcon,
-            value: data.school.school_name.slice(0, 20) ?? "",
-            name: "school_name",
+            value: data.department.department_name.slice(0, 20) ?? "",
+            name: "department_name",
         },
         {
-            label: "School type",
-            title: "School type",
-            description: "Category or level",
+            label: "Department type",
+            title: "Department type",
+            description: "Department type",
             iconData: CategoryIcon,
-            value: data.school.school_type ?? "",
-            name: "school_type",
+            value: data.department.department_type ?? "",
+            name: "department_type",
         },
         {
-            label: "School email",
-            title: "School email",
-            description: "Primary email",
+            label: "Department description",
+            title: "Department description",
+            description: "Main description",
             iconData: MailIcon,
-            value: data.school.school_email ?? "",
+            value: data.department.department_description ?? "",
             name: "school_email",
         },
         {
-            label: "School phone",
-            title: "School phone",
-            description: "Primary telephone",
+            label: "Created date",
+            title: "Created date",
+            description: "Date of creation",
             iconData: PhoneIcon,
-            value: data.school.school_phone ?? "",
-            name: "school_phone",
+            value:
+                formatISO9075(data.department.created_date, {
+                    representation: "date",
+                }) ?? "",
+            name: "created_date",
+        },
+
+        {
+            label: "Updated date",
+            title: "Updated date",
+            description: "Date of updating",
+            iconData: PhoneIcon,
+            value:
+                formatISO9075(data.department.updated_date, {
+                    representation: "date",
+                }) ?? "",
+            name: "updated_date",
         },
     ]);
 
@@ -120,20 +137,20 @@
 
             <!-- for the main content  -->
             <div class="space-y-1">
-                {#each schoolData as school, index (school.name)}
-                    <SchoolDetailsCard
-                        title={school.title}
-                        name={school.name}
-                        value={school.value}
+                {#each departmentData as department, index (department.name)}
+                    <DepartmentDetailsCard
+                        title={department.title}
+                        name={department.name}
+                        value={department.value}
                         {index}
-                        Icon={school.iconData}
-                        length={schoolData.length}
-                        description={school.description}
+                        Icon={department.iconData}
+                        length={departmentData.length}
+                        description={department.description}
                         openModal={() =>
                             handleOpenUpdateModal(
-                                school.name,
-                                school.value,
-                                school.label,
+                                department.name,
+                                department.value,
+                                department.label,
                             )}
                     />
                 {/each}
