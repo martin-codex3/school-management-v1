@@ -71,19 +71,19 @@
                             toast.error(errorText);
                         }
                         if (result.type === "success") {
-                            toast.success("Error mate");
+                            toast.success("Department added successfully");
                         }
                     };
                 }}
             >
-                <div class="form__wrapper space-y-7">
+                <div class="form__wrapper space-y-5">
                     <TextInput
                         type="text"
                         name="department_name"
                         label="Department name"
                         id="DepartmentName"
                         placeholder="Mathematics Department"
-                        valueError=""
+                        valueError={fieldErrors("#/department_name")?.detail}
                         value=""
                     />
 
@@ -93,16 +93,17 @@
                         label="Department type"
                         id="DepartmentType"
                         placeholder="Mathematics"
-                        valueError=""
+                        valueError={fieldErrors("#/department_type")?.detail}
                         value=""
                     />
 
                     <TextAreaInput
-                        name="department_type"
-                        label="Department type"
-                        id="DepartmentType"
+                        name="department_description"
+                        label="Department description"
+                        id="DocumentDescription"
                         placeholder="Department description..."
-                        valueError=""
+                        valueError={fieldErrors("#/department_description")
+                            ?.detail}
                         value=""
                     />
 

@@ -105,5 +105,16 @@
 </svelte:head>
 
 <div class="">
-    <DataTable table_title={title} {table} />
+    <DataTable table_title={title} {table}>
+        <div class="flex-1">
+            <input
+                type="search"
+                value={table.atoms.globalFilter.get()}
+                oninput={(e) =>
+                    table.setGlobalFilter((e.target as HTMLInputElement).value)}
+                class="w-full rounded-lg ring-0 border border-gray-500"
+                placeholder="search all columns..."
+            />
+        </div>
+    </DataTable>
 </div>
