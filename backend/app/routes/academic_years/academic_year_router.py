@@ -1,18 +1,13 @@
 import uuid
-from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio.session import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.config.database.app_database import app_session
-from app.models.academic_years.academic_years import AcademicYear
-from app.models.tenant.tenant import Tenant
-from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.academic_years.academic_year_schemas import (
     AcademicYearResponseSchema,
+    AcademicYearTermsResponse,
     CreateAcademicYearSchema,
     UpdateAcademicYearSchema,
 )
@@ -135,7 +130,7 @@ async def get_all_academic_years(
 
 @academic_years_router.get(
     "/{user_id}/academic-year/{academic_year_id}",
-    response_model=AcademicYearResponseSchema,
+    response_model=AcademicYearTermsResponse,
     status_code=status.HTTP_200_OK,
 )
 async def get_academic_year(
@@ -222,7 +217,6 @@ async def update_academic_year(
 
 @academic_years_router.delete(
     "/{user_id}/delete-academic-year/{academic_year_id}",
-    response_model=AcademicYearResponseSchema,
     status_code=status.HTTP_200_OK,
 )
 async def delete_academic_year(
@@ -249,3 +243,9 @@ async def delete_academic_year(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Failed to find the academic year",
         )
+
+    await academic_year_service.delete_academic_year(
+        current_user=current_user,
+        academic_year_id=academic_year_id,
+        session=session,
+    )
