@@ -12,7 +12,6 @@ class CreateAcademicYearSchema(BaseModel):
     enrollment_starts_at: datetime
     enrollment_ends_at: datetime
     description: str = Field(min_length=10, max_length=100)
-    status: str = Field(default="draft")
 
 
 class UpdateAcademicYearSchema(BaseModel):

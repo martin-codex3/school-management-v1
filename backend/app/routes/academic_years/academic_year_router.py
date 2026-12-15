@@ -99,7 +99,9 @@ async def create_new_academic_year(
 
     # creating the academic year
     new_academic_year = await academic_year_service.create_new_academic_year(
-        academic_year_data=academic_year_data, session=session
+        current_user=current_user,
+        academic_year_data=academic_year_data,
+        session=session,
     )
 
     return new_academic_year

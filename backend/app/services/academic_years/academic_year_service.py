@@ -1,10 +1,14 @@
+import uuid
 from datetime import datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.models.academic_years.academic_years import AcademicYear
-from app.schemas.academic_years.academic_year_schemas import CreateAcademicYearSchema
+from app.schemas.academic_years.academic_year_schemas import (
+    CreateAcademicYearSchema,
+    UpdateAcademicYearSchema,
+)
 from app.services.tenants.tenant_service import TenantService
 from app.services.user_service import CurrentUser
 
@@ -22,7 +26,7 @@ class AcademicYearService:
         )
 
         statement = await session.execute(
-            select(
+            select(AcademicYear).where(
                 func.lower(AcademicYear.name) == academic_year_name.lower(),
                 AcademicYear.tenant_id == tenant.id,
             )
@@ -82,3 +86,31 @@ class AcademicYearService:
         await session.commit()
         await session.refresh(new_academic_year)
         return new_academic_year
+
+    # we will check for an already existing active academic year
+    async def check_active_academic_year(
+        self,
+        current_user: CurrentUser,
+        academic_year_id: uuid.UUID,
+        academic_year_data: UpdateAcademicYearSchema,
+        session: AsyncSession,
+    ):
+        """This will check if the incomming stutus is active"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        academic_year_data_dict = academic_year_data.model_dump(exclude_unset=True)
+
+        if academic_year_data_dict.get("status") == "active":
+            statement = await session.execute(
+                select(AcademicYear).where(
+                    func.lower(AcademicYear.status) == "active",
+                    AcademicYear.tenant_id == tenant.id,
+                    AcademicYear.id != academic_year_id,
+                )
+            )
+
+            active_academic_year = statement.scalars().first()
+
+            return bool(active_academic_year)
