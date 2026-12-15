@@ -29,7 +29,6 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 
 export const actions: Actions = {
 
-
     updateAcademicYear: async ({ locals, request, fetch, params }) => {
         const user = locals.user
 
@@ -44,7 +43,7 @@ export const actions: Actions = {
 
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/update-academic_year/${current_id}`, {
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/update-academic-year/${current_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -60,7 +59,17 @@ export const actions: Actions = {
 
         return {
             success: true
-
         }
+    },
+
+    deleteAcademicYear: async ({ locals, fetch, params }) => {
+        const user = locals.user
+
+        if (!user) {
+            redirect(307, "/");
+        }
+
+        const access_token = locals.token;
+        const current_id = params.id;
     }
 }

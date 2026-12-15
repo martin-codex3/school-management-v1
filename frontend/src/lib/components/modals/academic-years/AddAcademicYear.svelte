@@ -23,6 +23,10 @@
         if (form?.problem) {
             errorText = form?.problem?.title;
         }
+
+        if (form?.problem?.detail) {
+            errorText = form.problem.detail;
+        }
     });
 
     const fieldErrors = $derived((field: string) => {
