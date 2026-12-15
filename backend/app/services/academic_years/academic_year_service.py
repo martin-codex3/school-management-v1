@@ -32,8 +32,15 @@ class AcademicYearService:
 
         return academic_year
 
+    async def check_if_equal_start_end_dates(
+        self, start_date: datetime, end_date: datetime
+    ):
+        """This will check if the start date and end date are equal"""
+        return bool(start_date == end_date)
+
     # we will check if the start date is greater than the end date
-    def check_start_and_end_dates(
+    async def check_start_and_end_dates(
+        self,
         start_date: datetime,
         end_date: datetime,
     ):
@@ -46,3 +53,9 @@ class AcademicYearService:
     ):
         """This will check the start and the end date"""
         return bool(enrollment_starts_date > enrollment_ends_date)
+
+    async def check_if_enrollment_start_end_dates(
+        self, enrollment_start_date: datetime, enrollment_end_date: datetime
+    ):
+        """This will check if the start date and end date are equal"""
+        return bool(enrollment_start_date == enrollment_end_date)
