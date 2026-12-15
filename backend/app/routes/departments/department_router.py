@@ -18,7 +18,7 @@ department_service = DepartmentService()
 
 
 @department_router.post(
-    "/{user_ud}/create-department",
+    "/{user_id}/create-department",
     response_model=DepartmentResponseSchema,
     status_code=status.HTTP_200_OK,
 )
