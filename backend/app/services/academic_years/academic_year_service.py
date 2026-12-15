@@ -114,3 +114,8 @@ class AcademicYearService:
             active_academic_year = statement.scalars().first()
 
             return bool(active_academic_year)
+
+    async def get_all_academic_years(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
+        """This will fetch all the available academic years"""
