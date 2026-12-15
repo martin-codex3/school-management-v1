@@ -1,4 +1,4 @@
-import { error, redirect } from "@sveltejs/kit";
+import { error, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
 import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
@@ -10,7 +10,7 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
     const access_token = locals.token;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}`, {
+    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/all-academic-years`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -27,3 +27,10 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
     return { academic_years }
 }
+
+export const actions: Actions = {
+    createAcademicYear: async ({ locals, request, fetch }) => {
+        console.log("We are hitting here")
+    }
+}
+

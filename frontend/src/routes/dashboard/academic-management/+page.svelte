@@ -9,8 +9,9 @@
     import { goto } from "$app/navigation";
     import IconPlus from "@iconify-svelte/tabler/plus";
     import IconRefresh from "@iconify-svelte/tabler/refresh";
+    import AddAcademicYear from "#lib/components/modals/academic-years/AddAcademicYear.svelte";
 
-    const { data }: PageProps = $props();
+    const { data, form }: PageProps = $props();
     let title: string = $state("Academic years");
 
     const columns: ColumnDef<typeof features, AcademicYearResponse>[] = [
@@ -101,14 +102,14 @@
         }
     });
 
-    let toggleAddDepartment: boolean = $state(false);
+    let toggleAddAcademicYear: boolean = $state(false);
 
     const handleOpenAddAcademicYearModal = () => {
-        toggleAddDepartment = true;
+        toggleAddAcademicYear = true;
     };
 
     const handleCloseAddAcademicYearModal = () => {
-        toggleAddDepartment = false;
+        toggleAddAcademicYear = false;
     };
 </script>
 
@@ -154,3 +155,7 @@
         </div>
     </DataTable>
 </div>
+
+{#if toggleAddAcademicYear}
+    <AddAcademicYear closeModal={handleCloseAddAcademicYearModal} {form} />
+{/if}

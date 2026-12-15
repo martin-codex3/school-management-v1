@@ -13,6 +13,7 @@
     import { page } from "$app/state";
     import { fly, slide } from "svelte/transition";
     import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
+    import { elasticInOut } from "svelte/easing";
 
     const { children } = $props();
 
@@ -85,6 +86,7 @@
 
 {#if !toggleNavigation.togglesecondaryNavigation}
     <nav
+        transition:slide={{ axis: "x", duration: 300 }}
         class="fixed h-screen overflow-hidden w-90 space-y-10 border-x bg-white border-gray-300 py-2 px-3"
     >
         <!-- this is for the close navigation button -->

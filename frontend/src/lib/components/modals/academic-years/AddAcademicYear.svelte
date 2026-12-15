@@ -77,15 +77,42 @@
                 }}
             >
                 <div class="form__wrapper space-y-5">
-                    <TextInput
-                        type="text"
-                        name="department_name"
-                        label="Department name"
-                        id="DepartmentName"
-                        placeholder="Mathematics Department"
-                        valueError={fieldErrors("#/department_name")?.detail}
-                        value=""
-                    />
+                    <div>
+                        <TextInput
+                            type="text"
+                            name="department_name"
+                            label="Department name"
+                            id="DepartmentName"
+                            placeholder="Mathematics Department"
+                            valueError={fieldErrors("#/department_name")
+                                ?.detail}
+                            value=""
+                        />
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <TextInput
+                            type="text"
+                            name="department_name"
+                            label="Department name"
+                            id="DepartmentName"
+                            placeholder="Mathematics Department"
+                            valueError={fieldErrors("#/department_name")
+                                ?.detail}
+                            value=""
+                        />
+
+                        <TextInput
+                            type="text"
+                            name="department_name"
+                            label="Department name"
+                            id="DepartmentName"
+                            placeholder="Mathematics Department"
+                            valueError={fieldErrors("#/department_name")
+                                ?.detail}
+                            value=""
+                        />
+                    </div>
 
                     <TextInput
                         type="text"
