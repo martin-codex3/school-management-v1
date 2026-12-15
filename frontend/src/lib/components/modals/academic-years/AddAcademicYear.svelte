@@ -58,7 +58,7 @@
 
             <div class="">
                 <form
-                    action="?/addDepartment"
+                    action="?/createAcademicYear"
                     method="POST"
                     use:enhance={() => {
                         isAddingAcademicYear = true;

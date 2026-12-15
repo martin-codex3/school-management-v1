@@ -28,6 +28,8 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 }
 
 export const actions: Actions = {
+
+
     updateAcademicYear: async ({ locals, request, fetch, params }) => {
         const user = locals.user
 

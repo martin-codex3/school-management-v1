@@ -30,7 +30,38 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
 export const actions: Actions = {
     createAcademicYear: async ({ locals, request, fetch }) => {
-        console.log("We are hitting here")
+
+        const user = locals.user;
+        if (!user) { redirect(307, "/") }
+        const access_token = locals.token;
+
+        const data = await request.formData();
+
+        const name = data.get("name")?.toString().trim() ?? "";
+        const start_date = data.get("start_data")?.toString().trim() ?? "";
+        const end_date = data.get("end_date")?.toString().trim() ?? "";
+        const enrollment_starts_at = data.get("enrollment_starts_at")?.toString().trim() ?? "";
+        const enrollment_ends_at = data.get("enrollment_ends_at")?.toString().trim() ?? "";
+        const description = data.get("description")?.toString().trim() ?? "";
+
+        const payload = {
+            "name": name,
+            "start_date": start_date,
+            "end_date": end_date,
+            "enrollment_starts_at": enrollment_starts_at,
+            "enrollment_ends_at": enrollment_ends_at,
+            "description": description
+        }
+
+        console.log(payload)
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/create-academic-year`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            }
+        })
     }
 }
 
