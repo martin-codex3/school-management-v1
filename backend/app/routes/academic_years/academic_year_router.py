@@ -29,7 +29,7 @@ async def create_new_academic_year(
     user_id: uuid.UUID,
     current_user: CurrentUser,
     academic_year_data: CreateAcademicYearSchema,
-    session: Annotated[AsyncSession, app_session],
+    session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This route will create a new academic year"""
     if user_id != current_user.id:
@@ -53,7 +53,7 @@ async def create_new_academic_year(
 
     # we will check if the start date is not greater than the end date
     check_start_and_end_date = await academic_year_service.check_start_and_end_dates(
-        start_date=academic_year_data.start_date
+        start_date=academic_year_data.start_date, end_date=academic_year_data.end_date
     )
     if check_start_and_end_date:
         raise HTTPException(
@@ -68,3 +68,38 @@ async def create_new_academic_year(
             end_date=academic_year_data.end_date,
         )
     )
+
+    if equal_start_date_and_end_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Start date cannot be equal to the end date",
+        )
+
+    # we will also check for the enrollment dates
+    check_enrollment_date = await academic_year_service.check_enrollment_start_end_date(
+        enrollment_starts_date=academic_year_data.enrollment_starts_at,
+        enrollment_ends_date=academic_year_data.enrollment_ends_at,
+    )
+    if check_enrollment_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enrollment start date cannot be greater than end date",
+        )
+
+    # checking if the enrollment start date and end dates are equal
+    equal_enrollment_date_end_date = await academic_year_service.check_enrollment_dates(
+        enrollment_start_date=academic_year_data.start_date,
+        enrollment_end_date=academic_year_data.enrollment_ends_at,
+    )
+    if equal_enrollment_date_end_date:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enrollment start date cannot be equal to the end date",
+        )
+
+    # creating the academic year
+    new_academic_year = await academic_year_service.create_new_academic_year(
+        academic_year_data=academic_year_data, session=session
+    )
+
+    return new_academic_year

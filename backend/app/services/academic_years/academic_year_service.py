@@ -47,25 +47,36 @@ class AcademicYearService:
         """This will check the start and the end date"""
         return bool(start_date > end_date)
 
-    def check_enrollment_start_end_dates(
+    async def check_enrollment_start_end_date(
+        self,
         enrollment_starts_date: datetime,
         enrollment_ends_date: datetime,
     ):
         """This will check the start and the end date"""
         return bool(enrollment_starts_date > enrollment_ends_date)
 
-    async def check_if_enrollment_start_end_dates(
+    async def check_enrollment_dates(
         self, enrollment_start_date: datetime, enrollment_end_date: datetime
     ):
         """This will check if the start date and end date are equal"""
         return bool(enrollment_start_date == enrollment_end_date)
 
     async def create_new_academic_year(
-        self, academic_year_data: CreateAcademicYearSchema, session: AsyncSession
+        self,
+        current_user: CurrentUser,
+        academic_year_data: CreateAcademicYearSchema,
+        session: AsyncSession,
     ):
         """This will create a new academic year"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
         academic_year_data_dict = academic_year_data.model_dump()
         new_academic_year = AcademicYear(**academic_year_data_dict)
+
+        # we will assign the tenant id here
+        new_academic_year.tenant = tenant
 
         session.add(new_academic_year)
         await session.commit()
