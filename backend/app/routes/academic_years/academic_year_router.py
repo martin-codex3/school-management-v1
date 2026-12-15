@@ -168,7 +168,7 @@ async def get_academic_year(
 @academic_years_router.patch(
     "/{user_id}/update-academic-year/{academic_year_id}",
     response_model=AcademicYearResponseSchema,
-    status_code=status,
+    status_code=status.HTTP_200_OK,
 )
 async def update_academic_year(
     user_id: uuid.UUID,
@@ -209,3 +209,12 @@ async def update_academic_year(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="An active academic year already exists (change that to another status)",
         )
+
+    updated_academic_year = await academic_year_service.update_academic_year(
+        current_user=current_user,
+        academic_year_id=academic_year_id,
+        academic_year_data=academic_year_data,
+        session=session,
+    )
+
+    return updated_academic_year
