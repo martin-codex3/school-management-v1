@@ -50,7 +50,7 @@
         </div>
 
         <div>
-            {#if name !== "school_code"}
+            {#if name !== "created_date" && name !== "updated_date"}
                 <button
                     aria-label="for opening the modal"
                     {title}

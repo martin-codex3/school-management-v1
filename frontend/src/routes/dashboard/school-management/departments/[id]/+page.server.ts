@@ -1,4 +1,4 @@
-import { error, redirect, type Actions } from "@sveltejs/kit";
+import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { PUBLIC_BACKEND_API } from "$app/env/public";
 import type { DepartmentResponse } from "#lib/types/departments/department_response.ts";
@@ -51,6 +51,13 @@ export const actions: Actions = {
             },
             body: JSON.stringify(payload)
         });
+
+        if (!response.ok) {
+            const problem = await response.json();
+            return fail(response.status, { problem });
+        }
+
+        return { success: true }
 
     },
 
