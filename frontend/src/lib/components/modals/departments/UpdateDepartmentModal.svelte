@@ -7,7 +7,6 @@
     import TextAreaInput from "#lib/components/inputs/TextAreaInput.svelte";
     import { fade, fly } from "svelte/transition";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
-    import SelectInput from "#lib/components/inputs/SelectInput.svelte";
 
     interface Props {
         closeModal: () => void;
@@ -40,7 +39,7 @@
 
 {#snippet formInput()}
     <form
-        action="?/updateSchoolDetails"
+        action="?/updateDepartment"
         method="POST"
         use:enhance={() => {
             isUpdatingProfile = true;

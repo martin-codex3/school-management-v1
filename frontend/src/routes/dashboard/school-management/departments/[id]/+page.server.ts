@@ -31,8 +31,27 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 
 
 export const actions: Actions = {
-    updateDepartment: async ({ locals, fetch, params }) => {
-        console.log("We are hitting here");
+    updateDepartment: async ({ locals, fetch, params, request }) => {
+
+        const user = locals.user;
+
+        if (!user) { redirect(307, "/") }
+        const access_token = locals.token;
+        const current_id = params?.id;
+
+        const data = await request.formData()
+
+        const payload = Object.fromEntries(data);
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/update-department/${current_id}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+            body: JSON.stringify(payload)
+        });
+
     },
 
     deleteDepartment: async ({ locals, fetch, params }) => {

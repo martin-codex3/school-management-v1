@@ -1,11 +1,8 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
 
-    import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
-    import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
     import { PUBLIC_BACKEND_API } from "$app/env/public";
     import { formatISO9075 } from "date-fns";
-    import DepartmentDetupdateDepartmentailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
     import BuildingIcon from "@iconify-svelte/tabler/building";
     import CategoryIcon from "@iconify-svelte/tabler/category";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
@@ -13,6 +10,7 @@
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
     import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
     import UpdateDepartmentModal from "#lib/components/modals/departments/UpdateDepartmentModal.svelte";
+    import DeleteModal from "#lib/components/modals/branches/DeleteModal.svelte";
     import DeleteDepartmentModal from "#lib/components/modals/departments/DeleteDepartmentModal.svelte";
 
     let { data, form }: PageProps = $props();
@@ -198,5 +196,10 @@
 
 <!-- for the delete modal -->
 {#if toggleOpenDeleteModal}
-    <DeleteDepartmentModal closeModal={handleCloseDeleteModal} {form} />
+    <DeleteDepartmentModal
+        closeModal={handleCloseDeleteModal}
+        {form}
+        action="?/deleteDepartment"
+        title="Delete department"
+    />
 {/if}
