@@ -5,12 +5,14 @@
     import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
     import { PUBLIC_BACKEND_API } from "$app/env/public";
     import { formatISO9075 } from "date-fns";
-    import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
+    import DepartmentDetupdateDepartmentailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
     import BuildingIcon from "@iconify-svelte/tabler/building";
     import CategoryIcon from "@iconify-svelte/tabler/category";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
     import CalendarPlusIcon from "@iconify-svelte/tabler/calendar-plus";
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
+    import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
+    import UpdateDepartmentModal from "#lib/components/modals/departments/UpdateDepartmentModal.svelte";
 
     let { data, form }: PageProps = $props();
 
@@ -107,7 +109,7 @@
 
 <div class="h-screen flex items-center justify-center overflow-hidden">
     <div
-        class="h-[calc(100vh-1rem)] bg-primary-white rounded-4xl w-full px-3 py-5"
+        class="relative h-[calc(100vh-1rem)] bg-primary-white rounded-4xl w-full px-3 py-5"
     >
         <div class="h-full overflow-auto px-3 space-y-10">
             <!-- for the header -->
@@ -156,24 +158,26 @@
                 {/each}
             </div>
         </div>
+
+        <div class="absolute bottom-5 left-0 right-0">
+            <button
+                aria-label="open delete modal"
+                title="Open Delete Modal"
+                class="flex items-center justify-center bg-red-700 text-red-100 cursor-pointer rounded-full px-4 py-2 hover:bg-red-800 transition duration-200 capitalize"
+            >
+                <span>Open delete modal</span>
+            </button>
+        </div>
     </div>
 </div>
 
 <!-- for the update modal -->
 {#if toggleUpdateModal}
-    <UpdateSchoolModal
+    <UpdateDepartmentModal
         closeModal={handleCloseUpdateModal}
         name={fieldName}
         label={fieldLabel}
         fieldValue={`${fieldValue}`}
         {form}
-    />
-{/if}
-
-{#if toggleFileUploadingModal}
-    <UploadProfileModal
-        closeModal={handleCloseFileUploadingModal}
-        {form}
-        data={data.school}
     />
 {/if}
