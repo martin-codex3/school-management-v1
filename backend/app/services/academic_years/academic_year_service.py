@@ -119,3 +119,35 @@ class AcademicYearService:
         self, current_user: CurrentUser, session: AsyncSession
     ):
         """This will fetch all the available academic years"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(AcademicYear).where(AcademicYear.tenant_id == tenant.id)
+        )
+
+        all_acadmeic_years = statement.scalars().all()
+
+        return all_acadmeic_years
+
+    async def get_academic(
+        self,
+        academic_year_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will get the academic year based on the id"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(AcademicYear).where(
+                AcademicYear.id == academic_year_id, AcademicYear.tenant_id == tenant.id
+            )
+        )
+
+        academic_year = statement.scalars().first()
+
+        return academic_year if not None else None
