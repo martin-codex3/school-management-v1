@@ -31,7 +31,11 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 
 
 export const actions: Actions = {
-    updateDepartment: async ({ }) => {
+    updateDepartment: async ({ locals, fetch, params }) => {
+        console.log("We are hitting here");
+    },
+
+    deleteDepartment: async ({ locals, fetch, params }) => {
         console.log("We are hitting here");
     }
 }

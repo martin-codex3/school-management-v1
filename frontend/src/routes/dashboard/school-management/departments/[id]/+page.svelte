@@ -13,6 +13,7 @@
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
     import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
     import UpdateDepartmentModal from "#lib/components/modals/departments/UpdateDepartmentModal.svelte";
+    import DeleteDepartmentModal from "#lib/components/modals/departments/DeleteDepartmentModal.svelte";
 
     let { data, form }: PageProps = $props();
 
@@ -80,6 +81,7 @@
 
     let toggleUpdateModal: boolean = $state(false);
     let toggleFileUploadingModal: boolean = $state(false);
+    let toggleOpenDeleteModal: boolean = $state(false);
 
     // for opening the update modal
     const handleOpenUpdateModal = (
@@ -104,6 +106,15 @@
 
     const handleCloseFileUploadingModal = () => {
         toggleFileUploadingModal = false;
+    };
+
+    // for the delete modal
+    const handleOpenDeleteModal = () => {
+        toggleOpenDeleteModal = true;
+    };
+
+    const handleCloseDeleteModal = () => {
+        toggleOpenDeleteModal = false;
     };
 </script>
 
@@ -159,10 +170,13 @@
             </div>
         </div>
 
-        <div class="absolute bottom-5 left-0 right-0">
+        <div
+            class="absolute bottom-5 left-0 right-0 flex items-center justify-center"
+        >
             <button
                 aria-label="open delete modal"
                 title="Open Delete Modal"
+                onclick={handleOpenDeleteModal}
                 class="flex items-center justify-center bg-red-700 text-red-100 cursor-pointer rounded-full px-4 py-2 hover:bg-red-800 transition duration-200 capitalize"
             >
                 <span>Open delete modal</span>
@@ -180,4 +194,9 @@
         fieldValue={`${fieldValue}`}
         {form}
     />
+{/if}
+
+<!-- for the delete modal -->
+{#if toggleOpenDeleteModal}
+    <DeleteDepartmentModal closeModal={handleCloseDeleteModal} {form} />
 {/if}
