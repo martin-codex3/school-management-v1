@@ -16,6 +16,7 @@
     import AcademicYearDetailsCard from "#lib/components/cards/AcademicYearDetailsCard.svelte";
     import UpdateAcademicYearModal from "#lib/components/modals/academic-years/UpdateAcademicYearModal.svelte";
     import IconEmptyImogi from "@iconify-svelte/tabler/file-broken";
+    import DeleteDepartmentModal from "#lib/components/modals/departments/DeleteDepartmentModal.svelte";
 
     const { data, form }: PageProps = $props();
 
@@ -120,6 +121,7 @@
     let fieldValue: string | boolean | undefined | object = $state("");
 
     let toggleUpdateModal: boolean = $state(false);
+    let toggleOpenDeleteModal: boolean = $state(false);
 
     // for opening the update modal
     const handleOpenUpdateModal = (
@@ -137,11 +139,20 @@
     const handleCloseUpdateModal = () => {
         toggleUpdateModal = false;
     };
+
+    // for the delete modal
+    const handleOpenDeleteModal = () => {
+        toggleOpenDeleteModal = true;
+    };
+
+    const handleCloseDeleteModal = () => {
+        toggleOpenDeleteModal = false;
+    };
 </script>
 
 <div class="h-screen flex items-center justify-center">
     <div
-        class="h-[calc(100vh-1rem)] w-full bg-white border px-3 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
+        class="relative h-[calc(100vh-1rem)] w-full bg-white border px-3 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
     >
         <div class="h-full px-5 overflow-auto scrollbar-thin space-y-10 py-4">
             <!-- for the header -->
@@ -245,6 +256,20 @@
                 </div>
             </div>
         </div>
+
+        <!-- for the delete modal -->
+        <div
+            class="absolute bottom-5 left-0 right-0 flex items-center justify-center"
+        >
+            <button
+                aria-label="open delete modal"
+                title="Open Delete Modal"
+                onclick={handleOpenDeleteModal}
+                class="flex items-center justify-center bg-red-700 text-red-100 cursor-pointer rounded-full px-4 py-2 hover:bg-red-800 transition duration-200 capitalize"
+            >
+                <span>Open delete modal</span>
+            </button>
+        </div>
     </div>
 </div>
 
@@ -255,5 +280,16 @@
         label={fieldLabel}
         fieldValue={`${fieldValue}`}
         {form}
+    />
+{/if}
+
+<!-- for the delete modal -->
+<!-- for the delete modal -->
+{#if toggleOpenDeleteModal}
+    <DeleteDepartmentModal
+        closeModal={handleCloseDeleteModal}
+        {form}
+        action="?/deleteAcademicYear"
+        title="Delete academic year"
     />
 {/if}
