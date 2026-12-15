@@ -131,7 +131,7 @@ class AcademicYearService:
 
         return all_acadmeic_years
 
-    async def get_academic(
+    async def get_academic_year(
         self,
         academic_year_id: uuid.UUID,
         current_user: CurrentUser,
@@ -151,3 +151,17 @@ class AcademicYearService:
         academic_year = statement.scalars().first()
 
         return academic_year if not None else None
+
+    async def update_academic_year(
+        self,
+        current_user: CurrentUser,
+        academic_year_id: uuid.UUID,
+        academic_year_data: UpdateAcademicYearSchema,
+        session: AsyncSession,
+    ):
+        """This will update the academic year"""
+        academic_year = await self.get_academic_year(
+            academic_year_id=academic_year_id,
+            current_user=current_user,
+            session=session,
+        )
