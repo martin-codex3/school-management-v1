@@ -32,7 +32,9 @@ class AcademicYear(Base):
         DateTime(timezone=True), default=None, nullable=True
     )
     description: Mapped[str] = mapped_column(String(255), index=True)
-    status: Mapped[str | None] = mapped_column(String(100), default="draft")
+    status: Mapped[str | None] = mapped_column(
+        String(100), default="draft", nullable=True
+    )
     created_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

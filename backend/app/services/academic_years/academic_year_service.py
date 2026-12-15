@@ -59,3 +59,15 @@ class AcademicYearService:
     ):
         """This will check if the start date and end date are equal"""
         return bool(enrollment_start_date == enrollment_end_date)
+
+    async def create_new_academic_year(
+        self, academic_year_data: CreateAcademicYearSchema, session: AsyncSession
+    ):
+        """This will create a new academic year"""
+        academic_year_data_dict = academic_year_data.model_dump()
+        new_academic_year = AcademicYear(**academic_year_data_dict)
+
+        session.add(new_academic_year)
+        await session.commit()
+        await session.refresh(new_academic_year)
+        return new_academic_year
