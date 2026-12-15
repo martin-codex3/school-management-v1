@@ -14,6 +14,7 @@ from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.academic_years.academic_year_schemas import (
     AcademicYearResponseSchema,
     CreateAcademicYearSchema,
+    UpdateAcademicYearSchema,
 )
 from app.services.academic_years.academic_year_service import AcademicYearService
 from app.services.user_service import CurrentUser
@@ -162,3 +163,49 @@ async def get_academic_year(
         )
 
     return academic_year
+
+
+@academic_years_router.patch(
+    "/{user_id}/update-academic-year/{academic_year_id}",
+    response_model=AcademicYearResponseSchema,
+    status_code=status,
+)
+async def update_academic_year(
+    user_id: uuid.UUID,
+    academic_year_id: uuid.UUID,
+    current_user: CurrentUser,
+    academic_year_data: UpdateAcademicYearSchema,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will update the academic year"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # we will check if the academic year already exists
+    academic_year = await academic_year_service.get_academic_year(
+        academic_year_id=academic_year_id, current_user=current_user, session=session
+    )
+
+    if not academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Failed to find the academic year",
+        )
+
+    # we will check for the academic year
+    active_academic_year = await academic_year_service.check_active_academic_year(
+        current_user=current_user,
+        academic_year_id=academic_year_id,
+        academic_year_data=academic_year_data,
+        session=session,
+    )
+
+    if active_academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="An active academic year already exists (change that to another status)",
+        )
