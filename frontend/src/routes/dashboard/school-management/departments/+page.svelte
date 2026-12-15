@@ -128,7 +128,7 @@
                     aria-label="add new department"
                     title="Add new department"
                     onclick={handleOpenAddDepartmentModal}
-                    class="flex items-center gap-2 justify-center px-2 py-2 rounded-full cursor-pointer bg-primary-light-gray"
+                    class="flex items-center gap-2 justify-center px-2 py-2 rounded-full cursor-pointer bg-primary-main-purple text-purple-100"
                 >
                     <IconPlus height="1.3em" class="shrink-0" />
                     <span>Add department</span>

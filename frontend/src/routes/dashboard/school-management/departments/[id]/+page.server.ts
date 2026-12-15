@@ -62,6 +62,31 @@ export const actions: Actions = {
     },
 
     deleteDepartment: async ({ locals, fetch, params }) => {
-        console.log("We are hitting here");
+        const user = locals.user;
+
+        if (!user) { redirect(307, "/") }
+        const access_token = locals.token;
+        const current_id = params?.id;
+
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/delete-department/${current_id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+
+        });
+
+        if (!response.ok) {
+            const problem = await response.json();
+            return fail(response.status, { problem });
+        }
+
+        if (response.ok) {
+            redirect(303, "/dashboard/school-management/departments");
+        }
+
+        return { success: true }
     }
 }
