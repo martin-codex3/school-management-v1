@@ -73,7 +73,9 @@
                                 toast.error(errorText);
                             }
                             if (result.type === "success") {
-                                toast.success("Department added successfully");
+                                toast.success(
+                                    "Academic year added successfully",
+                                );
                             }
                         };
                     }}
