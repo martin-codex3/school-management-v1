@@ -184,3 +184,11 @@ class AcademicYearService:
         session: AsyncSession,
     ):
         """This will delete the academic year"""
+        academic_year = await self.get_academic_year(
+            academic_year_id=academic_year_id,
+            current_user=current_user,
+            session=session,
+        )
+
+        await session.delete(academic_year)
+        await session.commit()

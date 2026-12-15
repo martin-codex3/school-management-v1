@@ -218,3 +218,34 @@ async def update_academic_year(
     )
 
     return updated_academic_year
+
+
+@academic_years_router.delete(
+    "/{user_id}/delete-academic-year/{academic_year_id}",
+    response_model=AcademicYearResponseSchema,
+    status_code=status.HTTP_200_OK,
+)
+async def delete_academic_year(
+    user_id: uuid.UUID,
+    academic_year_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will delete the acadmeic year"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # we will check if the academic year already exists
+    academic_year = await academic_year_service.get_academic_year(
+        academic_year_id=academic_year_id, current_user=current_user, session=session
+    )
+
+    if not academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Failed to find the academic year",
+        )
