@@ -23,7 +23,9 @@ academic_year_service = AcademicYearService()
 
 
 @academic_years_router.post(
-    "/{user_id}/create-academic-year", response_model=AcademicYearResponseSchema
+    "/{user_id}/create-academic-year",
+    response_model=AcademicYearResponseSchema,
+    status_code=status.HTTP_201_CREATED,
 )
 async def create_new_academic_year(
     user_id: uuid.UUID,
@@ -105,3 +107,58 @@ async def create_new_academic_year(
     )
 
     return new_academic_year
+
+
+@academic_years_router.get(
+    "/{user_id}/all-academic-years", response_model=list[AcademicYearResponseSchema]
+)
+async def get_all_academic_years(
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will fetch all the academic years"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    academic_years = await academic_year_service.get_all_academic_years(
+        current_user=current_user, session=session
+    )
+
+    return academic_years
+
+
+@academic_years_router.get(
+    "/{user_id}/academic-year/{academic_year_id}",
+    response_model=AcademicYearResponseSchema,
+    status_code=status.HTTP_200_OK,
+)
+async def get_academic_year(
+    user_id: uuid.UUID,
+    academic_year_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get a single academic year based on the ID"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    academic_year = await academic_year_service.get_academic_year(
+        academic_year_id=academic_year_id, current_user=current_user, session=session
+    )
+
+    if not academic_year:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Failed to find the academic year",
+        )
+
+    return academic_year

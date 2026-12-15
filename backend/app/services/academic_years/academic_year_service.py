@@ -165,3 +165,14 @@ class AcademicYearService:
             current_user=current_user,
             session=session,
         )
+
+        academic_year_data_dict = academic_year_data.model_dump(exclude_unset=True)
+
+        # we will check if there is already an active academic year
+        for keys, values in academic_year_data_dict.items():
+            setattr(academic_year, keys, values)
+
+        session.add(academic_year)
+        await session.commit()
+        await session.refresh(academic_year)
+        return academic_year
