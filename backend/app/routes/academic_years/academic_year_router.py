@@ -37,6 +37,47 @@ async def create_new_academic_year(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will check if the dates are in range
+    check_date_range = await academic_year_service.check_date_range(
+        academic_year_date=academic_year_data.start_date
+    )
+
+    if check_date_range:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter valid start date. You cannot go back in time",
+        )
+
+    check_end_date_range = await academic_year_service.check_date_range(
+        academic_year_date=academic_year_data.end_date
+    )
+
+    if check_end_date_range:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter valid end date. You cannot go back in time",
+        )
+
+    check_enrollment_start_date_range = await academic_year_service.check_date_range(
+        academic_year_date=academic_year_data.enrollment_starts_at
+    )
+
+    if check_enrollment_start_date_range:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter valid enrollment start date. You cannot go back in time",
+        )
+
+    check_enrollment_end_date_range = await academic_year_service.check_date_range(
+        academic_year_date=academic_year_data.enrollment_ends_at
+    )
+
+    if check_enrollment_end_date_range:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Enter valid enrollment end date. You cannot go back in time",
+        )
+
     academic_year_exists = await academic_year_service.check_if_academic_year_exists(
         current_user=current_user,
         academic_year_name=academic_year_data.name,
