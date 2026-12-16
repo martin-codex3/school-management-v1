@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio.session import AsyncSession
 from app.models.academic_terms.academic_term import AcademicTerm
 from app.services.tenants.tenant_service import TenantService
 from app.services.user_service import CurrentUser
+from datetime import datetime
 
 tenant_service = TenantService()
 
@@ -23,3 +24,11 @@ class AcademicTermService:
                 AcademicTerm.tenant_id == tenant.id,
             )
         )
+
+        academic_term = statement.scalars().first()
+
+        return bool(academic_term)
+
+    async def 
+
+    

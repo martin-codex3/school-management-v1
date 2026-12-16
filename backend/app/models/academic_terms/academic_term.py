@@ -26,7 +26,9 @@ class AcademicTerm(Base):
     end_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
-    status: Mapped[str] = mapped_column(String(100), default="draft")
+    status: Mapped[str | None] = mapped_column(
+        String(100), default="draft", nullable=True
+    )
     description: Mapped[str] = mapped_column(String(255))
     created_date: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
