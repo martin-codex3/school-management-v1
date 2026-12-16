@@ -26,7 +26,6 @@ class AcademicTermResponseSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: uuid.UUID
     name: str
-    sequence: str
     start_date: datetime
     end_date: datetime
     description: str

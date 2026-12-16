@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime
 
 from sqlalchemy import func, select
@@ -31,7 +32,7 @@ class AcademicTermService:
 
         return bool(academic_term)
 
-    async def check_start_date(self, start_date: datetime, end_date: datetime):
+    async def check_start_and_end_date(self, start_date: datetime, end_date: datetime):
         """This will check if the start date and end date are valid"""
         return bool(start_date > end_date)
 
@@ -45,12 +46,23 @@ class AcademicTermService:
         return bool(academic_term_date < datetime.now())
 
     async def create_new_academic_term(
-        self, academic_term_data: CreateAcademicTermSchema, session: AsyncSession
+        self,
+        current_user: CurrentUser,
+        academic_year_id: uuid.UUID,
+        academic_term_data: CreateAcademicTermSchema,
+        session: AsyncSession,
     ):
         """This will create a new academic year"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
         academic_term_data_dict = academic_term_data.model_dump()
-        new_acadmic_term = AcademicTerm(**academic_term_data_dict)
-        session.add(new_acadmic_term)
+        new_academic_term = AcademicTerm(**academic_term_data_dict)
+        new_academic_term.tenant = tenant
+        new_academic_term.academic_year_id = academic_year_id
+
+        session.add(new_academic_term)
         await session.commit()
-        await session.refresh(new_acadmic_term)
-        return new_acadmic_term
+        await session.refresh(new_academic_term)
+        return new_academic_term
