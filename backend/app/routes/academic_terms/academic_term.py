@@ -55,6 +55,8 @@ async def create_academic_term(
             detail="Academic term already exists",
         )
 
+    # we will check if the dates are not backwards
+
     # we will check the start date and end date
     check_start_date_and_end_date = (
         await academic_terms_service.check_start_and_end_date(
@@ -62,3 +64,29 @@ async def create_academic_term(
             end_date=academic_term_data.end_date,
         )
     )
+
+    if check_start_date_and_end_date:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Academic term start date cannot be greater than end date",
+        )
+
+    # we will check if the start date and end date are equal
+    check_if_start_date_and_end_date_are_equal = (
+        await academic_terms_service.check_start_date_end_date_range(
+            start_date=academic_term_data.start_date,
+            end_date=academic_term_data.end_date,
+        )
+    )
+
+    if check_if_start_date_and_end_date_are_equal:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Academic term start date cannot be greater than end date",
+        )
+
+    if check_if_start_date_and_end_date_are_equal:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Start date and End date cannot be the same",
+        )
