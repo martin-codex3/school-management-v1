@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
@@ -14,7 +14,11 @@ tenant_service = TenantService()
 
 class AcademicTermService:
     async def check_academic_term_exists(
-        self, current_user: CurrentUser, acadmeic_term_name: str, session: AsyncSession
+        self,
+        current_user: CurrentUser,
+        academic_year_id: uuid.UUID,
+        acadmeic_term_name: str,
+        session: AsyncSession,
     ):
         """This will check if the academic year already exists"""
         tenant = await tenant_service.get_current_tenant(
@@ -25,6 +29,7 @@ class AcademicTermService:
             select(AcademicTerm).where(
                 func.lower(AcademicTerm.name) == acadmeic_term_name.lower(),
                 AcademicTerm.tenant_id == tenant.id,
+                AcademicTerm.academic_year_id == academic_year_id,
             )
         )
 
@@ -43,7 +48,7 @@ class AcademicTermService:
 
     async def check_date_validity(self, academic_term_date: datetime):
         """This will check if the dates are not back in times"""
-        return bool(academic_term_date < datetime.now())
+        return bool(academic_term_date >= datetime.now())
 
     async def create_new_academic_term(
         self,

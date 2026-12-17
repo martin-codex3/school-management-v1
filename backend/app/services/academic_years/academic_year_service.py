@@ -1,5 +1,5 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
@@ -55,7 +55,7 @@ class AcademicYearService:
     # checking if the start and end date are within range
     async def check_date_range(self, academic_year_date: datetime):
         """This will check if the passed date in now below the current date"""
-        return bool(academic_year_date < datetime.now())
+        return bool(academic_year_date.date() >= datetime.now().date())
 
     async def check_enrollment_start_end_date(
         self,
