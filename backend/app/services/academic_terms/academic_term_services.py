@@ -102,13 +102,13 @@ class AcademicTermService:
             current_user=current_user, session=session
         )
 
-        academic_term_data_dict = academic_term_data.model_dump()
+        academic_term_data_dict = academic_term_data.model_dump(exclude_unset=True)
 
         if academic_term_data_dict.get("status") == "active":
             statement = await session.execute(
                 select(AcademicTerm).where(
                     func.lower(AcademicTerm.status) == "active".lower(),
-                    AcademicTerm.tenant == tenant.id,
+                    AcademicTerm.tenant == tenant,
                     AcademicTerm.id != academic_term_id,
                 )
             )
@@ -140,3 +140,19 @@ class AcademicTermService:
         await session.commit()
         await session.refresh(academic_term)
         return academic_term
+
+    async def delete_academic_term(
+        self,
+        current_user: CurrentUser,
+        academic_term_id: uuid.UUID,
+        session: AsyncSession,
+    ):
+        """This will delete the academic term"""
+        academic_term = await self.get_academic_term_details(
+            academic_term_id=academic_term_id,
+            current_user=current_user,
+            session=session,
+        )
+
+        await session.delete(academic_term)
+        await session.commit()
