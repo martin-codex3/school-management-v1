@@ -8,10 +8,12 @@
     import { toast } from "svelte-sonner";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
     import { format, formatISO9075 } from "date-fns";
+    import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
 
     interface Props {
         closeModal: () => void;
         form: FormProp | null;
+        academic_years: AcademicYearResponse[];
     }
 
     const { closeModal, form }: Props = $props();
@@ -85,6 +87,18 @@
                     }}
                 >
                     <div class="form__wrapper space-y-5">
+                        <div>
+                            <TextInput
+                                type="text"
+                                name="name"
+                                label="Name"
+                                id="Name"
+                                placeholder=""
+                                valueError={fieldErrors("#/name")?.detail}
+                                value=""
+                            />
+                        </div>
+
                         <div>
                             <TextInput
                                 type="text"

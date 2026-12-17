@@ -154,5 +154,9 @@
 </div>
 
 {#if toggleAcademicTerm}
-    <AddAcademicTerm closeModal={handleCloseAddAcademicTermModal} {form} />
+    <AddAcademicTerm
+        closeModal={handleCloseAddAcademicTermModal}
+        {form}
+        academic_years={data.academic_years}
+    />
 {/if}
