@@ -89,3 +89,54 @@ class AcademicTermService:
         academic_term = statement.scalars().first()
 
         return academic_term
+
+    async def active_academic_term(
+        self,
+        academic_term_data: CreateAcademicTermSchema,
+        academic_term_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will get active academic terms"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        academic_term_data_dict = academic_term_data.model_dump()
+
+        if academic_term_data_dict.get("status") == "active":
+            statement = await session.execute(
+                select(AcademicTerm).where(
+                    func.lower(AcademicTerm.status) == "active".lower(),
+                    AcademicTerm.tenant == tenant.id,
+                    AcademicTerm.id != academic_term_id,
+                )
+            )
+
+            active_academic_term = statement.scalars().first()
+
+            return bool(active_academic_term)
+
+    async def update_academic_term(
+        self,
+        academic_term_id: uuid.UUID,
+        academic_term_data: CreateAcademicTermSchema,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will create a new academic term"""
+        academic_term_data_dict = academic_term_data.model_dump(exclude_unset=True)
+
+        academic_term = await self.get_academic_term_details(
+            academic_term_id=academic_term_id,
+            current_user=current_user,
+            session=session,
+        )
+
+        for keys, values in academic_term_data_dict.items():
+            setattr(academic_term, keys, values)
+
+        session.add(academic_term)
+        await session.commit()
+        await session.refresh(academic_term)
+        return academic_term
