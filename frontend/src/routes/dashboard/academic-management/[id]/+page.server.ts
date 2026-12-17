@@ -71,5 +71,25 @@ export const actions: Actions = {
 
         const access_token = locals.token;
         const current_id = params.id;
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/delete-academic-year/${current_id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+
+        });
+
+        if (!response.ok) {
+            const problem = await response.json();
+            return fail(response.status, { problem });
+        }
+
+        if (response.ok) {
+            redirect(303, "/dashboard/academic-management");
+        }
+
+        return { success: true }
     }
 }

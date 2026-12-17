@@ -1,7 +1,7 @@
 <script lang="ts">
     import { features } from "#lib/components/tables/table_features.ts";
     import { createTable, type ColumnDef } from "@tanstack/svelte-table";
-    import { format, formatISO9075 } from "date-fns";
+    import { formatISO9075 } from "date-fns";
     import type { PageProps } from "./$types";
     import DataTable from "#lib/components/tables/DataTable.svelte";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
