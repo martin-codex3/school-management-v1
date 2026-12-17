@@ -1,8 +1,8 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import date, datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import Date, DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.utils.base import Base
@@ -19,18 +19,10 @@ class AcademicYear(Base):
         primary_key=True, default=lambda: uuid.uuid4()
     )
     name: Mapped[str] = mapped_column(String(255), index=True)
-    start_date: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
-    )
-    end_date: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
-    )
-    enrollment_starts_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=None, nullable=True
-    )
-    enrollment_ends_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=None, nullable=True
-    )
+    start_date: Mapped[date] = mapped_column(Date, nullable=False)
+    end_date: Mapped[date] = mapped_column(Date, nullable=False)
+    enrollment_starts_at: Mapped[date] = mapped_column(Date, nullable=False)
+    enrollment_ends_at: Mapped[date] = mapped_column(Date, nullable=False)
     description: Mapped[str] = mapped_column(String(255), index=True)
     status: Mapped[str | None] = mapped_column(
         String(100), default="draft", nullable=True

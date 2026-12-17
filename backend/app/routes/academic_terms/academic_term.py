@@ -2,19 +2,12 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.config.database.app_database import app_session
-from app.models.academic_terms.academic_term import AcademicTerm
-from app.models.academic_years.academic_years import AcademicYear
-from app.models.tenant.tenant import Tenant
-from app.models.tenant_user.tenant_user import TenantUser
 from app.schemas.academic_terms.academic_term_schemas import (
     AcademicTermResponseSchema,
     CreateAcademicTermSchema,
-    UpdateAcademicTermSchema,
 )
 from app.services.academic_terms.academic_term_services import AcademicTermService
 from app.services.user_service import CurrentUser

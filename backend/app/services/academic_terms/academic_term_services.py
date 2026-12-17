@@ -1,5 +1,5 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import date
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
@@ -37,18 +37,16 @@ class AcademicTermService:
 
         return bool(academic_term)
 
-    async def check_start_and_end_date(self, start_date: datetime, end_date: datetime):
+    async def check_start_and_end_date(self, start_date: date, end_date: date):
         """This will check if the start date and end date are valid"""
-        return bool(start_date > end_date)
+        return bool(start_date >= end_date)
 
-    async def check_start_date_end_date_range(
-        self, start_date: datetime, end_date: datetime
-    ):
+    async def check_start_date_end_date_range(self, start_date: date, end_date: date):
         return bool(start_date == end_date)
 
-    async def check_date_validity(self, academic_term_date: datetime):
+    async def check_date_validity(self, academic_term_date: date):
         """This will check if the dates are not back in times"""
-        return bool(academic_term_date >= datetime.now())
+        return bool(academic_term_date >= date.today())
 
     async def create_new_academic_term(
         self,
