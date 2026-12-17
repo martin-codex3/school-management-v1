@@ -107,3 +107,35 @@ async def create_academic_term(
     )
 
     return new_academic_term
+
+
+@academic_terms_router.get(
+    "/{user_id}/academic-term/{academic_term_id}",
+    response_model=AcademicTermResponseSchema,
+    status_code=status.HTTP_200_OK,
+)
+async def get_academic_term(
+    user_id: uuid.UUID,
+    academic_term_id: uuid.UUID,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get the academic term details"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Un Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    academic_term = await academic_terms_service.get_academic_term_details(
+        academic_term_id=academic_term_id, current_user=current_user, session=session
+    )
+
+    if not academic_term:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Academic term not found",
+        )
+
+    return academic_term

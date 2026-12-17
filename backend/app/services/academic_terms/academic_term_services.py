@@ -69,3 +69,23 @@ class AcademicTermService:
         await session.commit()
         await session.refresh(new_academic_term)
         return new_academic_term
+
+    async def get_academic_term_details(
+        self,
+        academic_term_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will get the academic term details"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+        statement = await session.execute(
+            select(AcademicTerm).where(
+                AcademicTerm.id == academic_term_id, AcademicTerm.tenant_id == tenant.id
+            )
+        )
+
+        academic_term = statement.scalars().first()
+
+        return academic_term
