@@ -42,7 +42,7 @@ async def create_new_academic_year(
         academic_year_date=academic_year_data.start_date
     )
 
-    if check_date_range:
+    if not check_date_range:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Enter valid start date. You cannot go back in time",
@@ -52,7 +52,7 @@ async def create_new_academic_year(
         academic_year_date=academic_year_data.end_date
     )
 
-    if check_end_date_range:
+    if not check_end_date_range:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Enter valid end date. You cannot go back in time",
@@ -62,7 +62,7 @@ async def create_new_academic_year(
         academic_year_date=academic_year_data.enrollment_starts_at
     )
 
-    if check_enrollment_start_date_range:
+    if not check_enrollment_start_date_range:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Enter valid enrollment start date. You cannot go back in time",
@@ -72,7 +72,7 @@ async def create_new_academic_year(
         academic_year_date=academic_year_data.enrollment_ends_at
     )
 
-    if check_enrollment_end_date_range:
+    if not check_enrollment_end_date_range:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Enter valid enrollment end date. You cannot go back in time",
@@ -96,7 +96,7 @@ async def create_new_academic_year(
     )
     if check_start_and_end_date:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Start date cannot be greater than the end date",
         )
 
@@ -110,7 +110,7 @@ async def create_new_academic_year(
 
     if equal_start_date_and_end_date:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Start date cannot be equal to the end date",
         )
 
@@ -121,7 +121,7 @@ async def create_new_academic_year(
     )
     if check_enrollment_date:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Enrollment start date cannot be greater than end date",
         )
 
@@ -132,7 +132,7 @@ async def create_new_academic_year(
     )
     if equal_enrollment_date_end_date:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="Enrollment start date cannot be equal to the end date",
         )
 

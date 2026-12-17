@@ -54,20 +54,20 @@ async def create_academic_term(
         academic_term_date=academic_term_data.start_date
     )
 
-    if check_start_date_validity:
+    if not check_start_date_validity:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Enter valid date ranges",
+            detail="Enter valid date ranges (start date cannot go back in time)",
         )
 
     check_end_date_validity = await academic_terms_service.check_date_validity(
         academic_term_date=academic_term_data.end_date
     )
 
-    if check_end_date_validity:
+    if not check_end_date_validity:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Enter valid date ranges",
+            detail="Enter valid date ranges (end date cannot go back in time)",
         )
 
     # we will check the start date and end date
@@ -95,7 +95,7 @@ async def create_academic_term(
     if check_if_start_date_and_end_date_are_equal:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Academic term start date cannot be greater than end date",
+            detail="Academic term start date and end date cannot be equal",
         )
 
     # we will create the academic_term here
