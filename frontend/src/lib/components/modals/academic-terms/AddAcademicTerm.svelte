@@ -72,7 +72,7 @@
 
             <div class="">
                 <form
-                    action="?/createAcademicYear"
+                    action="?/createAcademicTerm"
                     method="POST"
                     use:enhance={() => {
                         isAddingAcademicTerm = true;
@@ -97,11 +97,12 @@
                     <div class="form__wrapper space-y-5">
                         <div>
                             <SelectInput
-                                name="name"
-                                label="Name"
-                                id="Name"
+                                name="academic_year_id"
+                                label="Academic year"
+                                id="AcademicYear"
                                 placeholder=""
-                                fieldError={fieldErrors("#/name")?.detail}
+                                fieldError={fieldErrors("#/academic_year_id")
+                                    ?.detail}
                             >
                                 {#if activeAcademicYear}
                                     <option value={activeAcademicYear.id}>
