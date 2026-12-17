@@ -39,14 +39,7 @@
             value: data.academic_term.name,
             name: "name",
         },
-        {
-            label: "Sequence",
-            title: "Academic term sequence",
-            description: "Sequence",
-            iconData: CalendarStatsIcon,
-            value: data.academic_term.sequence,
-            name: "sequence",
-        },
+
         {
             label: "Start Date",
             title: "Academic year start date",
@@ -221,14 +214,12 @@
         </div>
 
         <!-- for the delete button here -->
-        <div
-            class="absolute bottom-3 right-0 left-0 flex items-center justify-center"
-        >
+        <div class="absolute bottom-3 right-5">
             <button
                 aria-label="delete button"
                 title="Delete Academic Year"
                 onclick={handleOpenDeleteModal}
-                class="flex items-center justify-center p-2 gap-2 rounded-full cursor-pointer drop-shadow-sm bg-red-200 text-red-600"
+                class="flex items-center justify-center p-2 gap-2 rounded-full cursor-pointer drop-shadow-sm bg-red-200/20 backdrop-blur-sm text-red-600"
             >
                 <IconBin height="1.7em" class="shrink-0" />
                 <span>Delete</span>

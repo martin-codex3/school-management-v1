@@ -1,6 +1,7 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { page } from "$app/state";
+
+    import IconBin from "@iconify-svelte/tabler/trash";
     import IconChevron from "@iconify-svelte/tabler/chevron-left";
     import type { PageProps } from "./$types";
     import { format, formatISO9075, formatRFC7231 } from "date-fns";
@@ -152,20 +153,11 @@
 
 <div class="h-screen flex items-center justify-center">
     <div
-        class="relative h-[calc(100vh-1rem)] w-full bg-white border px-3 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
+        class="relative h-[calc(100vh-1rem)] w-full bg-white border px-3 py-5 border-gray-300 rounded-4xl motion-preset-slide-down-sm motion-duration-150"
     >
-        <div class="h-full px-5 overflow-auto scrollbar-thin space-y-10 py-4">
+        <div class="h-full px-5 overflow-auto scrollbar-thin space-y-10 py-3">
             <!-- for the header -->
             <div class="flex items-center gap-5">
-                <button
-                    aria-label="back button"
-                    title="Go Back"
-                    onclick={handleNavigateBack}
-                    class="flex items-center justify-center p-3 rounded-full bg-gray-100 cursor-pointer hover:bg-gray-200 transition duration-200"
-                >
-                    <IconChevron height="1.5em" class="shrink-0" />
-                </button>
-
                 <!-- for the content here -->
                 <div class="space-y-2">
                     <h1 class="font-semibold text-xl first-letter:uppercase">
@@ -244,13 +236,30 @@
                                 </h1>
                             </div>
                         {:else}
-                            {#each data.academic_year.academic_terms as academicTerms}
-                                <div class="grid grid-cols-2 gap-5">
-                                    <div>
-                                        <h1>hey</h1>
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                                {#each data.academic_year.academic_terms as academicTerms, index}
+                                    <div
+                                        class="bg-primary-light-gray rounded-4xl px-5 py-5"
+                                    >
+                                        <!-- for the card header -->
+                                        <div
+                                            class="bg-white flex items-center justify-center p-2 rounded-full font-semibold w-fit"
+                                        >
+                                            <h1>
+                                                {index + 1}
+                                            </h1>
+                                        </div>
+                                        <div>
+                                            <h1
+                                                class="text-lg font-semibold first-letter:capitalize"
+                                            >
+                                                {academicTerms.name}
+                                            </h1>
+                                            <p>{academicTerms.status}</p>
+                                        </div>
                                     </div>
-                                </div>
-                            {/each}
+                                {/each}
+                            </div>
                         {/if}
                     </div>
                 </div>
@@ -258,16 +267,15 @@
         </div>
 
         <!-- for the delete modal -->
-        <div
-            class="absolute bottom-5 left-0 right-0 flex items-center justify-center"
-        >
+        <div class="absolute bottom-5 right-5">
             <button
-                aria-label="open delete modal"
-                title="Open Delete Modal"
+                aria-label="delete button"
+                title="Delete Academic Year"
                 onclick={handleOpenDeleteModal}
-                class="flex items-center justify-center bg-red-700 text-red-100 cursor-pointer rounded-full px-4 py-2 hover:bg-red-800 transition duration-200 capitalize"
+                class="flex items-center justify-center p-2 gap-2 rounded-full cursor-pointer drop-shadow-sm bg-red-200/20 backdrop-blur-sm text-red-600"
             >
-                <span>Open delete modal</span>
+                <IconBin height="1.7em" class="shrink-0" />
+                <span>Delete</span>
             </button>
         </div>
     </div>

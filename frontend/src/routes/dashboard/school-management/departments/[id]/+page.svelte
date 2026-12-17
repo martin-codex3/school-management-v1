@@ -3,6 +3,7 @@
 
     import { PUBLIC_BACKEND_API } from "$app/env/public";
     import { formatISO9075 } from "date-fns";
+    import IconBin from "@iconify-svelte/tabler/trash";
     import BuildingIcon from "@iconify-svelte/tabler/building";
     import CategoryIcon from "@iconify-svelte/tabler/category";
     import FileDescriptionIcon from "@iconify-svelte/tabler/file-description";
@@ -10,7 +11,6 @@
     import CalendarCogIcon from "@iconify-svelte/tabler/calendar-cog";
     import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
     import UpdateDepartmentModal from "#lib/components/modals/departments/UpdateDepartmentModal.svelte";
-    import DeleteModal from "#lib/components/modals/branches/DeleteModal.svelte";
     import DeleteDepartmentModal from "#lib/components/modals/departments/DeleteDepartmentModal.svelte";
 
     let { data, form }: PageProps = $props();
@@ -168,16 +168,15 @@
             </div>
         </div>
 
-        <div
-            class="absolute bottom-5 left-0 right-0 flex items-center justify-center"
-        >
+        <div class="absolute bottom-3 right-5">
             <button
-                aria-label="open delete modal"
-                title="Open Delete Modal"
+                aria-label="delete button"
+                title="Delete Academic Year"
                 onclick={handleOpenDeleteModal}
-                class="flex items-center justify-center bg-red-700 text-red-100 cursor-pointer rounded-full px-4 py-2 hover:bg-red-800 transition duration-200 capitalize"
+                class="flex items-center justify-center p-2 gap-2 rounded-full cursor-pointer drop-shadow-sm bg-red-200/20 backdrop-blur-sm text-red-600"
             >
-                <span>Open delete modal</span>
+                <IconBin height="1.7em" class="shrink-0" />
+                <span>Delete</span>
             </button>
         </div>
     </div>

@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 
     const current_id = params?.id;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/academic-term-details/${current_id}`, {
+    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/academic-term/${current_id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
