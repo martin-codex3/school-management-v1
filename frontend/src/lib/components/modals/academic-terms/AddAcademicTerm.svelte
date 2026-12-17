@@ -9,6 +9,7 @@
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
     import { format, formatISO9075 } from "date-fns";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
+    import SelectInput from "#lib/components/inputs/SelectInput.svelte";
 
     interface Props {
         closeModal: () => void;
@@ -16,7 +17,7 @@
         academic_years: AcademicYearResponse[];
     }
 
-    const { closeModal, form }: Props = $props();
+    const { closeModal, form, academic_years }: Props = $props();
 
     let isAddingAcademicTerm: boolean = $state(false);
     let errorText: string = $state("");
@@ -34,6 +35,13 @@
     const fieldErrors = $derived((field: string) => {
         return form?.problem?.errors?.find((e) => field === e.pointer);
     });
+
+    // we will fetch all the active academic years here
+    const activeAcademicYear = $derived(
+        academic_years.find(
+            (academic_year) => academic_year.status === "active",
+        ),
+    );
 </script>
 
 <div
@@ -88,15 +96,23 @@
                 >
                     <div class="form__wrapper space-y-5">
                         <div>
-                            <TextInput
-                                type="text"
+                            <SelectInput
                                 name="name"
                                 label="Name"
                                 id="Name"
                                 placeholder=""
-                                valueError={fieldErrors("#/name")?.detail}
-                                value=""
-                            />
+                                fieldError={fieldErrors("#/name")?.detail}
+                            >
+                                {#if activeAcademicYear}
+                                    <option value={activeAcademicYear.id}>
+                                        {activeAcademicYear.name}
+                                    </option>
+                                {:else}
+                                    <option value="">
+                                        No active academic years
+                                    </option>
+                                {/if}
+                            </SelectInput>
                         </div>
 
                         <div>
