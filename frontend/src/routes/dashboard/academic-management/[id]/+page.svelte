@@ -231,7 +231,7 @@
                 <!-- for the associated academic terms -->
                 <div class="space-y-5">
                     <div>
-                        <h1 class="text-xl font-semibold capitalize">
+                        <h1 class="text-2xl font-semibold capitalize">
                             academic terms
                         </h1>
                     </div>
@@ -278,7 +278,7 @@
                                                 </div>
 
                                                 <div
-                                                    class="h-5 w-5 rounded-full flex items-center justify-center {getRowStatus(
+                                                    class="h-5 w-5 rounded-full {getRowStatus(
                                                         academicTerms.status,
                                                     )}"
                                                 ></div>
