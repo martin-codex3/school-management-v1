@@ -149,6 +149,22 @@
     const handleCloseDeleteModal = () => {
         toggleOpenDeleteModal = false;
     };
+
+    // for the status
+    const getRowStatus = (rowStatus: string) => {
+        switch (rowStatus.toLowerCase()) {
+            case "draft":
+                return "bg-yellow-200 text-yellow-900 rounded-4xl px-5 py-3 capitalize";
+            case "pending":
+                return "bg-blue-200 text-blue-900 rounded-4xl px-5 py-3 capitalize";
+            case "active":
+                return "bg-green-200 text-green-900 rounded-4xl px-5 py-3 capitalize";
+            case "completed":
+                return "bg-orange-200 text-orange-900 rounded-4xl px-5 py-3 capitalize";
+            case "archived":
+                return "bg-red-200 text-red-900 rounded-4xl px-5 py-3 capitalize";
+        }
+    };
 </script>
 
 <div class="h-screen flex items-center justify-center">
@@ -167,7 +183,7 @@
                         <p
                             class="first-letter:capitalize bg-green-100 text-green-900 rounded-xl px-3 py-2"
                         >
-                            <span class="font-semibold">ends at:</span>
+                            <span class="font-semibold">starts at:</span>
                             <span>
                                 {formatRFC7231(data.academic_year.start_date)}
                             </span>
@@ -239,23 +255,57 @@
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                 {#each data.academic_year.academic_terms as academicTerms, index}
                                     <div
-                                        class="bg-primary-light-gray rounded-4xl px-5 py-5"
+                                        class={[
+                                            getRowStatus(academicTerms.status),
+                                            "space-y-5 flex flex-col justify-between",
+                                        ]}
                                     >
-                                        <!-- for the card header -->
-                                        <div
-                                            class="bg-white flex items-center justify-center p-2 rounded-full font-semibold w-fit"
-                                        >
-                                            <h1>
-                                                {index + 1}
-                                            </h1>
-                                        </div>
-                                        <div>
+                                        <!-- card header -->
+                                        <div class="space-y-2">
                                             <h1
-                                                class="text-lg font-semibold first-letter:capitalize"
+                                                class="first-letter:capitalize font-semibold text-xl"
                                             >
                                                 {academicTerms.name}
                                             </h1>
-                                            <p>{academicTerms.status}</p>
+
+                                            <div
+                                                class="bg-white rounded-full px-3 py-2 flex items-center justify-between"
+                                            >
+                                                <div>
+                                                    <p>
+                                                        {academicTerms.status}
+                                                    </p>
+                                                </div>
+
+                                                <div
+                                                    class="h-5 w-5 rounded-full flex items-center justify-center {getRowStatus(
+                                                        academicTerms.status,
+                                                    )}"
+                                                ></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- for the description -->
+                                        <div>
+                                            <p>{academicTerms.description}</p>
+                                        </div>
+
+                                        <!-- for the dates -->
+                                        <div
+                                            class="flex items-center justify-between"
+                                        >
+                                            <p class="font-semibold">
+                                                {formatISO9075(
+                                                    academicTerms.created_date,
+                                                    { representation: "date" },
+                                                )}
+                                            </p>
+                                            <p class="font-semibold">
+                                                {formatISO9075(
+                                                    academicTerms.updated_date,
+                                                    { representation: "date" },
+                                                )}
+                                            </p>
                                         </div>
                                     </div>
                                 {/each}
