@@ -8,6 +8,7 @@ from app.config.database.app_database import app_session
 from app.schemas.academic_terms.academic_term_schemas import (
     AcademicTermResponseSchema,
     CreateAcademicTermSchema,
+    UpdateAcademicTermSchema,
 )
 from app.services.academic_terms.academic_term_services import AcademicTermService
 from app.services.user_service import CurrentUser
@@ -139,3 +140,56 @@ async def get_academic_term(
         )
 
     return academic_term
+
+
+@academic_terms_router.patch(
+    "/{user_id}/update-academic-term/{academic_term_id}",
+    response_model=AcademicTermResponseSchema,
+)
+async def update_academic_term(
+    user_id: uuid.UUID,
+    academic_term_id: uuid.UUID,
+    current_user: CurrentUser,
+    academic_term_data: UpdateAcademicTermSchema,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will update the academic term"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Un Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    academic_term = await academic_terms_service.get_academic_term_details(
+        academic_term_id=academic_term_id, current_user=current_user, session=session
+    )
+
+    if not academic_term:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Academic term with that id not found",
+        )
+
+    # we will check the active active academic terms
+    active_academic_term = await academic_terms_service.active_academic_term(
+        academic_term_data=academic_term_data,
+        academic_term_id=academic_term_id,
+        current_user=current_user,
+        session=session,
+    )
+
+    if active_academic_term:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Active academic term already exists (Change the active term to another status)",
+        )
+
+    updated_academic_term = await academic_terms_service.update_academic_term(
+        academic_term_id=academic_term_id,
+        academic_term_data=academic_term_data,
+        current_user=current_user,
+        session=session,
+    )
+
+    return updated_academic_term
