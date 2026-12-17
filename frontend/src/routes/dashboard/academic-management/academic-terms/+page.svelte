@@ -9,8 +9,9 @@
     import IconPlus from "@iconify-svelte/tabler/plus";
     import IconRefresh from "@iconify-svelte/tabler/refresh";
     import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
+    import AddAcademicTerm from "#lib/components/modals/academic-terms/AddAcademicTerm.svelte";
 
-    const { data }: PageProps = $props();
+    const { data, form }: PageProps = $props();
     let title: string = $state("Academic Terms");
 
     const columns: ColumnDef<typeof features, AcademicTermResponse>[] = [
@@ -137,7 +138,7 @@
                     class="flex items-center gap-2 justify-center px-2 py-2 rounded-full cursor-pointer bg-primary-main-purple text-purple-100"
                 >
                     <IconPlus height="1.3em" class="shrink-0" />
-                    <span>Add academic year</span>
+                    <span>Add academic term</span>
                 </button>
 
                 <button
@@ -151,3 +152,7 @@
         </div>
     </DataTable>
 </div>
+
+{#if toggleAcademicTerm}
+    <AddAcademicTerm closeModal={handleCloseAddAcademicTermModal} {form} />
+{/if}

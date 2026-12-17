@@ -31,3 +31,26 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
     return { academic_terms }
 }
 
+
+export const actions: Actions = {
+    addAcademicTerm: async ({ locals, request, }) => {
+        const user = locals.user;
+
+        if (!user) { redirect(307, "/") }
+
+        const access_token = locals.token;
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/create-academic-year`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            }
+        });
+
+        if (!response.ok) {
+            error(response.status, "Failed to fetch the records");
+        }
+    }
+}
+

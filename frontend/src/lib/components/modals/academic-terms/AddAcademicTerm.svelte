@@ -16,7 +16,7 @@
 
     const { closeModal, form }: Props = $props();
 
-    let isAddingAcademicYear: boolean = $state(false);
+    let isAddingAcademicTerm: boolean = $state(false);
     let errorText: string = $state("");
 
     $effect(() => {
@@ -47,7 +47,7 @@
         <div class="h-full overflow-auto scrollbar-thin px-3 space-y-10">
             <div class="flex items-center justify-between">
                 <h1 class="font-semibold text-2xl first-letter:capitalize">
-                    add academic year
+                    add academic term
                 </h1>
 
                 <button
@@ -65,10 +65,10 @@
                     action="?/createAcademicYear"
                     method="POST"
                     use:enhance={() => {
-                        isAddingAcademicYear = true;
+                        isAddingAcademicTerm = true;
                         return async ({ result, update }) => {
                             await update();
-                            isAddingAcademicYear = false;
+                            isAddingAcademicTerm = false;
 
                             if (result.type === "failure") {
                                 toast.error(errorText);
@@ -78,7 +78,7 @@
                             }
                             if (result.type === "success") {
                                 toast.success(
-                                    "Academic year added successfully",
+                                    "Academic term added successfully",
                                 );
                             }
                         };
@@ -123,35 +123,6 @@
                             />
                         </div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                            <TextInput
-                                type="date"
-                                name="enrollment_starts_at"
-                                label="Enrollment starts at"
-                                id="EnrollmentStartAt"
-                                placeholder=""
-                                valueError={fieldErrors(
-                                    "#/enrollment_starts_at",
-                                )?.detail}
-                                value={formatISO9075(new Date(), {
-                                    representation: "date",
-                                })}
-                            />
-
-                            <TextInput
-                                type="date"
-                                name="enrollment_ends_at"
-                                label="Enrollment ends at"
-                                id="EnrollmentStartAt"
-                                placeholder=""
-                                valueError={fieldErrors("#/enrollment_ends_at")
-                                    ?.detail}
-                                value={formatISO9075(new Date(), {
-                                    representation: "date",
-                                })}
-                            />
-                        </div>
-
                         <TextAreaInput
                             name="description"
                             label="Description"
@@ -162,7 +133,7 @@
                         />
 
                         <StyledButton
-                            isLoading={isAddingAcademicYear}
+                            isLoading={isAddingAcademicTerm}
                             label="Create academic year"
                             title="Create Department"
                         />
