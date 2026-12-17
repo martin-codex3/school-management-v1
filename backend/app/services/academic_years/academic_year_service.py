@@ -38,35 +38,35 @@ class AcademicYearService:
         return academic_year
 
     async def check_if_equal_start_end_dates(
-        self, start_date: datetime, end_date: datetime
-    ):
+        self, start_date: date, end_date: date
+    ) -> bool:
         """This will check if the start date and end date are equal"""
-        return bool(start_date == end_date)
+        return start_date == end_date
 
     # we will check if the start date is greater than the end date
     async def check_start_and_end_dates(
         self,
-        start_date: datetime,
-        end_date: datetime,
+        start_date: date,
+        end_date: date,
     ):
         """This will check the start and the end date"""
-        return bool(start_date > end_date)
+        return bool(start_date >= end_date)
 
     # checking if the start and end date are within range
-    async def check_date_range(self, academic_year_date: datetime):
+    async def check_date_range(self, academic_year_date: date):
         """This will check if the passed date in now below the current date"""
-        return bool(academic_year_date.date() >= datetime.now().date())
+        return bool(academic_year_date >= date.today())
 
     async def check_enrollment_start_end_date(
         self,
-        enrollment_starts_date: datetime,
-        enrollment_ends_date: datetime,
+        enrollment_starts_date: date,
+        enrollment_ends_date: date,
     ):
         """This will check the start and the end date"""
-        return bool(enrollment_starts_date > enrollment_ends_date)
+        return bool(enrollment_starts_date >= enrollment_ends_date)
 
     async def check_enrollment_dates(
-        self, enrollment_start_date: datetime, enrollment_end_date: datetime
+        self, enrollment_start_date: date, enrollment_end_date: date
     ):
         """This will check if the start date and end date are equal"""
         return bool(enrollment_start_date == enrollment_end_date)
