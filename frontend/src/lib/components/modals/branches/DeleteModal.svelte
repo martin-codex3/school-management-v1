@@ -11,9 +11,11 @@
     interface Props {
         closeModal: () => void;
         form: FormProp | null;
+        title: string;
+        action: string;
     }
 
-    let { closeModal, form }: Props = $props();
+    let { closeModal, form, action, title }: Props = $props();
 
     let isDeletingBranch: boolean = $state(false);
 
@@ -43,7 +45,7 @@
         <div class="flex items-center gap-3">
             <IconAlert height="1.5em" class="shrink-0 text-red-500" />
             <h1 class="text-2xl first-letter:uppercase font-semibold">
-                delete branch
+                {title}
             </h1>
         </div>
 
@@ -65,7 +67,7 @@
                 </button>
 
                 <form
-                    action="?/deleteBranch"
+                    {action}
                     method="POST"
                     use:enhance={() => {
                         isDeletingBranch = true;

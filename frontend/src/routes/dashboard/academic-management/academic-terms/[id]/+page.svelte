@@ -239,5 +239,10 @@
 {/if}
 
 {#if openDeleteModal}
-    <DeleteModal closeModal={handleCloseDeleteModal} {form} />
+    <DeleteModal
+        closeModal={handleCloseDeleteModal}
+        {form}
+        title="Delete academic term"
+        action="?/deleteAcademicTerm"
+    />
 {/if}
