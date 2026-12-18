@@ -64,5 +64,33 @@ export const actions: Actions = {
         }
 
         return { success: true }
+    },
+
+    deleteAcademicTerm: async ({ locals, params, fetch }) => {
+        console.log("We are hitting here");
+
+        const user = locals.user;
+
+        if (!user) {
+            redirect(307, "/")
+        }
+
+        const access_token = locals.token;
+
+        const current_id = params?.id;
+
+        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/delete-academic-term/${current_id}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${access_token}`
+            },
+
+        });
+
+        if (!response.ok) {
+            const problem: ValidationErrors = await response.json();
+            return fail(response.status, { problem });
+        }
     }
 }

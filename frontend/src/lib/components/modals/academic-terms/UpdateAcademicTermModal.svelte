@@ -67,16 +67,20 @@
         }}
     >
         <div class="space-y-7">
-            {#if name === "start_date" || name === "end_date"}
-                <TextInput
-                    type="date"
+            {#if name === "name"}
+                <SelectInput
                     {name}
-                    placeholder=""
-                    id={label}
                     {label}
-                    valueError={fieldError(`#/${name}`)?.detail}
-                    value={fieldValue}
-                />
+                    id={label}
+                    placeholder=""
+                    fieldError={fieldError("#/name")?.detail}
+                >
+                    <option value="">Select option</option>
+                    <option value="Term 1">Term 1</option>
+                    <option value="Term 2">Term 2</option>
+                    <option value="Term 3">Term 3</option>
+                    <option value="Term 4">Term 4</option>
+                </SelectInput>
             {:else if name === "description"}
                 <TextAreaInput
                     {name}
