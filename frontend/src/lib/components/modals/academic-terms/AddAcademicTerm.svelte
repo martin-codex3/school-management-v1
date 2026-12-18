@@ -77,7 +77,7 @@
                     use:enhance={() => {
                         isAddingAcademicTerm = true;
                         return async ({ result, update }) => {
-                            await update();
+                            await update({ reset: false });
                             isAddingAcademicTerm = false;
 
                             if (result.type === "failure") {
@@ -117,15 +117,19 @@
                         </div>
 
                         <div>
-                            <TextInput
-                                type="text"
+                            <SelectInput
                                 name="name"
                                 label="Name"
                                 id="Name"
                                 placeholder=""
-                                valueError={fieldErrors("#/name")?.detail}
-                                value=""
-                            />
+                                fieldError={fieldErrors("#/name")?.detail}
+                            >
+                                <option value="">Select option</option>
+                                <option value="Term 1">Term 1</option>
+                                <option value="Term 2">Term 2</option>
+                                <option value="Term 3">Term 3</option>
+                                <option value="Term 4">Term 4</option>
+                            </SelectInput>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
