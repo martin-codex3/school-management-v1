@@ -92,5 +92,11 @@ export const actions: Actions = {
             const problem: ValidationErrors = await response.json();
             return fail(response.status, { problem });
         }
+
+        if (response.ok) {
+            redirect(303, "/dashboard/academic-management/academic-terms")
+        }
+
+        return { success: true }
     }
 }

@@ -93,7 +93,7 @@
                     <button
                         aria-label="close modal button"
                         title="Close Modal"
-                        class="flex items-center justify-center px-5 py-2 rounded-full bg-red-600 text-red-100 cursor-pointer hover:bg-red-700 transition duration-300"
+                        class="flex items-center justify-center px-5 w-44 py-2 rounded-full bg-red-600 text-red-100 cursor-pointer hover:bg-red-700 transition duration-300"
                     >
                         {#if isDeletingBranch}
                             <div class="flex items-center gap-2">
