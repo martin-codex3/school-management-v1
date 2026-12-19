@@ -14,7 +14,7 @@
 
 @font-face {
     font-family: "SF-Pro";
-    src: url("/fonts/GoogleSans_17pt-Regular.ttf") format("truetype");
+    src: url("/fonts/SF-Pro.ttf") format("truetype");
     font-size: 500 900;
     font-weight: normal;
 }

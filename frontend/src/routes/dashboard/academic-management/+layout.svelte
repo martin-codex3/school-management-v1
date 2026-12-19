@@ -73,14 +73,6 @@
     ];
 
     // we will close the side navigation in calendar mode
-    $effect(() => {
-        if (
-            page.url.pathname ===
-            "/dashboard/academic-management/academic-calendar"
-        ) {
-            toggleNavigation.togglesecondaryNavigation = true;
-        }
-    });
 </script>
 
 {#if !toggleNavigation.togglesecondaryNavigation}
@@ -152,8 +144,8 @@
     <section
         class={[
             !toggleNavigation.togglesecondaryNavigation
-                ? "ms-90 px-5"
-                : "max-w-full px-5 ms-10",
+                ? "ms-90 px-2"
+                : "max-w-full px-2",
         ]}
     >
         {@render children()}
