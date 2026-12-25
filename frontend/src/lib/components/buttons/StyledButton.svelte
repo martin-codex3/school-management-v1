@@ -13,7 +13,7 @@
     <button
         aria-label="Custom styled button"
         {title}
-        class="flex items-center justify-center px-2 w-54 h-12 cursor-pointer text-purple-100 hover:drop-shadow-sm transition duration-300 font-semibold rounded-full bg-primary-main-purple capitalize"
+        class="flex items-center justify-center px-2 w-54 h-11 cursor-pointer text-purple-100 hover:drop-shadow-sm transition duration-300 font-semibold rounded-full bg-primary-main-blue capitalize"
     >
         {#if isLoading}
             <div class="flex items-center gap-2">
@@ -21,7 +21,7 @@
                 <p class="text-sm">Processing...</p>
             </div>
         {:else}
-            <span>{label}</span>
+            <span class="text-sm">{label}</span>
         {/if}
     </button>
 </div>

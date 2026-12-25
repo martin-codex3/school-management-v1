@@ -143,7 +143,7 @@
                 aria-label="close button"
                 title="Close Modal"
                 onclick={closeModal}
-                class="flex items-center justify-center p-2 cursor-pointer hover:bg-purple-100 rounded-full transition duration-200"
+                class="flex items-center justify-center p-2 cursor-pointer hover:bg-primary-main-blue/20 rounded-full transition duration-200"
             >
                 <CloseIcon height="1.5em" class="shrink-0" />
             </button>

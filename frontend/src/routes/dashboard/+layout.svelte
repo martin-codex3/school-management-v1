@@ -30,6 +30,7 @@
     import IconLayoutCollapseRight from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
     import IconLayoutCollapseLeft from "@iconify-svelte/tabler/layout-sidebar-left-collapse";
     import { page } from "$app/state";
+    import { fly, slide } from "svelte/transition";
 
     let { children }: LayoutProps = $props();
 
@@ -46,7 +47,7 @@
             Icon: IconLayoutDashboard,
         },
         {
-            to: "/school-profile",
+            to: "/dashboard/school-profile",
             title: "School profile",
             Icon: IconBuilding,
         },
@@ -259,9 +260,7 @@
                                         title={link.title}
                                         class={[
                                             "flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full",
-                                            page.url.pathname.startsWith(
-                                                link.to,
-                                            )
+                                            page.url.pathname === link.to
                                                 ? "bg-primary-main-blue text-primary-light-gray"
                                                 : "",
                                         ]}
@@ -452,12 +451,38 @@
             class="fixed w-32 bg-primary-main-white h-screen flex flex-col items-center justify-between py-2 px-3"
         >
             <!-- for the site logo -->
-            <div>
-                <h1>logo</h1>
+            <div class="space-y-2">
+                <div>
+                    <h1>logo</h1>
+                </div>
+                <button
+                    aria-label="layout-button"
+                    onclick={handleToggleNav}
+                    class="flex items-center p-2 rounded-full bg-primary-light-gray cursor-pointer"
+                >
+                    <IconLayoutCollapseRight height="1.5em" class="shrink-0" />
+                </button>
             </div>
 
-            <div>
-                <h1>links</h1>
+            <div class="">
+                <ul class="space-y-3">
+                    {#each academicManagementLinks as link}
+                        <li>
+                            <a
+                                href={link.to}
+                                title={link.title}
+                                class={[
+                                    "flex items-stretch font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 p-3 bg-primary-light-gray",
+                                    page.url.pathname.startsWith(link.to)
+                                        ? "bg-primary-main-blue text-primary-light-gray"
+                                        : "",
+                                ]}
+                            >
+                                <link.Icon height="1.3em" class="shrink-0" />
+                            </a>
+                        </li>
+                    {/each}
+                </ul>
             </div>
 
             <div>
@@ -466,7 +491,7 @@
         </nav>
     {/if}
     <main>
-        <section class="ms-96">
+        <section class={[toggleNav ? "ms-32 px-2" : "ms-96 px-2"]}>
             {@render children()}
         </section>
     </main>

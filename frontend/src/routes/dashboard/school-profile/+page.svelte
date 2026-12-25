@@ -236,7 +236,7 @@
 
 <div class="h-screen flex items-center justify-center overflow-hidden">
     <div
-        class="h-[calc(100vh-1rem)] bg-primary-white rounded-4xl w-full px-3 py-5"
+        class="h-[calc(100vh-1rem)] bg-primary-main-white rounded-4xl w-full px-3 py-3"
     >
         <div class="h-full overflow-auto px-3 space-y-10">
             <!-- for the header -->
