@@ -52,7 +52,7 @@
             Icon: IconBuilding,
         },
         {
-            to: "/departments",
+            to: "/dashboard/departments",
             title: "Departments",
             Icon: IconBuilding,
         },

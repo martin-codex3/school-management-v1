@@ -110,14 +110,33 @@
                     fieldError={fieldError(`#/${name}`)?.detail}
                 >
                     <option value="">Select option</option>
-                    <option value="pre primary">pre primary</option>
+                    <option value="pre primary">Pre primary</option>
                     <option value="primary / elementary">
-                        primary / elementary
+                        Primary / elementary
                     </option>
                     <option value="secondary / high school">
-                        secondary / high school
+                        Secondary / high school
                     </option>
-                    <option value="post secondary">post secondary</option>
+                    <option value="post secondary">Post secondary</option>
+                </SelectInput>
+            {:else if name === "ownership_type"}
+                <SelectInput
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    fieldError={fieldError(`#/${name}`)?.detail}
+                >
+                    <option value="">Select option</option>
+                    <option value="government / public">
+                        Government / public
+                    </option>
+                    <option value="private"> Private </option>
+                    <option value="faith based / mission">
+                        faith based / mission
+                    </option>
+                    <option value="community">community</option>
+                    <option value="NGO / charity">NGO / charity</option>
                 </SelectInput>
             {:else}
                 <TextInput

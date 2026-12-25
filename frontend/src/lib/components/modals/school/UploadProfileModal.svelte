@@ -40,7 +40,7 @@
     <div
         in:fly={{ y: -100, duration: 300 }}
         out:fly={{ y: -100, duration: 300 }}
-        class="relative w-full max-w-md rounded-4xl bg-white border border-gray-300"
+        class="relative w-full max-w-sm rounded-4xl bg-white"
     >
         <!-- for the modal header -->
         <div class="absolute right-3 top-3">
@@ -132,7 +132,7 @@
                         <button
                             aria-label="upload logo"
                             title="Upload Logo"
-                            class="flex items-center justify-center p-3 text-purple-100 cursor-pointer rounded-full bg-primary-main-purple"
+                            class="flex items-center justify-center p-3 text-primary-light-gray cursor-pointer rounded-full bg-primary-main-blue"
                         >
                             {#if isUploadingLogo}
                                 <LoadingSVG height="1.5em" class="shrink-0" />
