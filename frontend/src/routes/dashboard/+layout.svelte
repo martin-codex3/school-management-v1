@@ -203,18 +203,207 @@
 
 <div class="main__page__wrapper">
     <nav
-        class="fixed w-96 bg-primary-main-white h-screen flex flex-col items-start justify-between py-2 px-5"
+        class="fixed w-96 bg-primary-main-white h-screen flex flex-col items-start justify-between py-2 px-3"
     >
-        <div class="site__logo">
+        <div class="site__logo px-5">
             <h1>logo</h1>
         </div>
 
-        <div class="min-h-0 scrollbar-thin overflow-auto">
-            <h1>links</h1>
+        <div
+            class="min-h-0 scrollbar-thin overflow-auto w-full px-3 py-3 space-y-5"
+        >
+            <!-- for the school management -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">
+                    school management
+                </h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each schoolManagementLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- for the academic management -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">
+                    academic management
+                </h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each academicManagementLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- for the people management -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">
+                    people management
+                </h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each peopleManagementLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- for the academics -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">academics</h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each academicsLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- for the finances -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">
+                    finance management
+                </h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each financesLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- for the communications -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">
+                    communications
+                </h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each communicationLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- for the reports and settings -->
+            <div class="space-y-1">
+                <h1 class="text-sm text-gray-500 capitalize px-2">
+                    reports and settings
+                </h1>
+
+                <div>
+                    <ul class="space-y-1">
+                        {#each settingsLinks as link}
+                            <li>
+                                <a
+                                    href={link.to}
+                                    title={link.title}
+                                    class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                >
+                                    <link.Icon
+                                        height="1.3em"
+                                        class="shrink-0"
+                                    />
+                                    <span>{link.title}</span>
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                </div>
+            </div>
         </div>
 
-        <div>
-            <h1>profile</h1>
+        <div
+            class="px-2 py-2 bg-primary-main-blue/30 w-full rounded-tr-4xl rounded-tl-4xl rounded-bl-2xl rounded-br-2xl"
+        >
+            <div class="h-14 w-14 rounded-full bg-primary-main-blue"></div>
         </div>
     </nav>
     <main>
