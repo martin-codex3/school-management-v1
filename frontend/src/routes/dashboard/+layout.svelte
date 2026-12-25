@@ -1,162 +1,225 @@
 <script lang="ts">
     import type { LayoutProps } from "./$types";
-    import BuildingIcon from "@iconify-svelte/tabler/buildings";
-    import CalendarWeek from "@iconify-svelte/tabler/calendar-week";
-    import UsersIcon from "@iconify-svelte/tabler/users";
-    import CalendarChekIcon from "@iconify-svelte/tabler/calendar-check";
-    import FinancesIcon from "@iconify-svelte/tabler/moneybag";
-    import MessagesIcon from "@iconify-svelte/tabler/message";
-    import SchoolOperationsIcon from "@iconify-svelte/tabler/stack-3";
-    import ChartIcon from "@iconify-svelte/tabler/chart-infographic";
-    import ChevronIcon from "@iconify-svelte/tabler/chevron-right";
-    import DashboardIcon from "@iconify-svelte/tabler/dashboard";
-    import { page } from "$app/state";
+    import IconActivity from "@iconify-svelte/tabler/activity";
+    import IconBell from "@iconify-svelte/tabler/bell";
+    import IconBook from "@iconify-svelte/tabler/book";
+    import IconBooks from "@iconify-svelte/tabler/books";
+    import IconBuilding from "@iconify-svelte/tabler/building";
+    import IconCalendar from "@iconify-svelte/tabler/calendar";
+    import IconCalendarEvent from "@iconify-svelte/tabler/calendar-event";
+    import IconChartBar from "@iconify-svelte/tabler/chart-bar";
+    import IconClipboardCheck from "@iconify-svelte/tabler/clipboard-check";
+    import IconClock from "@iconify-svelte/tabler/clock";
+    import IconCoins from "@iconify-svelte/tabler/coins";
+    import IconCreditCard from "@iconify-svelte/tabler/credit-card";
+    import IconFileAnalytics from "@iconify-svelte/tabler/file-analytics";
+    import IconFileCertificate from "@iconify-svelte/tabler/file-certificate";
+    import IconFileDescription from "@iconify-svelte/tabler/file-description";
+    import IconFileInvoice from "@iconify-svelte/tabler/file-invoice";
+    import IconLayoutDashboard from "@iconify-svelte/tabler/layout-dashboard";
+    import IconListCheck from "@iconify-svelte/tabler/list-check";
+    import IconMegaphone from "@iconify-svelte/tabler/phone-call";
+    import IconMessage from "@iconify-svelte/tabler/message";
+    import IconSchool from "@iconify-svelte/tabler/school";
+    import IconSettings from "@iconify-svelte/tabler/settings";
+    import IconSitemap from "@iconify-svelte/tabler/sitemap";
+    import IconStack2 from "@iconify-svelte/tabler/stack-2";
+    import IconUserCheck from "@iconify-svelte/tabler/user-check";
+    import IconUsers from "@iconify-svelte/tabler/users";
+    import IconUsersGroup from "@iconify-svelte/tabler/users-group";
 
-    let { children, data }: LayoutProps = $props();
+    let { children }: LayoutProps = $props();
 
-    interface Props {
-        label: string;
+    interface NavLink {
+        title: string;
         to: string;
-        icon: any;
+        Icon: any;
     }
 
-    // for the school management links
-    const schoolManagementLinks: Props[] = [
+    const schoolManagementLinks: NavLink[] = $state([
         {
-            label: "Dashboard",
             to: "/dashboard",
-            icon: DashboardIcon,
+            title: "Dashboard",
+            Icon: IconLayoutDashboard,
         },
-
         {
-            label: "School Management",
-            to: "/dashboard/school-management",
-            icon: BuildingIcon,
+            to: "/departments",
+            title: "Departments",
+            Icon: IconBuilding,
         },
+    ]);
 
+    // for the academic management
+    const academicManagementLinks: NavLink[] = $state([
         {
-            label: "Academic Management",
-            to: "/dashboard/academic-management",
-            icon: CalendarWeek,
+            to: "/academic-years",
+            title: "Academic years",
+            Icon: IconCalendar,
         },
+        {
+            to: "/academic-terms",
+            title: "Academic terms",
+            Icon: IconCalendarEvent,
+        },
+        {
+            to: "/academic-calendar",
+            title: "Academic calendar",
+            Icon: IconListCheck,
+        },
+        {
+            to: "/grade-levels",
+            title: "Grade levels",
+            Icon: IconStack2,
+        },
+        {
+            to: "/classes",
+            title: "Classes & sections",
+            Icon: IconSitemap,
+        },
+        {
+            to: "/subjects",
+            title: "Subjects",
+            Icon: IconBook,
+        },
+        {
+            to: "/timetable",
+            title: "Timetable",
+            Icon: IconClock,
+        },
+    ]);
 
+    // for the people management
+    const peopleManagementLinks: NavLink[] = $state([
         {
-            label: "People Management",
-            to: "/dashboard/school-management/people-management",
-            icon: UsersIcon,
+            to: "/students",
+            title: "Students",
+            Icon: IconSchool,
         },
+        {
+            to: "/parents",
+            title: "Parents / Guardians",
+            Icon: IconUsersGroup,
+        },
+        {
+            to: "/teachers",
+            title: "Teachers",
+            Icon: IconUsers,
+        },
+    ]);
 
+    // for the academics
+    const academicsLinks: NavLink[] = $state([
         {
-            label: "Academics",
-            to: "/dashboard/school-management/academics",
-            icon: CalendarChekIcon,
+            to: "/attendance",
+            title: "Attendance",
+            Icon: IconUserCheck,
         },
+        {
+            to: "/assessments",
+            title: "Assessments",
+            Icon: IconClipboardCheck,
+        },
+        {
+            to: "/examinations",
+            title: "Examinations",
+            Icon: IconFileDescription,
+        },
+        {
+            to: "/results",
+            title: "Results",
+            Icon: IconBooks,
+        },
+        {
+            to: "/report-cards",
+            title: "Report cards",
+            Icon: IconFileCertificate,
+        },
+    ]);
 
+    // for the finances
+    const financesLinks: NavLink[] = $state([
         {
-            label: "Finances",
-            to: "/dashboard/school-management/finances",
-            icon: FinancesIcon,
+            to: "/fee-structures",
+            title: "Fee structures",
+            Icon: IconCoins,
         },
+        {
+            to: "/invoices",
+            title: "Invoices",
+            Icon: IconFileInvoice,
+        },
+        {
+            to: "/payments",
+            title: "Payments & receipts",
+            Icon: IconCreditCard,
+        },
+        {
+            to: "/financial-reports",
+            title: "Financial reports",
+            Icon: IconFileAnalytics,
+        },
+    ]);
 
+    const communicationLinks: NavLink[] = $state([
         {
-            label: "Communications",
-            to: "/dashboard/school-management/communications",
-            icon: MessagesIcon,
+            to: "/announcements",
+            title: "Announcements",
+            Icon: IconMegaphone,
         },
+        {
+            to: "/messages",
+            title: "Messages",
+            Icon: IconMessage,
+        },
+        {
+            to: "/notifications",
+            title: "Notifications",
+            Icon: IconBell,
+        },
+    ]);
 
+    const settingsLinks: NavLink[] = $state([
         {
-            label: "School Operations",
-            to: "/dashboard/school-management/school-operations",
-            icon: SchoolOperationsIcon,
+            to: "/reports",
+            title: "Reports & analytics",
+            Icon: IconChartBar,
         },
-
         {
-            label: "Reports and Settings",
-            to: "/dashboard/school-management/reports-and-settings",
-            icon: ChartIcon,
+            to: "/school-settings",
+            title: "School settings",
+            Icon: IconSettings,
         },
-    ];
+        {
+            to: "/audit-logs",
+            title: "Audit logs",
+            Icon: IconActivity,
+        },
+    ]);
 </script>
 
-<nav
-    class="bg-white h-screen w-80 fixed top-0 overflow-hidden flex flex-col items-stretch py-3 px-5 justify-between space-y-5"
->
-    <!-- for the app logo -->
-    <div>
-        <h1>main logo</h1>
-    </div>
+<svelte:head>
+    <title>Dashboard</title>
+</svelte:head>
 
-    <!-- for the main links -->
-    <div class="h-full overflow-auto scrollbar-thin">
-        <div class="space-y-2">
-            <!-- for school management links -->
-            <div>
-                <h1 class="capitalize text-sm text-gray-400 font-semibold">
-                    school management
-                </h1>
-            </div>
-            <div>
-                <ul class="w-full space-y-2">
-                    {#each schoolManagementLinks as link}
-                        <li class="w-full">
-                            <a
-                                href={link.to}
-                                title={link.label}
-                                class={[
-                                    "flex items-center w-full gap-3 hover:bg-purple-200 hover:text-purple-950 rounded-full px-2 py-2 transition duration-300",
-                                    page.url.pathname.startsWith(link.to)
-                                        ? "bg-purple-300"
-                                        : "",
-                                ]}
-                            >
-                                <link.icon height="1.7em" class="shrink-0" />
-                                <span class="text-lg">{link.label}</span>
-                            </a>
-                        </li>
-                    {/each}
-                </ul>
-            </div>
+<div class="main__page__wrapper">
+    <nav
+        class="fixed w-96 bg-primary-main-white h-screen flex flex-col items-start justify-between py-2 px-5"
+    >
+        <div class="site__logo">
+            <h1>logo</h1>
         </div>
-    </div>
 
-    <!-- for the profile links here -->
-    <div>
-        <div
-            class="rounded-tr-4xl rounded-tl-4xl rounded-bl-xl rounded-br-xl bg-purple-300 px-3 py-3"
-        >
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="h-14 w-14 rounded-full bg-black/60 flex items-center justify-center"
-                    >
-                        <h1 class="font-bold uppercase text-white">MS</h1>
-                    </div>
-
-                    <div>
-                        <h1 class="text-lg font-semibold">
-                            {data.user.first_name}
-                        </h1>
-
-                        <p>Online</p>
-                    </div>
-                </div>
-
-                <div>
-                    <a
-                        href="/dashboard/profile"
-                        title="Check your profile"
-                        class="flex items-center justify-center p-2 rounded-full bg-purple-400 text-purple-700"
-                    >
-                        <ChevronIcon height="1.3em" class="shrink-0" />
-                    </a>
-                </div>
-            </div>
+        <div class="min-h-0 scrollbar-thin overflow-auto">
+            <h1>links</h1>
         </div>
-    </div>
-</nav>
 
-<main>
-    <section class="ms-80">
-        {@render children()}
-    </section>
-</main>
+        <div>
+            <h1>profile</h1>
+        </div>
+    </nav>
+    <main>
+        <section class="ms-96">
+            {@render children()}
+        </section>
+    </main>
+</div>

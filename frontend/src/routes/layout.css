@@ -4,8 +4,14 @@
 @plugin "tailwindcss-motion";
 
 @theme {
-    --font-primary-main-Regular: Google-Sans-Regular, ui-sans-serif, system-ui, sans-serif;
-    --font-primary-main-medium: Google-Sans-Medium, ui-sans-serif, system-ui, sans-serif;;
+    --font-primary-main-regular: Google-Sans-Regular, ui-sans-serif, system-ui, sans-serif;
+    --font-primary-main-medium: Google-Sans-Medium, ui-sans-serif, system-ui, sans-serif;
+    --color-primary-main-gray: #e6e6e6;
+    --color-primary-main-blue: #0066CC;
+    --color-primary-main-black: #1D1D1F;
+    --color-primary-light-gray: #F5F5F7;
+    --color-primary-main-white: #FFFFFF;
+
 }
 
 @font-face {
