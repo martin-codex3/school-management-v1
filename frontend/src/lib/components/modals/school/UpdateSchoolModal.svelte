@@ -101,6 +101,24 @@
                     <option value="active">Active</option>
                     <option value="archived">Archived</option>
                 </SelectInput>
+            {:else if name === "school_type"}
+                <SelectInput
+                    {name}
+                    placeholder=""
+                    id={label}
+                    {label}
+                    fieldError={fieldError(`#/${name}`)?.detail}
+                >
+                    <option value="">Select option</option>
+                    <option value="pre primary">pre primary</option>
+                    <option value="primary / elementary">
+                        primary / elementary
+                    </option>
+                    <option value="secondary / high school">
+                        secondary / high school
+                    </option>
+                    <option value="post secondary">post secondary</option>
+                </SelectInput>
             {:else}
                 <TextInput
                     type="text"

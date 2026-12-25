@@ -55,7 +55,7 @@
                     aria-label="for opening the modal"
                     {title}
                     onclick={openModal}
-                    class="flex items-center justify-center p-2 rounded-full hover:bg-purple-200 hover:text-purple-950 cursor-pointer transition duration-300"
+                    class="flex items-center justify-center p-2 rounded-full hover:bg-primary-main-blue/20 cursor-pointer transition duration-300"
                 >
                     <EditIcon height="1.5em" />
                 </button>
