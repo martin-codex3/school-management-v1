@@ -1,5 +1,6 @@
 <script lang="ts">
     import {
+        add,
         eachDayOfInterval,
         endOfMonth,
         endOfWeek,
@@ -7,6 +8,7 @@
         formatISO9075,
         isEqual,
         isToday,
+        parse,
         startOfMonth,
         startOfToday,
     } from "date-fns";
@@ -14,18 +16,20 @@
     import IconWeek from "@iconify-svelte/tabler/calendar-week";
     import IconPlus from "@iconify-svelte/tabler/plus";
     import IconChevronDown from "@iconify-svelte/tabler/chevron-down-filled";
-    import IconSideBarLayout from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
-    import { toggleNavigation } from "#lib/shared/shared.svelte.ts";
+    import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
+    import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
     import { toast } from "svelte-sonner";
 
     const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
     let today = startOfToday();
     let selectedDate = $state(today);
+    let currentMonth = $state(format(today, "MMM-yyyy"));
+    let firstDayOfTheCurrentMonth = parse(currentMonth, "MMM-yyyy", new Date());
 
     let cells = eachDayOfInterval({
-        start: startOfMonth(today),
-        end: endOfWeek(endOfMonth(today)),
+        start: firstDayOfTheCurrentMonth,
+        end: endOfMonth(firstDayOfTheCurrentMonth),
     });
 
     const handleSelectedDateHandler = (current_date: Date) => {
@@ -37,6 +41,16 @@
             );
         }
     };
+
+    // for the next and previous months
+    const handleNextMonth = () => {
+        let firstDateOfTheNextMonth = add(firstDayOfTheCurrentMonth, {
+            months: 1,
+        });
+
+        console.log(firstDateOfTheNextMonth);
+    };
+    const handlePreviousMonth = () => {};
 </script>
 
 <svelte:head>
@@ -55,12 +69,31 @@
                     aria-label="calendar label"
                     class="flex items-center justify-center bg-primary-light-gray px-3 py-2 rounded-lg text-sm font-semibold gap-3 cursor-pointer"
                 >
-                    <span>{format(today, "MMMM yyyy")}</span>
+                    <span>
+                        {format(firstDayOfTheCurrentMonth, "MMM-yyyy")}
+                    </span>
                     <IconChevronDown height="1.3em" class="shrink-0" />
                 </button>
             </div>
 
-            <div></div>
+            <div class="flex items-center gap-2">
+                <button
+                    aria-label="Previous month"
+                    title="Previous Month"
+                    class="flex items-center justify-center bg-primary-light-gray rounded-full p-2 cursor-pointer"
+                >
+                    <IconChevronLeft height="1.3em" class="shrink-0" />
+                </button>
+
+                <button
+                    aria-label="Next month"
+                    title="Previous Month"
+                    onclick={() => handleNextMonth}
+                    class="flex items-center justify-center bg-primary-light-gray rounded-full p-2 cursor-pointer"
+                >
+                    <IconChevronRight height="1.3em" class="shrink-0" />
+                </button>
+            </div>
         </div>
 
         <div class="flex h-full flex-1 flex-col overflow-auto px-6 py-4">
@@ -84,7 +117,9 @@
                         >
                             <h1
                                 class={[
-                                    isToday(cell) ? "bg-red-50" : "",
+                                    isToday(cell)
+                                        ? "text-primary-main-purple"
+                                        : "",
                                     isEqual(cell, selectedDate)
                                         ? "bg-gray-200"
                                         : "",

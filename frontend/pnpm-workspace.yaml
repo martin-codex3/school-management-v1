@@ -1,0 +1,3 @@
+permissions:
+  '@tanstack/svelte-table':
+    skills: false
