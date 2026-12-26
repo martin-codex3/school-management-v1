@@ -10,6 +10,7 @@
     import { format, formatISO9075 } from "date-fns";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
     import SelectInput from "#lib/components/inputs/SelectInput.svelte";
+    import { goto } from "$app/navigation";
 
     interface Props {
         closeModal: () => void;
@@ -77,8 +78,20 @@
             </div>
 
             {#if activeAcademicYear === undefined}
-                <div class="bg-orange-300 text-orange-950 rounded-xl px-5 py-2">
+                <div
+                    class="bg-orange-300 text-orange-950 rounded-xl px-5 py-2 space-y-2"
+                >
                     <h1>{academicYearErrorSummary}</h1>
+                    <button
+                        aria-label="add academic button"
+                        title="Add academic year"
+                        onclick={() => goto("/dashboard/academic-years")}
+                        class="bg-primary-main-white rounded-lg px-2 py-1 cursor-pointer"
+                    >
+                        <span class="first-letter:uppercase">
+                            Add academic year
+                        </span>
+                    </button>
                 </div>
             {/if}
 

@@ -18,7 +18,7 @@
     const { data, form }: PageProps = $props();
 
     const handleNavigateBack = () => {
-        goto("/dashboard/academic-management/academic-terms");
+        goto("/dashboard/academic-terms");
     };
 
     interface Props {
