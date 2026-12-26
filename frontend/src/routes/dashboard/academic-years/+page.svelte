@@ -105,7 +105,7 @@
             toast.info(`${selectedAcademicYear.name} Selected`);
 
             // we will navigate here
-            goto(`/dashboard/academic-year/${selectedAcademicYear.id}`, {
+            goto(`/dashboard/academic-years/${selectedAcademicYear.id}`, {
                 replace: false,
             });
         }
@@ -126,15 +126,15 @@
     const getRowStatus = (rowStatus: string) => {
         switch (rowStatus.toLowerCase()) {
             case "draft":
-                return "bg-yellow-200 text-yellow-900 rounded-lg px-2 py-2 capitalize text-sm";
+                return "bg-yellow-200 text-yellow-900 rounded-lg px-2 py-2 capitalize text-sm w-fit";
             case "pending":
-                return "bg-blue-200 text-blue-900 rounded-lg px-2 py-2 capitalize text-sm";
+                return "bg-blue-200 text-blue-900 rounded-lg px-2 py-2 capitalize text-sm w-fit";
             case "active":
-                return "bg-green-200 text-green-900 rounded-lg px-2 py-2 capitalize text-sm";
+                return "bg-green-200 text-green-900 rounded-lg px-2 py-2 capitalize text-sm w-fit";
             case "completed":
-                return "bg-orange-200 text-orange-900 rounded-lg px-2 py-2 capitalize text-sm";
+                return "bg-orange-200 text-orange-900 rounded-lg px-2 py-2 capitalize text-sm w-fit";
             case "archived":
-                return "bg-red-200 text-red-900 rounded-lg px-2 py-2 capitalize text-sm";
+                return "bg-red-200 text-red-900 rounded-lg px-2 py-2 capitalize text-sm w-fit";
         }
     };
 </script>
@@ -147,8 +147,6 @@
     <div
         class="h-[calc(100vh-1rem)] bg-white rounded-xl py-3 space-y-5 w-full flex flex-col justify-between"
     >
-        <!-- for the table header -->
-
         <div class="flex items-center justify-between gap-10 px-5 py-3">
             <div class="w-sm">
                 <input
@@ -224,7 +222,6 @@
 
                 <tbody>
                     {#each table.getRowModel().rows as rows (rows.id)}
-                        {@const status = rows.original.status}
                         <tr
                             onclick={rows.getToggleSelectedHandler()}
                             class={[
@@ -235,10 +232,11 @@
                             ]}
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
-                                <td class="text-start p-4">
-                                    {#if cell.getValue.toString() === "status"}
+                                {@const status = rows.original.status}
+                                <td class="text-start p-3">
+                                    {#if cell.getValue() === status}
                                         <div class={getRowStatus(status)}>
-                                            "hey"
+                                            {status}
                                         </div>
                                     {:else}
                                         <FlexRender {cell} />
