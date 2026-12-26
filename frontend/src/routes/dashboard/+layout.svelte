@@ -71,7 +71,7 @@
             Icon: IconCalendarEvent,
         },
         {
-            to: "/academic-calendar",
+            to: "/dashboard/academic-calendar",
             title: "Academic calendar",
             Icon: IconListCheck,
         },
