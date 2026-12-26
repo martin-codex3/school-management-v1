@@ -17,20 +17,23 @@ class AcademicTermService:
         self,
         current_user: CurrentUser,
         academic_year_id: uuid.UUID,
-        acadmeic_term_name: str,
+        academic_term_data: CreateAcademicTermSchema,
         session: AsyncSession,
     ):
-        """This will check if the academic year already exists"""
+        """This will check if the academic term already exists"""
         tenant = await tenant_service.get_current_tenant(
             current_user=current_user, session=session
         )
 
         statement = await session.execute(
-            select(AcademicTerm).where(
-                func.lower(AcademicTerm.name) == acadmeic_term_name.lower(),
+            select(AcademicTerm)
+            .where(
+                func.lower(AcademicTerm.name)
+                == academic_term_data.name.strip().lower(),
                 AcademicTerm.tenant_id == tenant.id,
                 AcademicTerm.academic_year_id == academic_year_id,
             )
+            .limit(1)
         )
 
         academic_term = statement.scalars().first()
@@ -39,7 +42,7 @@ class AcademicTermService:
 
     async def check_start_and_end_date(self, start_date: date, end_date: date):
         """This will check if the start date and end date are valid"""
-        return bool(start_date >= end_date)
+        return bool(start_date > end_date)
 
     async def check_start_date_end_date_range(self, start_date: date, end_date: date):
         return bool(start_date == end_date)
@@ -156,3 +159,19 @@ class AcademicTermService:
 
         await session.delete(academic_term)
         await session.commit()
+
+    async def all_academic_terms(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
+        """This will get all the academic terms"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(AcademicTerm).where(AcademicTerm.tenant == tenant)
+        )
+
+        academic_terms = statement.scalars().all()
+
+        return academic_terms

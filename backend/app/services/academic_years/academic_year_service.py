@@ -50,7 +50,7 @@ class AcademicYearService:
         end_date: date,
     ):
         """This will check the start and the end date"""
-        return bool(start_date >= end_date)
+        return bool(start_date > end_date)
 
     # checking if the start and end date are within range
     async def check_date_range(self, academic_year_date: date):
@@ -63,7 +63,7 @@ class AcademicYearService:
         enrollment_ends_date: date,
     ):
         """This will check the start and the end date"""
-        return bool(enrollment_starts_date >= enrollment_ends_date)
+        return bool(enrollment_starts_date > enrollment_ends_date)
 
     async def check_enrollment_dates(
         self, enrollment_start_date: date, enrollment_end_date: date

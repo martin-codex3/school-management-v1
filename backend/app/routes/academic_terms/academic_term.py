@@ -39,7 +39,7 @@ async def create_academic_term(
     # we will check if the academic term exists
     academic_term_exists = await academic_terms_service.check_academic_term_exists(
         current_user=current_user,
-        acadmeic_term_name=academic_term_data.name,
+        academic_term_data=academic_term_data,
         academic_year_id=academic_year_id,
         session=session,
     )
@@ -223,3 +223,26 @@ async def delete_academic_term(
     await academic_terms_service.delete_academic_term(
         current_user=current_user, academic_term_id=academic_term_id, session=session
     )
+
+
+@academic_terms_router.get(
+    "/{user_id}/all-academic-terms", response_model=list[AcademicTermResponseSchema]
+)
+async def get_all_academic_terms(
+    user_id: uuid.UUID,
+    current_user: CurrentUser,
+    sesssion: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get all the academic yers"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Un Authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    academic_years = await academic_terms_service.all_academic_terms(
+        current_user=current_user, session=sesssion
+    )
+
+    return academic_years
