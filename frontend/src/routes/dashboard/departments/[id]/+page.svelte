@@ -12,6 +12,8 @@
     import DepartmentDetailsCard from "#lib/components/cards/DepartmentDetailsCard.svelte";
     import UpdateDepartmentModal from "#lib/components/modals/departments/UpdateDepartmentModal.svelte";
     import DeleteDepartmentModal from "#lib/components/modals/departments/DeleteDepartmentModal.svelte";
+    import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
+    import { goto } from "$app/navigation";
 
     let { data, form }: PageProps = $props();
 
@@ -122,7 +124,17 @@
     >
         <div class="h-full overflow-auto px-3 space-y-10">
             <!-- for the header -->
-            <div class="flex items-center justify-between">
+            <div class="flex items-start gap-5">
+                <div>
+                    <button
+                        aria-label="back button"
+                        title="Go back"
+                        onclick={() => goto("/dashboard/departments")}
+                        class="flex items-center justify-center p-3 rounded-full bg-primary-light-gray cursor-pointer"
+                    >
+                        <IconChevronLeft height="1.5em" class="shrink-0" />
+                    </button>
+                </div>
                 <div class="flex items-start gap-3">
                     <div class="flex items-center justify-center">
                         <img

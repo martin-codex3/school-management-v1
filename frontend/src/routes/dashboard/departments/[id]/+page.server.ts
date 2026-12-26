@@ -84,7 +84,7 @@ export const actions: Actions = {
         }
 
         if (response.ok) {
-            redirect(303, "/dashboard/school-management/departments");
+            redirect(303, "/dashboard/departments");
         }
 
         return { success: true }

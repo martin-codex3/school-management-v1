@@ -61,7 +61,7 @@
     // for the academic management
     const academicManagementLinks: NavLink[] = $state([
         {
-            to: "/academic-years",
+            to: "/dashboard/academic-years",
             title: "Academic years",
             Icon: IconCalendar,
         },
