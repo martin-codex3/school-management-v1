@@ -21,6 +21,14 @@
 
     let isAddingAcademicTerm: boolean = $state(false);
     let errorText: string = $state("");
+    let academicYearErrorSummary: string = $state("");
+
+    // we will fetch all the active academic years here
+    const activeAcademicYear = $derived(
+        academic_years.find(
+            (academic_year) => academic_year.status === "active",
+        ),
+    );
 
     $effect(() => {
         if (form?.problem) {
@@ -30,18 +38,16 @@
         if (form?.problem?.detail) {
             errorText = form.problem.detail;
         }
+
+        if (activeAcademicYear === undefined) {
+            academicYearErrorSummary =
+                "To create an academic term, make sure to have an active academic year!";
+        }
     });
 
     const fieldErrors = $derived((field: string) => {
         return form?.problem?.errors?.find((e) => field === e.pointer);
     });
-
-    // we will fetch all the active academic years here
-    const activeAcademicYear = $derived(
-        academic_years.find(
-            (academic_year) => academic_year.status === "active",
-        ),
-    );
 </script>
 
 <div
@@ -54,7 +60,7 @@
         out:fly={{ y: 100, duration: 300 }}
         class="max-w-md bg-white rounded-4xl px-3 h-150 py-5"
     >
-        <div class="h-full overflow-auto scrollbar-thin px-3 space-y-10">
+        <div class="h-full overflow-auto scrollbar-thin px-3 space-y-8">
             <div class="flex items-center justify-between">
                 <h1 class="font-semibold text-2xl first-letter:capitalize">
                     add academic term
@@ -69,6 +75,12 @@
                     <IconCancel height="1.3em" class="shrink-0" />
                 </button>
             </div>
+
+            {#if activeAcademicYear === undefined}
+                <div class="bg-orange-300 text-orange-950 rounded-xl px-5 py-2">
+                    <h1>{academicYearErrorSummary}</h1>
+                </div>
+            {/if}
 
             <div class="">
                 <form

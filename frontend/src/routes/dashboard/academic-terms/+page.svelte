@@ -20,11 +20,12 @@
     import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
     import AddAcademicTerm from "#lib/components/modals/academic-terms/AddAcademicTerm.svelte";
+    import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 
     const { data, form }: PageProps = $props();
     let title: string = $state("Academic years");
 
-    const columns: ColumnDef<typeof features, AcademicYearResponse>[] = [
+    const columns: ColumnDef<typeof features, AcademicTermResponse>[] = [
         {
             accessorKey: "name",
             header: "Name",
@@ -87,7 +88,7 @@
         },
 
         get data() {
-            return data.academic_years;
+            return data.academic_terms;
         },
         enableSorting: true,
         enableMultiSort: true,
@@ -106,7 +107,7 @@
             toast.info(`${selectedAcademicYear.name} Selected`);
 
             // we will navigate here
-            goto(`/dashboard/academic-years/${selectedAcademicYear.id}`, {
+            goto(`/dashboard/academic-terms/${selectedAcademicYear.id}`, {
                 replace: false,
             });
         }
@@ -141,7 +142,7 @@
 </script>
 
 <svelte:head>
-    <title>All Academic Years</title>
+    <title>All Academic Terms</title>
 </svelte:head>
 
 <div class="h-screen flex items-center justify-between overflow-hidden">
