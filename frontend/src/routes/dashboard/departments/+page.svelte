@@ -118,7 +118,7 @@
                         table.setGlobalFilter(
                             (e.target as HTMLInputElement).value,
                         )}
-                    class="w-full rounded-lg ring-0 border border-gray-500"
+                    class="w-full rounded-xl ring-0 border border-gray-500"
                     placeholder="search all columns..."
                 />
             </div>
@@ -128,9 +128,8 @@
                     aria-label="add new department"
                     title="Add new department"
                     onclick={handleOpenAddDepartmentModal}
-                    class="flex items-center gap-2 justify-center px-2 py-2 rounded-full cursor-pointer bg-primary-main-purple text-purple-100"
+                    class="flex items-center gap-2 justify-center px-5 py-2 rounded-xl cursor-pointer bg-primary-main-blue text-primary-light-gray"
                 >
-                    <IconPlus height="1.3em" class="shrink-0" />
                     <span>Add department</span>
                 </button>
 

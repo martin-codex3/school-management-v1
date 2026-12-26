@@ -48,7 +48,9 @@
             <table class="w-full table-auto border-collapse">
                 <thead>
                     {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
-                        <tr class="border-b border-b-gray-300 bg-purple-50">
+                        <tr
+                            class="border-b border-b-primary-main-gray bg-primary-main-blue/10"
+                        >
                             {#each headerGroup.headers as header (header.id)}
                                 <th
                                     onclick={header.column.getToggleSortingHandler()}
@@ -89,7 +91,7 @@
                                 "border-b border-b-gray-300  cursor-pointer",
                                 rows.getIsSelected()
                                     ? "bg-green-50 text-green-950"
-                                    : "odd:bg-gray-100 even:bg-white",
+                                    : "odd:bg-primary-light-gray even:bg-white",
                             ]}
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
@@ -128,7 +130,7 @@
                     aria-label="First page"
                     onclick={() => table.firstPage()}
                     disabled={!table.getCanPreviousPage()}
-                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 rounded-lg px-3 cursor-pointer py-2"
+                    class="flex items-center justify-center disabled:bg-primary-light-gray bg-primary-main-blue/50 rounded-lg px-3 cursor-pointer py-2"
                 >
                     <span>First</span>
                 </button>
@@ -137,7 +139,7 @@
                     aria-label="First page"
                     onclick={() => table.previousPage()}
                     disabled={!table.getCanPreviousPage()}
-                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 gap-1 rounded-lg px-3 cursor-pointer py-2"
+                    class="flex items-center justify-center disabled:bg-primary-light-gray bg-primary-main-blue/50 gap-1 rounded-lg px-3 cursor-pointer py-2"
                 >
                     <IconChevronLeft height="1.3em" />
                     <span>Prev</span>
@@ -147,7 +149,7 @@
                     aria-label="First page"
                     onclick={() => table.nextPage()}
                     disabled={!table.getCanNextPage()}
-                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 rounded-lg px-3 gap-1 cursor-pointer py-2"
+                    class="flex items-center justify-center disabled:bg-primary-light-gray bg-primary-main-blue/50 rounded-lg px-3 gap-1 cursor-pointer py-2"
                 >
                     <span>Next</span>
                     <IconChevronRight height="1.3em" />
@@ -157,7 +159,7 @@
                     aria-label="First page"
                     onclick={() => table.lastPage()}
                     disabled={!table.getCanLastPage()}
-                    class="flex items-center justify-center disabled:bg-purple-200 bg-purple-300 rounded-lg px-3 cursor-pointer py-2"
+                    class="flex items-center justify-center disabled:bg-primary-light-gray bg-primary-main-blue/50 rounded-lg px-3 cursor-pointer py-2"
                 >
                     <span>Last</span>
                 </button>
@@ -172,7 +174,7 @@
                         table.setPageSize(
                             Number((e.target as HTMLSelectElement).value),
                         )}
-                    class="outline-none border-none bg-gray-200 rounded-lg cursor-pointer"
+                    class="outline-none border-none bg-primary-light-gray rounded-lg cursor-pointer"
                 >
                     {#each allPagesCount as pageCount}
                         <option value={pageCount}>Show {pageCount}</option>
