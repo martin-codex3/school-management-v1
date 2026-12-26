@@ -290,7 +290,12 @@
                                     <a
                                         href={link.to}
                                         title={link.title}
-                                        class="flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full"
+                                        class={[
+                                            "flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full",
+                                            page.url.pathname === link.to
+                                                ? "bg-primary-main-blue text-primary-light-gray"
+                                                : "",
+                                        ]}
                                     >
                                         <link.Icon
                                             height="1.3em"

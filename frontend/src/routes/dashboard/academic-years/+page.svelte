@@ -170,7 +170,7 @@
                     onclick={handleOpenAddAcademicYearModal}
                     class="flex items-center gap-2 justify-center px-5 py-2 rounded-xl cursor-pointer bg-primary-main-blue text-primary-light-gray"
                 >
-                    <span>Add department</span>
+                    <span>Add academic year</span>
                 </button>
 
                 <button
@@ -224,6 +224,7 @@
 
                 <tbody>
                     {#each table.getRowModel().rows as rows (rows.id)}
+                        {@const status = rows.original.status}
                         <tr
                             onclick={rows.getToggleSelectedHandler()}
                             class={[
@@ -235,7 +236,13 @@
                         >
                             {#each rows.getAllCells() as cell (cell.id)}
                                 <td class="text-start p-4">
-                                    <FlexRender {cell} />
+                                    {#if cell.getValue.toString() === "status"}
+                                        <div class={getRowStatus(status)}>
+                                            "hey"
+                                        </div>
+                                    {:else}
+                                        <FlexRender {cell} />
+                                    {/if}
                                 </td>
                             {/each}
                         </tr>
