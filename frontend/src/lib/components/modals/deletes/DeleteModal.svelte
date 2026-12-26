@@ -60,7 +60,7 @@
                     aria-label="close modal button"
                     title="Close Modal"
                     onclick={closeModal}
-                    class="flex items-center justify-center px-5 py-2 rounded-full bg-purple-100 text-purple-950 cursor-pointer hover:bg-purple-200 transition duration-300"
+                    class="flex items-center justify-center px-5 py-2 rounded-full bg-primary-main-blue/50 text-blue-950 cursor-pointer hover:bg-primary-main-blue transition duration-300 hover:text-blue-100"
                 >
                     <span>Cancel</span>
                 </button>
