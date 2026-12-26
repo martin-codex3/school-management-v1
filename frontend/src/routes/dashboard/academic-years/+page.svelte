@@ -145,39 +145,45 @@
 
 <div class="h-screen flex items-center justify-between overflow-hidden">
     <div
-        class="h-[calc(100vh-1rem)] bg-white rounded-xl py-3 space-y-5 w-full flex flex-col justify-between"
+        class="h-[calc(100vh-1rem)] bg-white rounded-xl py-3 space-y-2 w-full flex flex-col justify-between"
     >
-        <div class="flex items-center justify-between gap-10 px-5 py-3">
-            <div class="w-sm">
-                <input
-                    type="search"
-                    value={table.atoms.globalFilter.get()}
-                    oninput={(e) =>
-                        table.setGlobalFilter(
-                            (e.target as HTMLInputElement).value,
-                        )}
-                    class="w-full rounded-xl ring-0 border border-gray-500"
-                    placeholder="search all columns..."
-                />
+        <div class="px-5">
+            <div>
+                <h1 class="capitalize font-semibold text-xl">academic years</h1>
             </div>
 
-            <div class="flex items-center gap-3">
-                <button
-                    aria-label="add new department"
-                    title="Add new department"
-                    onclick={handleOpenAddAcademicYearModal}
-                    class="flex items-center gap-2 justify-center px-5 py-2 rounded-xl cursor-pointer bg-primary-main-blue text-primary-light-gray"
-                >
-                    <span>Add academic year</span>
-                </button>
+            <div class="flex items-center justify-between gap-10 py-3">
+                <div class="w-sm">
+                    <input
+                        type="search"
+                        value={table.atoms.globalFilter.get()}
+                        oninput={(e) =>
+                            table.setGlobalFilter(
+                                (e.target as HTMLInputElement).value,
+                            )}
+                        class="w-full rounded-xl ring-0 border border-gray-500"
+                        placeholder="search all columns..."
+                    />
+                </div>
 
-                <button
-                    aria-label="add new department"
-                    title="Refresh data"
-                    class="flex items-center justify-center p-2 rounded-full cursor-pointer bg-primary-light-gray"
-                >
-                    <IconRefresh height="1.3em" class="shrink-0" />
-                </button>
+                <div class="flex items-center gap-3">
+                    <button
+                        aria-label="add new department"
+                        title="Add new department"
+                        onclick={handleOpenAddAcademicYearModal}
+                        class="flex items-center gap-2 justify-center px-5 py-2 rounded-xl cursor-pointer bg-primary-main-blue text-primary-light-gray"
+                    >
+                        <span>Add academic year</span>
+                    </button>
+
+                    <button
+                        aria-label="add new department"
+                        title="Refresh data"
+                        class="flex items-center justify-center p-2 rounded-full cursor-pointer bg-primary-light-gray"
+                    >
+                        <IconRefresh height="1.3em" class="shrink-0" />
+                    </button>
+                </div>
             </div>
         </div>
 

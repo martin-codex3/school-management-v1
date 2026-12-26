@@ -66,7 +66,7 @@
             Icon: IconCalendar,
         },
         {
-            to: "/academic-terms",
+            to: "/dashboard/academic-terms",
             title: "Academic terms",
             Icon: IconCalendarEvent,
         },
