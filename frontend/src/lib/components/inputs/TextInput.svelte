@@ -35,7 +35,7 @@
         {name}
         {value}
         class={[
-            "w-full mt-1 py-3 px-3 rounded-lg outline-none border border-gray-300 focus:border-primary-main-purple focus:ring-primary-main-purple",
+            "w-full mt-1 py-3 px-3 rounded-lg border border-gray-300 focus:border-primary-main-blue focus:ring-primary-main-blue transition duration-200 outline-none",
             valueError ? "bg-red-50 border-red-600" : "",
         ]}
     />

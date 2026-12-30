@@ -6,6 +6,7 @@
     import IconTimer from "@iconify-svelte/tabler/clock";
     import { formatISO9075 } from "date-fns";
     import IconPlus from "@iconify-svelte/tabler/plus";
+    import AddEventModal from "../modals/calendar-events/AddEventModal.svelte";
 
     interface Props {
         closePanel: () => void;
@@ -25,7 +26,7 @@
     };
 </script>
 
-<div class="h-full relative bg-primary-main-white rounded-2xl px-3 py-3">
+<div class="h-full relative bg-primary-main-white rounded-xl px-3 py-3">
     <!-- for the header -->
     <div
         class="bg-primary-main-blue/20 rounded-4xl px-5 py-3 text-blue-950 space-y-3"
@@ -80,6 +81,7 @@
         <button
             aria-label="Add Event Button"
             title="Add event"
+            onclick={handleOpenEventModal}
             class="flex items-center justify-center gap-2 rounded-full cursor-pointer p-3 bg-primary-main-blue text-primary-main-white"
         >
             <IconPlus height="1.5em" class="shrink-0" />
@@ -87,3 +89,8 @@
         </button>
     </div>
 </div>
+
+<!-- for the add calendar event modal -->
+{#if openAddEventModal}
+    <AddEventModal closeModal={handleCloseEventModal} />
+{/if}
