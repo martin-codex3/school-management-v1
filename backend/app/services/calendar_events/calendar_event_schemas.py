@@ -88,7 +88,23 @@ class CalendarEventService:
     async def update_calendar_event(
         self,
         calendar_event_id: uuid.UUID,
+        calendar_event_data: CreateCalendarEvent,
         current_user: CurrentUser,
         session: AsyncSession,
     ):
         """This will update the calendar event"""
+        calendar_event = await self.get_calendar_event(
+            calendar_event_id=calendar_event_id,
+            current_user=current_user,
+            session=session,
+        )
+
+        calendar_event_data_dict = calendar_event_data.model_dump(exclude_unset=True)
+
+        for keys, values in calendar_event_data_dict.items():
+            setattr(calendar_event, keys, values)
+
+        session.add(calendar_event)
+        await session.commit()
+        await session.refresh(calendar_event)
+        return calendar_event
