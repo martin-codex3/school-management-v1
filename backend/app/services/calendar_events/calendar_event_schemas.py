@@ -1,12 +1,17 @@
+import uuid
 from datetime import date
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
 
 from app.models.calendar_events.calendar_event import CalendarEvent
+from app.schemas.calendar_events.calendar_events_schemas import CreateCalendarEvent
+from app.services.academic_years.academic_year_service import AcademicYearService
 from app.services.tenants.tenant_service import TenantService
+from app.services.user_service import CurrentUser
 
 tenant_service = TenantService()
+academic_year_service = AcademicYearService()
 
 
 class CalendarEventService:
@@ -29,3 +34,32 @@ class CalendarEventService:
     async def check_start_date_end_date_ranges(self, start_date: date, end_date: date):
         """this will check if the start date and end date"""
         return bool(start_date > end_date)
+
+    async def create_calendar_event(
+        self,
+        academic_year_id: uuid.UUID,
+        calendar_event_data: CreateCalendarEvent,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will create the calendar event"""
+        calendar_event_data = calendar_event_data.model_dump()
+
+        academic_year = await academic_year_service.get_academic_year(
+            academic_year_id=academic_year_id,
+            current_user=current_user,
+            session=session,
+        )
+
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        new_calendar_event = CalendarEvent(**calendar_event_data)
+        new_calendar_event.academic_year = academic_year
+        new_calendar_event.tenant = tenant
+
+        session.add(new_calendar_event)
+        await session.commit()
+        await session.refresh(new_calendar_event)
+        return new_calendar_event
