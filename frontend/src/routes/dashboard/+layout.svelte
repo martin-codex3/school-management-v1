@@ -30,7 +30,6 @@
     import IconLayoutCollapseRight from "@iconify-svelte/tabler/layout-sidebar-right-collapse";
     import IconLayoutCollapseLeft from "@iconify-svelte/tabler/layout-sidebar-left-collapse";
     import { page } from "$app/state";
-    import { fly, slide } from "svelte/transition";
 
     let { children }: LayoutProps = $props();
 
@@ -259,7 +258,7 @@
                                         href={link.to}
                                         title={link.title}
                                         class={[
-                                            "flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full",
+                                            "flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-2 w-full",
                                             page.url.pathname === link.to
                                                 ? "bg-primary-main-blue text-primary-light-gray"
                                                 : "",
@@ -291,7 +290,7 @@
                                         href={link.to}
                                         title={link.title}
                                         class={[
-                                            "flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-1 w-full",
+                                            "flex items-stretch gap-2 font-primary-main-medium hover:bg-primary-main-blue/20 rounded-full hover:text-blue-950 transition duration-300 px-2 py-2 w-full",
                                             page.url.pathname === link.to
                                                 ? "bg-primary-main-blue text-primary-light-gray"
                                                 : "",
