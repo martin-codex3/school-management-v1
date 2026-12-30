@@ -10,6 +10,7 @@ from app.utils.base import Base
 if TYPE_CHECKING:
     from app.models.academic_terms.academic_term import AcademicTerm
     from app.models.academic_years.academic_years import AcademicYear
+    from app.models.calendar_events.calendar_event import CalendarEvent
     from app.models.departments.department_model import Department
     from app.models.educational_levels.educational_level import EducationalLevel
     from app.models.grade_levels.grade_level import GradeLevel
@@ -73,6 +74,7 @@ class Tenant(Base):
         back_populates="tenant"
     )
     grade_levels: Mapped[list[GradeLevel]] = relationship(back_populates="tenant")
+    calendar_events: Mapped[list[CalendarEvent]] = relationship(back_populates="tenant")
 
     @property
     def profile_image_path(self):

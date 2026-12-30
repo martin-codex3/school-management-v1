@@ -1,6 +1,7 @@
 import uuid
+from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
 
 class CreateCalendarEvent(BaseModel):
@@ -38,3 +39,6 @@ class CalendarEventResponse(BaseModel):
     audience: str
     location: str
     description: str
+    status: str
+    created_date: datetime
+    updated_date: datetime
