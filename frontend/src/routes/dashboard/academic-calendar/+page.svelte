@@ -19,6 +19,11 @@
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
     import { toast } from "svelte-sonner";
     import CalendarPanel from "#lib/components/panels/CalendarPanel.svelte";
+    import type { PageProps } from "./$types";
+    import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
+
+    // for the props here
+    let { data }: PageProps = $props();
 
     const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -59,6 +64,11 @@
 
     const handleNextMonth = () => shiftMonth(1);
     const handlePreviousMonth = () => shiftMonth(-1);
+
+    // for the active academic year here
+    let activeAcademicYear = $derived(
+        data.academic_years.find((e) => e.status === "active"),
+    );
 </script>
 
 <svelte:head>
@@ -191,7 +201,10 @@
         <!-- for the side panel -->
         <div class={["h-full", openSidePanel ? "col-span-4" : "hidden"]}>
             <!-- for the panel header -->
-            <CalendarPanel closePanel={handleClosePanel} />
+            <CalendarPanel
+                closePanel={handleClosePanel}
+                academicYear={activeAcademicYear}
+            />
         </div>
     </div>
 </div>
