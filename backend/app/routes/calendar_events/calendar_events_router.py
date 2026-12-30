@@ -9,7 +9,7 @@ from app.schemas.calendar_events.calendar_events_schemas import (
     CalendarEventResponse,
     CreateCalendarEvent,
 )
-from app.services.calendar_events.calendar_event_schemas import CalendarEventService
+from app.services.calendar_events.calendar_event_services import CalendarEventService
 from app.services.user_service import CurrentUser
 
 calendar_event_router = APIRouter()
@@ -17,12 +17,13 @@ calendar_event_service = CalendarEventService()
 
 
 @calendar_event_router.post(
-    "/{user_id}/new-calendar-event",
+    "/{user_id}/new-calendar-event/{academic_year_id}",
     status_code=status,
     response_model=CalendarEventResponse,
 )
 async def create_new_calendar_event(
     user_id: uuid.UUID,
+    academic_year_id: uuid.UUID,
     current_user: CurrentUser,
     calendar_event_data: CreateCalendarEvent,
     session: Annotated[AsyncSession, Depends(app_session)],
@@ -66,3 +67,37 @@ async def create_new_calendar_event(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="End date cannot got back in time (Make sure the date is valid)",
         )
+
+    # we will check if the start date and end dates are equal
+    check_if_dates_are_equal = (
+        await calendar_event_service.check_start_date_end_date_equal(
+            calendar_event_data.start_date, calendar_event_data.end_date
+        )
+    )
+
+    if check_if_dates_are_equal:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Start date cannot be equal to the end date",
+        )
+
+    # checking if the dates are equal
+    check_date_ranges = await calendar_event_service.check_start_date_end_date_ranges(
+        calendar_event_data.start_date, calendar_event_data.end_date
+    )
+
+    if check_date_ranges:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Start date cannot be greater than the end date",
+        )
+
+    # we will create the calendar event here
+    new_calendar_event = await calendar_event_service.create_calendar_event(
+        academic_year_id=academic_year_id,
+        calendar_event_data=calendar_event_data,
+        current_user=current_user,
+        session=session,
+    )
+
+    return new_calendar_event

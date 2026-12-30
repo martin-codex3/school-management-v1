@@ -35,7 +35,9 @@ class CalendarEventService:
         """this will check if the start date and end date"""
         return bool(start_date > end_date)
 
-    async def start_date_end_date_equal(self, start_date: date, end_date: date) -> bool:
+    async def check_start_date_end_date_equal(
+        self, start_date: date, end_date: date
+    ) -> bool:
         """This will check if the start date and end dates are equal"""
         return bool(start_date == end_date)
 
