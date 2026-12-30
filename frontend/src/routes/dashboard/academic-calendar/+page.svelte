@@ -23,7 +23,7 @@
     import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 
     // for the props here
-    let { data }: PageProps = $props();
+    let { data, form }: PageProps = $props();
 
     const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -204,6 +204,8 @@
             <CalendarPanel
                 closePanel={handleClosePanel}
                 academicYear={activeAcademicYear}
+                selectedCalendarDate={selectedDate}
+                {form}
             />
         </div>
     </div>

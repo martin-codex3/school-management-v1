@@ -1,19 +1,20 @@
 <script lang="ts">
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
-    import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
-    import IconClose from "@iconify-svelte/tabler/x";
     import IconCalendar from "@iconify-svelte/tabler/calendar";
     import IconTimer from "@iconify-svelte/tabler/clock";
     import { formatISO9075 } from "date-fns";
     import IconPlus from "@iconify-svelte/tabler/plus";
     import AddEventModal from "../modals/calendar-events/AddEventModal.svelte";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
 
     interface Props {
         closePanel: () => void;
         academicYear: AcademicYearResponse | undefined;
+        selectedCalendarDate: Date;
+        form: FormProp | null;
     }
 
-    let { closePanel, academicYear }: Props = $props();
+    let { academicYear, selectedCalendarDate, form }: Props = $props();
 
     let openAddEventModal: boolean = $state(false);
 
@@ -76,6 +77,10 @@
         </div>
     </div>
 
+    <div>
+        <h1>selected date {selectedCalendarDate}</h1>
+    </div>
+
     <!-- for the add event button here -->
     <div class="absolute bottom-5 right-5 flex items-center justify-end">
         <button
@@ -92,5 +97,10 @@
 
 <!-- for the add calendar event modal -->
 {#if openAddEventModal}
-    <AddEventModal closeModal={handleCloseEventModal} />
+    <AddEventModal
+        closeModal={handleCloseEventModal}
+        selectedDate={selectedCalendarDate}
+        activeAcademicYear={academicYear}
+        {form}
+    />
 {/if}

@@ -4,23 +4,56 @@
     import TextInput from "#lib/components/inputs/TextInput.svelte";
     import Iconclose from "@iconify-svelte/tabler/x";
     import IconPlus from "@iconify-svelte/tabler/plus";
+    import { enhance } from "$app/forms";
+    import { toast } from "svelte-sonner";
+    import { fade, fly } from "svelte/transition";
+    import { format, formatISO9075 } from "date-fns";
+    import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
+    import type { FormProp } from "#lib/types/forms/form_prop.ts";
+    import { error } from "@sveltejs/kit";
 
     interface Props {
         closeModal: () => void;
+        selectedDate: Date;
+        activeAcademicYear: AcademicYearResponse | undefined;
+        form: FormProp | null;
     }
 
-    const { closeModal }: Props = $props();
+    const { closeModal, selectedDate, activeAcademicYear, form }: Props =
+        $props();
+
+    let isAddingEvent: boolean = $state(false);
+    let errorText: string = $state("");
+
+    $effect(() => {
+        if (form?.problem) {
+            errorText = form.problem.title;
+        }
+
+        if (form?.problem?.detail) {
+            errorText = form.problem.detail;
+        }
+    });
+
+    // for the field errors
+    let fieldError = $derived((field: string) => {
+        return form?.problem?.errors?.find((e) => field === e.pointer);
+    });
 </script>
 
 <div>
     <div
+        in:fade={{ duration: 300 }}
+        out:fade={{ duration: 300 }}
         class="inset-0 fixed bg-black/30 z-50 flex items-center justify-center px-5 lg:px-5"
     >
         <div
+            in:fly={{ y: -100, duration: 300 }}
+            out:fly={{ y: 100, duration: 300 }}
             class="bg-primary-main-white rounded-4xl px-3 py-5 max-w-lg w-full h-[calc(100vh-2rem)]"
         >
             <!-- for the header modal -->
-            <div class="overflow-auto scrollbar-thin h-full px-5 space-y-10">
+            <div class="overflow-auto scrollbar-thin h-full px-5 space-y-6">
                 <div class="flex items-center justify-between">
                     <h1
                         class="text-2xl font-primary-main-medium first-letter:capitalize"
@@ -32,16 +65,70 @@
                         aria-label="close modal"
                         title="Close modal"
                         onclick={closeModal}
-                        class="flex items-center justify-center"
+                        class="flex items-center justify-center cursor-pointer hover:bg-primary-light-gray rounded-full p-3 transition duration-200"
                     >
                         <Iconclose height="1.5em" class="shrink-0" />
                     </button>
                 </div>
 
+                <!-- for the selected date here -->
+                <div
+                    class="bg-green-200 text-green-900 rounded-full px-5 py-2 flex items-center justify-center w-fit"
+                >
+                    <h1
+                        class="flex items-center gap-2 font-primary-main-medium"
+                    >
+                        <span>Selected date</span>
+                        <span>
+                            {formatISO9075(selectedDate, {
+                                representation: "date",
+                            })}
+                        </span>
+                    </h1>
+                </div>
+
                 <!-- for the main form content -->
                 <div>
-                    <form action="">
+                    <form
+                        action="?/createCalendarEvent"
+                        method="POST"
+                        use:enhance={() => {
+                            isAddingEvent = true;
+                            return async ({ update, result }) => {
+                                await update({ reset: false });
+                                isAddingEvent = false;
+
+                                if (result.type === "error") {
+                                    toast.error(errorText);
+                                }
+
+                                if (result.type === "failure") {
+                                    toast.error(errorText);
+                                }
+
+                                if (result.type === "success") {
+                                    toast.success("Hey success");
+                                }
+                            };
+                        }}
+                    >
                         <div class="form__wrapper space-y-5">
+                            <input
+                                type="text"
+                                value={formatISO9075(selectedDate, {
+                                    representation: "date",
+                                })}
+                                hidden
+                                name="selected_date"
+                            />
+                            {#if activeAcademicYear}
+                                <input
+                                    type="text"
+                                    value={activeAcademicYear.id}
+                                    hidden
+                                    name="academic_year_id"
+                                />
+                            {/if}
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                                 <div>
                                     <TextInput
