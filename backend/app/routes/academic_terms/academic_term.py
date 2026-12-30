@@ -36,6 +36,13 @@ async def create_academic_term(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    # we will check if the academic year is passed here
+    if not academic_year_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No academic year selected (Select an academic year first)",
+        )
+
     # we will check if the academic term exists
     academic_term_exists = await academic_terms_service.check_academic_term_exists(
         current_user=current_user,
