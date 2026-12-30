@@ -30,3 +30,5 @@ class CalendarEvent(Base):
     updated_date: Mapped[Date] = mapped_column(
         Date, server_default=func.now(), onupdate=func.now()
     )
+    academic_year_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("academic_years.id"))
+    academic_year: Mapped[AcademicYear] = relationship(back_populates="calendar_events")
