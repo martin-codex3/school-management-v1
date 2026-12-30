@@ -49,7 +49,7 @@ class AcademicTermService:
 
     async def check_date_validity(self, academic_term_date: date):
         """This will check if the dates are not back in times"""
-        return bool(academic_term_date >= date.today())
+        return bool(academic_term_date > date.today())
 
     async def create_new_academic_term(
         self,
