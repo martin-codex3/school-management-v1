@@ -108,3 +108,19 @@ class CalendarEventService:
         await session.commit()
         await session.refresh(calendar_event)
         return calendar_event
+
+    async def delete_calendar_even(
+        self,
+        calendar_event_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will delete the calendar event"""
+        calendar_event = await self.get_calendar_event(
+            calendar_event_id=calendar_event_id,
+            current_user=current_user,
+            session=session,
+        )
+
+        await session.delete(calendar_event)
+        await session.commit()
