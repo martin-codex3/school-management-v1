@@ -26,6 +26,7 @@ class CalendarEvent(Base):
     audience: Mapped[str] = mapped_column(String(255), nullable=False)
     location: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str] = mapped_column(String(255), nullable=False)
+    status: Mapped[str] = mapped_column(String(255), nullable=False, default="draft")
     created_date: Mapped[Date] = mapped_column(Date, server_default=func.now())
     updated_date: Mapped[Date] = mapped_column(
         Date, server_default=func.now(), onupdate=func.now()
