@@ -27,13 +27,17 @@ class CalendarEventService:
         return calendar_event
 
     # we will check if the start date is in range
-    async def check_start_date(self, calendar_event_date: date):
+    async def check_calendar_date(self, calendar_event_date: date):
         """This will check if the start date is in range"""
         return bool(calendar_event_date > date.today())
 
     async def check_start_date_end_date_ranges(self, start_date: date, end_date: date):
         """this will check if the start date and end date"""
         return bool(start_date > end_date)
+
+    async def start_date_end_date_equal(self, start_date: date, end_date: date) -> bool:
+        """This will check if the start date and end dates are equal"""
+        return bool(start_date == end_date)
 
     async def create_calendar_event(
         self,
