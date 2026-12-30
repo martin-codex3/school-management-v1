@@ -63,3 +63,32 @@ class CalendarEventService:
         await session.commit()
         await session.refresh(new_calendar_event)
         return new_calendar_event
+
+    async def get_calendar_event(
+        self,
+        calendar_event_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will get the curren calendar event based on the academic year"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(CalendarEvent).where(
+                CalendarEvent.id == calendar_event_id, CalendarEvent.tenant == tenant
+            )
+        )
+
+        calendar_event = statement.scalars().first()
+
+        return calendar_event if not None else None
+
+    async def update_calendar_event(
+        self,
+        calendar_event_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will update the calendar event"""
