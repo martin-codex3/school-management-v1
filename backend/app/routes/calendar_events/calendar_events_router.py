@@ -101,3 +101,17 @@ async def create_new_calendar_event(
     )
 
     return new_calendar_event
+
+
+@calendar_event_router.get(
+    "/{user_id}/all-calendar-events/{academic_year_id}",
+    response_model=list[CalendarEventResponse],
+    status_code=status.HTTP_200_OK,
+)
+async def get_all_events(
+    current_user: CurrentUser,
+    user_id: uuid.UUID,
+    academic_year_id: uuid.UUID,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will fetch all the academic years"""
