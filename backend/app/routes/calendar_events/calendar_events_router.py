@@ -132,3 +132,28 @@ async def get_all_events(
     )
 
     return calendar_events
+
+
+@calendar_event_router.get(
+    "/{user_id}/all-available-events",
+    status_code=status,
+    response_model=CalendarEventResponse,
+)
+async def get_all_unfilltered_events(
+    user_id: uuid,
+    current_user: CurrentUser,
+    session: Annotated[AsyncSession, Depends(app_session)],
+):
+    """This will get all the events"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    all_events = await calendar_event_service.get_all_unfilltered_events(
+        current_user=current_user, session=session
+    )
+
+    return all_events
