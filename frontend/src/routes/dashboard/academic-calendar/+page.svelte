@@ -63,7 +63,7 @@
                     `/dashboard/academic-calendar/${activeAcademicYear?.id}/${formattedDate}`,
                 );
 
-                const calendar_events = await response.json();
+                selectedEvents = await response.json();
             }
         }
     };
@@ -87,10 +87,10 @@
 </svelte:head>
 
 <div class="min-h-screen flex items-center justify-center">
-    <div class="grid grid-cols-12 gap-2 w-full h-[calc(100vh-1rem)]">
+    <div class="grid grid-cols-12 gap-2 w-full">
         <div
             class={[
-                " bg-primary-main-white rounded-xl space-y-5 py-3 flex flex-col justify-between",
+                " bg-primary-main-white h-[calc(100vh-1rem)] rounded-xl space-y-5 py-3 flex flex-col justify-between",
                 openSidePanel ? "col-span-8" : "col-span-12",
             ]}
         >
@@ -210,13 +210,20 @@
         </div>
 
         <!-- for the side panel -->
-        <div class={["h-full", openSidePanel ? "col-span-4" : "hidden"]}>
+        <div
+            class={[
+                openSidePanel
+                    ? "col-span-4 h-[calc(100vh-1rem)] bg-primary-main-white px-3 py-3 rounded-xl overflow-auto scrollbar-thin"
+                    : "hidden",
+            ]}
+        >
             <!-- for the panel header -->
             <CalendarPanel
                 closePanel={handleClosePanel}
                 academicYear={activeAcademicYear}
                 selectedCalendarDate={selectedDate}
                 {form}
+                events={selectedEvents}
             />
         </div>
     </div>

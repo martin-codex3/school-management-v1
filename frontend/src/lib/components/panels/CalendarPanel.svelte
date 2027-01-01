@@ -1,20 +1,26 @@
 <script lang="ts">
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
-    import IconCalendar from "@iconify-svelte/tabler/calendar";
-    import IconTimer from "@iconify-svelte/tabler/clock";
-    import { formatISO9075 } from "date-fns";
+    import IconChevron from "@iconify-svelte/tabler/chevron-left";
     import IconPlus from "@iconify-svelte/tabler/plus";
     import AddEventModal from "../modals/calendar-events/AddEventModal.svelte";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
+    import type { CalendarEventResponse } from "#lib/types/calendar-event/calendar_event_response.ts";
 
     interface Props {
         closePanel: () => void;
         academicYear: AcademicYearResponse | undefined;
         selectedCalendarDate: Date;
         form: FormProp | null;
+        events: CalendarEventResponse[];
     }
 
-    let { academicYear, selectedCalendarDate, form }: Props = $props();
+    let {
+        academicYear,
+        selectedCalendarDate,
+        form,
+        events,
+        closePanel,
+    }: Props = $props();
 
     let openAddEventModal: boolean = $state(false);
 
@@ -25,60 +31,76 @@
     const handleCloseEventModal = () => {
         openAddEventModal = false;
     };
+
+    const getEventStatus = (status: string) => {
+        switch (status) {
+            case "draft":
+                return "bg-orange-100 rounded-xl px-3 py-3 text-orange-950";
+        }
+    };
 </script>
 
-<div class="h-full relative bg-primary-main-white rounded-xl px-3 py-3">
-    <!-- for the header -->
-    <div
-        class="bg-primary-main-blue/20 rounded-xl px-5 py-3 text-blue-950 space-y-3"
-    >
-        <div class="flex items-center gap-3">
-            <div
-                class="bg-primary-main-blue/50 rounded-2xl p-3 w-fit text-primary-main-white"
+<div class="px-3">
+    <div class="flex items-center gap-3">
+        <div>
+            <button
+                aria-label="close panel button"
+                onclick={closePanel}
+                class="hover:bg-primary-main-gray bg-primary-light-gray transition duration-200 rounded-full p-3 cursor-pointer flex items-center justify-center"
             >
-                <IconCalendar height="1.3em" class="shrink-0" />
-            </div>
-            <h1 class="text-lg font-primary-main-medium first-letter:uppercase">
+                <IconChevron height="1.5em" class="shrink-0" />
+            </button>
+        </div>
+
+        <div>
+            <h1 class="text-lg first-letter:uppercase font-primary-main-medium">
                 {academicYear?.name}
             </h1>
-        </div>
-
-        <div class="space-y-1">
-            <div class="flex items-center gap-3">
-                <IconTimer height="1.3em" class="shrink-0" />
-                <h2 class="font-semibold first-letter:uppercase">starts at</h2>
-                <p>
-                    {formatISO9075(`${academicYear?.start_date}`, {
-                        representation: "date",
-                    })}
-                </p>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <IconTimer height="1.3em" class="shrink-0" />
-                <h2 class="font-semibold first-letter:uppercase">ends at</h2>
-                <p>
-                    {formatISO9075(`${academicYear?.end_date}`, {
-                        representation: "date",
-                    })}
-                </p>
-            </div>
-        </div>
-
-        <div
-            class="bg-primary-main-white rounded-full px-2 py-2 flex items-center gap-2"
-        >
             <div
-                class="h-5 w-5 bg-green-500 rounded-full flex items-center justify-center"
-            ></div>
-            <h2 class="first-letter:uppercase font-semibold">
-                active academic year
-            </h2>
+                class="flex items-center gap-2 bg-primary-light-gray rounded-full p-2"
+            >
+                <div class="h-5 w-5 bg-green-500 rounded-full"></div>
+
+                <h2>active academic year</h2>
+            </div>
         </div>
     </div>
 
-    <div>
-        <h1>selected date {selectedCalendarDate}</h1>
+    <div class="">
+        {#if events.length === 0}
+            <div class="flex justify-center items-center">
+                <h1 class="font-semibold text-lg first-letter:capitalize">
+                    no available events
+                </h1>
+            </div>
+        {:else}
+            {#each events as event (event.id)}
+                <div class={[getEventStatus(event.status)]}>
+                    <div>
+                        <h1>{event.title}</h1>
+                        <p>{event.description}</p>
+                    </div>
+
+                    <div>
+                        <p>{event.start_date}</p>
+                        <p>{event.end_date}</p>
+                    </div>
+
+                    <div>
+                        <p>{event.location}</p>
+                    </div>
+
+                    <div>
+                        <p>{event.audience}</p>
+                    </div>
+
+                    <div>
+                        <p>{event.starting_time}</p>
+                        <p>{event.ending_time}</p>
+                    </div>
+                </div>
+            {/each}
+        {/if}
     </div>
 
     <!-- for the add event button here -->
@@ -90,7 +112,6 @@
             class="flex items-center justify-center gap-2 rounded-full cursor-pointer p-3 bg-primary-main-blue text-primary-main-white"
         >
             <IconPlus height="1.5em" class="shrink-0" />
-            <span class="first-letter:uppercase">add event</span>
         </button>
     </div>
 </div>
