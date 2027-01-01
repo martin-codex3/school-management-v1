@@ -97,6 +97,23 @@ class CalendarEventService:
 
         return calendar_events
 
+    # we will fetch all the unfilltered events here
+    async def get_all_unfilltered_events(
+        self, current_user: CurrentUser, session: AsyncSession
+    ):
+        """This will get all the available events"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        statement = await session.execute(
+            select(CalendarEvent).where(CalendarEvent.tenant == tenant)
+        )
+
+        calendar_events = statement.scalars().all()
+
+        return calendar_events
+
     async def get_calendar_event(
         self,
         calendar_event_id: uuid.UUID,
