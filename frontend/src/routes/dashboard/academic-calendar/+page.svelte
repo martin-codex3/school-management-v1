@@ -19,6 +19,7 @@
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
     import CalendarPanel from "#lib/components/panels/CalendarPanel.svelte";
     import type { PageProps } from "./$types";
+    import type { CalendarEventResponse } from "#lib/types/calendar-event/calendar_event_response.ts";
 
     // for the props here
     let { data, form }: PageProps = $props();
@@ -32,6 +33,7 @@
         parse(currentMonth, "MMM-yyyy", new Date()),
     );
     let openSidePanel: boolean = $state(false);
+    let selectedEvents: CalendarEventResponse[] = $derived([]);
 
     let cells = $derived(
         eachDayOfInterval({
@@ -57,9 +59,11 @@
             });
             // we will fetch the data here
             if (activeAcademicYear) {
-                await fetch(
-                    `/api/dashboard/academic-calendar/${activeAcademicYear?.id}/${formattedDate}`,
+                const response = await fetch(
+                    `/dashboard/academic-calendar/${activeAcademicYear?.id}/${formattedDate}`,
                 );
+
+                const calendar_events = await response.json();
             }
         }
     };
