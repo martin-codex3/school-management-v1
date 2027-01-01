@@ -72,6 +72,28 @@ class CalendarEventService:
         await session.refresh(new_calendar_event)
         return new_calendar_event
 
+    async def get_all_calendar_events(
+        self,
+        academic_year_id: uuid.UUID,
+        current_user: CurrentUser,
+        session: AsyncSession,
+    ):
+        """This will get all the calendar events"""
+        tenant = await tenant_service.get_current_tenant(
+            current_user=current_user, session=session
+        )
+
+        # we will fetch the academic events based on the tenant
+        statement = await session.execute(
+            select(CalendarEvent).where(
+                CalendarEvent.academic_year_id, CalendarEvent.tenant == tenant
+            )
+        )
+
+        calendar_events = statement.scalars().all()
+
+        return calendar_events
+
     async def get_calendar_event(
         self,
         calendar_event_id: uuid.UUID,
