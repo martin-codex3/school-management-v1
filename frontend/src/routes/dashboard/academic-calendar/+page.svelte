@@ -5,6 +5,7 @@
         endOfMonth,
         endOfWeek,
         format,
+        formatISO9075,
         isEqual,
         isToday,
         parse,
@@ -51,10 +52,13 @@
 
         if (selectedDate) {
             openSidePanel = true;
+            const formattedDate = formatISO9075(selectedDate, {
+                representation: "date",
+            });
             // we will fetch the data here
             if (activeAcademicYear) {
                 await fetch(
-                    `/api/dashboard/academic-calendar/${activeAcademicYear?.id}`,
+                    `/api/dashboard/academic-calendar/${activeAcademicYear?.id}/${formattedDate}`,
                 );
             }
         }
@@ -82,7 +86,7 @@
     <div class="grid grid-cols-12 gap-2 w-full h-[calc(100vh-1rem)]">
         <div
             class={[
-                " bg-primary-main-white rounded-xl space-y-5 py-3 overflow-auto",
+                " bg-primary-main-white rounded-xl space-y-5 py-3 flex flex-col justify-between",
                 openSidePanel ? "col-span-8" : "col-span-12",
             ]}
         >
@@ -121,7 +125,7 @@
                 </div>
             </div>
 
-            <div class="flex h-full flex-1 flex-col overflow-auto px-6 py-4">
+            <div class="h-full overflow-auto flex flex-col px-5 py-4">
                 <div class="grid grid-cols-7">
                     {#each days as day}
                         <div>
