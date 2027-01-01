@@ -10,7 +10,7 @@
     import { format, formatISO9075 } from "date-fns";
     import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
-    import { error } from "@sveltejs/kit";
+    import LoadingSvg from "@iconify-svelte/svg-spinners/180-ring";
 
     interface Props {
         closeModal: () => void;
@@ -138,7 +138,8 @@
                                         placeholder=""
                                         value=""
                                         name="title"
-                                        valueError=""
+                                        valueError={fieldError("#/title")
+                                            ?.detail}
                                     />
                                 </div>
 
@@ -148,7 +149,8 @@
                                         id="EventType"
                                         placeholder=""
                                         name="event_type"
-                                        fieldError=""
+                                        fieldError={fieldError("#/event_type")
+                                            ?.detail}
                                     >
                                         <option value="">Select option</option>
                                         <option value="SchoolHoliday">
@@ -199,7 +201,8 @@
                                         placeholder=""
                                         value=""
                                         name="location"
-                                        valueError=""
+                                        valueError={fieldError("#/location")
+                                            ?.detail}
                                     />
                                 </div>
 
@@ -209,7 +212,8 @@
                                         id="Audience"
                                         placeholder=""
                                         name="audience"
-                                        fieldError=""
+                                        fieldError={fieldError("#/audience")
+                                            ?.detail}
                                     >
                                         <option value="">Select option</option>
                                         <option value="Everyone">
@@ -241,7 +245,8 @@
                                         placeholder=""
                                         value=""
                                         name="start_date"
-                                        valueError=""
+                                        valueError={fieldError("#/start_date")
+                                            ?.detail}
                                     />
                                 </div>
 
@@ -253,7 +258,8 @@
                                         placeholder=""
                                         value=""
                                         name="end_date"
-                                        valueError=""
+                                        valueError={fieldError("#/end_date")
+                                            ?.detail}
                                     />
                                 </div>
                             </div>
@@ -267,7 +273,9 @@
                                         placeholder=""
                                         value=""
                                         name="starting_time"
-                                        valueError=""
+                                        valueError={fieldError(
+                                            "#/starting_time",
+                                        )?.detail}
                                     />
                                 </div>
 
@@ -279,7 +287,8 @@
                                         placeholder=""
                                         value=""
                                         name="ending_time"
-                                        valueError=""
+                                        valueError={fieldError("#/ending_time")
+                                            ?.detail}
                                     />
                                 </div>
                             </div>
@@ -292,7 +301,8 @@
                                         placeholder=""
                                         value=""
                                         name="description"
-                                        valueError=""
+                                        valueError={fieldError("#/description")
+                                            ?.detail}
                                     />
                                 </div>
                             </div>
@@ -301,12 +311,20 @@
                                 <button
                                     aria-label="Add Event Button"
                                     title="Add event"
-                                    class="flex items-center justify-center gap-2 rounded-full cursor-pointer p-3 bg-primary-main-blue text-primary-main-white"
+                                    class="flex items-center justify-center gap-2 rounded-full cursor-pointer p-3 bg-primary-main-blue text-primary-main-white w-48"
                                 >
-                                    <IconPlus height="1.5em" class="shrink-0" />
-                                    <span class="first-letter:uppercase">
-                                        add event
-                                    </span>
+                                    {#if isAddingEvent}
+                                        <LoadingSvg height="1.3em" />
+                                        <span>Processing...</span>
+                                    {:else}
+                                        <IconPlus
+                                            height="1.5em"
+                                            class="shrink-0"
+                                        />
+                                        <span class="first-letter:uppercase">
+                                            add event
+                                        </span>
+                                    {/if}
                                 </button>
                             </div>
                         </div>
