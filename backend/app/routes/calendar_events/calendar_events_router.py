@@ -44,7 +44,7 @@ async def create_new_calendar_event(
     if check_event_exists:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Event with that title already exists",
+            detail="Event with that title already exists (Enter unique names for all the events)",
         )
 
     # we will check the start date and end dates if they are in range

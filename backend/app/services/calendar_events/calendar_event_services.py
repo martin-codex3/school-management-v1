@@ -20,11 +20,13 @@ class CalendarEventService:
     ) -> bool:
         """This will check if the event already exists"""
         statement = await session.execute(
-            select(CalendarEvent).where(func.lower(CalendarEvent.title) == event_title)
+            select(CalendarEvent).where(
+                func.lower(CalendarEvent.title) == event_title.lower()
+            )
         )
         calendar_event = statement.scalars().first()
 
-        return calendar_event
+        return bool(calendar_event)
 
     # we will check if the start date is in range
     async def check_calendar_date(self, calendar_event_date: date):

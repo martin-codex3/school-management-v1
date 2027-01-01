@@ -1,19 +1,19 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime, time
 
 from pydantic import BaseModel, Field
 
 
 class CreateCalendarEvent(BaseModel):
     title: str = Field(min_length=1, max_length=200)
-    selected_date: str = Field(min_length=1, max_length=100)
+    selected_date: date
     event_type: str = Field(min_length=1, max_length=255)
-    start_date: str = Field(min_length=1, max_length=100)
-    end_date: str = Field(min_length=1, max_length=100)
-    starting_time: str = Field(min_length=1, max_length=200)
-    ending_time: str = Field(min_length=1, max_length=200)
+    start_date: date
+    end_date: date
+    starting_time: time
+    ending_time: time
     audience: str = Field(min_length=1)
-    location: str = Field(min_length=5, max_length=10)
+    location: str = Field(min_length=5, max_length=100)
     description: str = Field(min_length=5, max_length=255)
 
 
@@ -33,10 +33,10 @@ class CalendarEventResponse(BaseModel):
     id: uuid.UUID
     title: str
     event_type: str
-    start_date: str
-    end_date: str
-    starting_time: str
-    ending_time: str
+    start_date: date
+    end_date: date
+    starting_time: time
+    ending_time: time
     audience: str
     location: str
     description: str
