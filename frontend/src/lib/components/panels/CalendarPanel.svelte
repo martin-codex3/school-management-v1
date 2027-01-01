@@ -5,6 +5,8 @@
     import AddEventModal from "../modals/calendar-events/AddEventModal.svelte";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
     import type { CalendarEventResponse } from "#lib/types/calendar-event/calendar_event_response.ts";
+    import { fly, slide } from "svelte/transition";
+    import { goto } from "$app/navigation";
 
     interface Props {
         closePanel: () => void;
@@ -66,7 +68,7 @@
         </div>
     </div>
 
-    <div class="">
+    <div class="space-y-2 pt-10">
         {#if events.length === 0}
             <div class="flex justify-center items-center">
                 <h1 class="font-semibold text-lg first-letter:capitalize">
@@ -75,28 +77,28 @@
             </div>
         {:else}
             {#each events as event (event.id)}
-                <div class={[getEventStatus(event.status)]}>
-                    <div>
-                        <h1>{event.title}</h1>
+                <div class={[getEventStatus(event.status), "space-y-5"]}>
+                    <div class="space-y-2">
+                        <h1
+                            class="text-lg font-semibold first-letter:uppercase"
+                        >
+                            {event.title}
+                        </h1>
                         <p>{event.description}</p>
                     </div>
 
                     <div>
-                        <p>{event.start_date}</p>
-                        <p>{event.end_date}</p>
-                    </div>
-
-                    <div>
-                        <p>{event.location}</p>
-                    </div>
-
-                    <div>
-                        <p>{event.audience}</p>
-                    </div>
-
-                    <div>
-                        <p>{event.starting_time}</p>
-                        <p>{event.ending_time}</p>
+                        <button
+                            aria-label="more details button"
+                            title="Check Details"
+                            onclick={() =>
+                                goto(
+                                    `/dashboard/academic-calendar/${event.id}`,
+                                )}
+                            class="flex items-center justify-center rounded-full bg-primary-main-white px-5 py-2 cursor-pointer"
+                        >
+                            <span>More</span>
+                        </button>
                     </div>
                 </div>
             {/each}
