@@ -3,7 +3,6 @@ from datetime import date
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio.session import AsyncSession
-from sqlalchemy.orm import selectinload
 
 from app.models.calendar_events.calendar_event import CalendarEvent
 from app.schemas.calendar_events.calendar_events_schemas import CreateCalendarEvent
@@ -87,9 +86,7 @@ class CalendarEventService:
 
         # we will fetch the academic events based on the tenant
         statement = await session.execute(
-            select(CalendarEvent)
-            .options(selectinload(CalendarEvent.selected_date))
-            .where(
+            select(CalendarEvent).where(
                 CalendarEvent.academic_year_id == academic_year_id,
                 CalendarEvent.tenant == tenant,
                 CalendarEvent.selected_date == selected_date,

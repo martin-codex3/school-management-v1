@@ -32,6 +32,7 @@ class UpdateCalendarEvent(BaseModel):
 class CalendarEventResponse(BaseModel):
     id: uuid.UUID
     title: str
+    selected_date: date
     event_type: str
     start_date: date
     end_date: date
