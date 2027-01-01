@@ -1,6 +1,6 @@
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public";
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 import type { DepartmentResponse } from "#lib/types/departments/department_response.ts";
 
 export const load: PageServerLoad = async ({ locals, fetch, params }) => {
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
     const access_token = locals.token;
     const current_id = params?.id;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/department/${current_id}`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/departments/${user.id}/department/${current_id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -43,7 +43,7 @@ export const actions: Actions = {
 
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/update-department/${current_id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/departments/${user.id}/update-department/${current_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -69,7 +69,7 @@ export const actions: Actions = {
         const current_id = params?.id;
 
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/delete-department/${current_id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/departments/${user.id}/delete-department/${current_id}`, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",

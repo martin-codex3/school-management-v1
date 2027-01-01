@@ -1,6 +1,6 @@
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public";
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 
@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ locals, fetch, params }) => {
 
     const current_id = params?.id;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/academic-term/${current_id}`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/academic-terms/${user.id}/academic-term/${current_id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -48,7 +48,7 @@ export const actions: Actions = {
 
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/update-academic-term/${current_id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/academic-terms/${user.id}/update-academic-term/${current_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -79,7 +79,7 @@ export const actions: Actions = {
 
         const current_id = params?.id;
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/delete-academic-term/${current_id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/academic-terms/${user.id}/delete-academic-term/${current_id}`, {
             method: "DELETE",
             headers: {
                 "Content-Type": "application/json",

@@ -1,7 +1,7 @@
 import { resolve } from "$app/paths";
 import { error, fail, redirect } from "@sveltejs/kit";
 import type { Handle } from "@sveltejs/kit/hooks";
-import { PUBLIC_BACKEND_API } from "$app/env/public"
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 import type { UserResponse } from "#lib/types/users/user_response.ts";
 
@@ -18,7 +18,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     }
 
     if (access_token) {
-        const response = await fetch(`${PUBLIC_BACKEND_API}/authentication/me`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/authentication/me`, {
             method: "GET",
             headers: { "Content-Type": "application/json", "Authorization": `Bearer ${access_token}` }
         });

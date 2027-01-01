@@ -1,7 +1,7 @@
 
 import { redirect, error, type Actions, fail } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public";
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 
 import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
 import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
     const access_token = locals.token;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/all-academic-terms`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/academic-terms/${user.id}/all-academic-terms`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -55,7 +55,7 @@ export const actions: Actions = {
             "description": description
         }
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/academic-terms/${user.id}/create-academic-term/${academic_year_id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/academic-terms/${user.id}/create-academic-term/${academic_year_id}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

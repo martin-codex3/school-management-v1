@@ -1,7 +1,7 @@
 import { fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 import { requiresLogin } from "#lib/server/auth.ts";
-import { PUBLIC_BACKEND_API } from "$app/env/public"
+import { PRIVATE_BACKEND_API } from "$app/env/private"
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -26,7 +26,7 @@ export const actions: Actions = {
         const data = await request.formData();
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/users/update-account/${user.id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/users/update-account/${user.id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",

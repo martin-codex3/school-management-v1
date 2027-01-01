@@ -76,6 +76,7 @@ class CalendarEventService:
     async def get_all_calendar_events(
         self,
         academic_year_id: uuid.UUID,
+        selected_date: date,
         current_user: CurrentUser,
         session: AsyncSession,
     ):
@@ -91,6 +92,7 @@ class CalendarEventService:
             .where(
                 CalendarEvent.academic_year_id == academic_year_id,
                 CalendarEvent.tenant == tenant,
+                CalendarEvent.selected_date == selected_date,
             )
         )
 

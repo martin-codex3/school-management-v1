@@ -1,7 +1,5 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
-
-    import { PUBLIC_BACKEND_API } from "$app/env/public";
     import { formatISO9075 } from "date-fns";
     import IconBin from "@iconify-svelte/tabler/trash";
     import BuildingIcon from "@iconify-svelte/tabler/building";
@@ -138,7 +136,7 @@
                 <div class="flex items-start gap-3">
                     <div class="flex items-center justify-center">
                         <img
-                            src={`${PUBLIC_BACKEND_API}${data.school.profile_image_path}`}
+                            src="https://share.google/e7Mcmw9wdR8GyctU7"
                             alt="School-Profile"
                             class="h-32 w-32 rounded-full"
                         />

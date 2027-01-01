@@ -7,7 +7,6 @@
     import { enhance } from "$app/forms";
     import { toast } from "svelte-sonner";
     import type { FormProp } from "#lib/types/forms/form_prop.ts";
-    import { PUBLIC_BACKEND_API } from "$app/env/public";
     import type { SchoolResponse } from "#lib/types/school/school_response.ts";
 
     interface Props {
@@ -57,7 +56,7 @@
         <!-- for the image -->
         <div class="flex items-center justify-center">
             <img
-                src={`${PUBLIC_BACKEND_API}${data?.profile_image_path}`}
+                src=""
                 alt="School-Logo"
                 class="w-full h-80 rounded-t-4xl shrink-0 object-cover bg-center"
             />

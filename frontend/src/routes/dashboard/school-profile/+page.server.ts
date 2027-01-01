@@ -1,6 +1,6 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public";
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 import type { SchoolResponse } from "#lib/types/school/school_response.ts";
 
@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
     const access_token = locals.token;
 
     // we will fetch the tenant here
-    const response = await fetch(`${PUBLIC_BACKEND_API}/tenants/${user.id}`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/tenants/${user.id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -42,7 +42,7 @@ export const actions: Actions = {
         const data = await request.formData();
         const payload = Object.fromEntries(data);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/tenants/${user.id}/update-tenant`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/tenants/${user.id}/update-tenant`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json",
@@ -78,7 +78,7 @@ export const actions: Actions = {
         const payload = new FormData()
         payload.append("file", file, file.name);
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/tenants/${user.id}/update-profile`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/tenants/${user.id}/update-profile`, {
             method: "PATCH",
             headers: {
                 "Authorization": `Bearer ${access_token}`

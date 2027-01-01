@@ -5,7 +5,6 @@
         endOfMonth,
         endOfWeek,
         format,
-        formatISO9075,
         isEqual,
         isToday,
         parse,
@@ -17,10 +16,8 @@
     import IconPlus from "@iconify-svelte/tabler/plus";
     import IconChevronLeft from "@iconify-svelte/tabler/chevron-left";
     import IconChevronRight from "@iconify-svelte/tabler/chevron-right";
-    import { toast } from "svelte-sonner";
     import CalendarPanel from "#lib/components/panels/CalendarPanel.svelte";
     import type { PageProps } from "./$types";
-    import type { AcademicTermResponse } from "#lib/types/academic_terms/academic_term_response.ts";
 
     // for the props here
     let { data, form }: PageProps = $props();
@@ -44,11 +41,22 @@
         }),
     );
 
-    const handleSelectedDateHandler = (current_date: Date) => {
+    // for the active academic year here
+    let activeAcademicYear = $derived(
+        data.academic_years.find((e) => e.status === "active"),
+    );
+
+    const handleSelectedDateHandler = async (current_date: Date) => {
         selectedDate = current_date;
 
         if (selectedDate) {
             openSidePanel = true;
+            // we will fetch the data here
+            if (activeAcademicYear) {
+                await fetch(
+                    `/api/dashboard/academic-calendar/${activeAcademicYear?.id}`,
+                );
+            }
         }
     };
 
@@ -64,11 +72,6 @@
 
     const handleNextMonth = () => shiftMonth(1);
     const handlePreviousMonth = () => shiftMonth(-1);
-
-    // for the active academic year here
-    let activeAcademicYear = $derived(
-        data.academic_years.find((e) => e.status === "active"),
-    );
 </script>
 
 <svelte:head>
@@ -79,7 +82,7 @@
     <div class="grid grid-cols-12 gap-2 w-full h-[calc(100vh-1rem)]">
         <div
             class={[
-                " bg-primary-main-white rounded-2xl space-y-5 py-3 overflow-auto",
+                " bg-primary-main-white rounded-xl space-y-5 py-3 overflow-auto",
                 openSidePanel ? "col-span-8" : "col-span-12",
             ]}
         >

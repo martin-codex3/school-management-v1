@@ -30,7 +30,7 @@
 <div class="h-full relative bg-primary-main-white rounded-xl px-3 py-3">
     <!-- for the header -->
     <div
-        class="bg-primary-main-blue/20 rounded-4xl px-5 py-3 text-blue-950 space-y-3"
+        class="bg-primary-main-blue/20 rounded-xl px-5 py-3 text-blue-950 space-y-3"
     >
         <div class="flex items-center gap-3">
             <div

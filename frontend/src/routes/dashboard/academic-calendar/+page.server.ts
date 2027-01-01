@@ -1,6 +1,6 @@
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public";
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 import type { AcademicYearResponse } from "#lib/types/academic-years/academic_year_response.ts";
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 
@@ -12,7 +12,7 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
     const access_token = locals.token;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/academic-years/${user.id}/all-academic-years`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/academic-years/${user.id}/all-academic-years`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -61,9 +61,8 @@ export const actions: Actions = {
             "description": description
         }
 
-        console.log(payload)
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/calendar-events/${user.id}/new-calendar-event/${academic_year_id}`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/calendar-events/${user.id}/new-calendar-event/${academic_year_id}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -78,5 +77,9 @@ export const actions: Actions = {
         }
 
         return { success: true }
+    },
+
+    fetchAllCalendarEvents: async ({ locals, fetch, request }) => {
+        console.log("we are hitting here")
     }
 }

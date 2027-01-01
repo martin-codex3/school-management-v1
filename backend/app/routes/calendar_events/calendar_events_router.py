@@ -1,4 +1,5 @@
 import uuid
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -104,7 +105,7 @@ async def create_new_calendar_event(
 
 
 @calendar_event_router.get(
-    "/{user_id}/all-calendar-events/{academic_year_id}",
+    "/{user_id}/all-calendar-events/{academic_year_id}/{selected_date}",
     response_model=list[CalendarEventResponse],
     status_code=status.HTTP_200_OK,
 )
@@ -112,6 +113,22 @@ async def get_all_events(
     current_user: CurrentUser,
     user_id: uuid.UUID,
     academic_year_id: uuid.UUID,
+    selected_date: date,
     session: Annotated[AsyncSession, Depends(app_session)],
 ):
     """This will fetch all the academic years"""
+    if user_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    calendar_events = await calendar_event_service.get_all_calendar_events(
+        academic_year_id=academic_year_id,
+        current_user=current_user,
+        session=session,
+        selected_date=selected_date,
+    )
+
+    return calendar_events

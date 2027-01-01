@@ -1,7 +1,7 @@
 import type { SchoolResponse } from "#lib/types/school/school_response.ts";
 import { redirect, error } from "@sveltejs/kit";
 import type { LayoutServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public"
+import { PRIVATE_BACKEND_API } from "$app/env/private"
 
 export const load: LayoutServerLoad = async ({ locals, fetch }) => {
     const user = locals.user;
@@ -12,7 +12,7 @@ export const load: LayoutServerLoad = async ({ locals, fetch }) => {
     const access_token = locals.token;
 
     // we will fetch the tenant here
-    const response = await fetch(`${PUBLIC_BACKEND_API}/tenants/${user.id}`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/tenants/${user.id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",

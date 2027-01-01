@@ -1,5 +1,5 @@
 import type { PageServerLoad } from "./$types";
-import { PUBLIC_BACKEND_API } from "$app/env/public";
+import { PRIVATE_BACKEND_API } from "$app/env/private";
 import { error, fail, redirect, type Actions } from "@sveltejs/kit";
 import type { DepartmentResponse } from "#lib/types/departments/department_response.ts";
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ locals, fetch }) => {
 
     const access_token = locals.token;
 
-    const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}`, {
+    const response = await fetch(`${PRIVATE_BACKEND_API}/departments/${user.id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
@@ -47,7 +47,7 @@ export const actions: Actions = {
             "department_description": department_description
         }
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/departments/${user.id}/create-department`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/departments/${user.id}/create-department`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

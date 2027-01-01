@@ -107,7 +107,9 @@
                                 }
 
                                 if (result.type === "success") {
-                                    toast.success("Hey success");
+                                    toast.success(
+                                        "Calendar event added successfully",
+                                    );
                                 }
                             };
                         }}

@@ -24,7 +24,6 @@
     import MailboxIcon from "@iconify-svelte/tabler/mailbox";
     import UpdateSchoolModal from "#lib/components/modals/school/UpdateSchoolModal.svelte";
     import UploadProfileModal from "#lib/components/modals/school/UploadProfileModal.svelte";
-    import { PUBLIC_BACKEND_API } from "$app/env/public";
 
     let { data, form }: PageProps = $props();
 
@@ -236,7 +235,7 @@
 
 <div class="h-screen flex items-center justify-center overflow-hidden">
     <div
-        class="h-[calc(100vh-1rem)] bg-primary-main-white rounded-4xl w-full px-3 py-3"
+        class="h-[calc(100vh-1rem)] bg-primary-main-white rounded-xl w-full px-3 py-3"
     >
         <div class="h-full overflow-auto px-3 space-y-10">
             <!-- for the header -->
@@ -244,7 +243,7 @@
                 <div class="flex items-start gap-3">
                     <div class="flex items-center justify-center">
                         <img
-                            src={`${PUBLIC_BACKEND_API}${data.school.profile_image_path}`}
+                            src="https://share.google/e7Mcmw9wdR8GyctU7"
                             alt="School-Profile"
                             class="h-32 w-32 rounded-full"
                         />

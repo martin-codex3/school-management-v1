@@ -1,5 +1,5 @@
 import type { Actions } from "./$types";
-import { PUBLIC_BACKEND_API } from '$app/env/public';
+import { PRIVATE_BACKEND_API } from '$app/env/private';
 import type { ValidationErrors } from "#lib/types/errors/validation_errors.ts";
 import { fail, redirect } from "@sveltejs/kit";
 import type { Token } from "#lib/types/token/token.ts";
@@ -36,7 +36,7 @@ export const actions: Actions = {
             "password_hash": password_hash
         }
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/authentication/create-account`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/authentication/create-account`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -63,7 +63,7 @@ export const actions: Actions = {
 
         const payload = new URLSearchParams({ username: username, password: password });
 
-        const response = await fetch(`${PUBLIC_BACKEND_API}/authentication/token`, {
+        const response = await fetch(`${PRIVATE_BACKEND_API}/authentication/token`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/x-www-form-urlencoded"
