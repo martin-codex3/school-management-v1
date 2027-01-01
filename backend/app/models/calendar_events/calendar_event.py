@@ -21,6 +21,7 @@ class CalendarEvent(Base):
     event_type: Mapped[str] = mapped_column(String(255), nullable=False)
     start_date: Mapped[Date] = mapped_column(Date, nullable=False)
     end_date: Mapped[Date] = mapped_column(Date, nullable=False)
+    selected_date: Mapped[Date] = mapped_column(Date, nullable=False)
     starting_time: Mapped[Time] = mapped_column(Time, nullable=False)
     ending_time: Mapped[Time] = mapped_column(Time, nullable=False)
     audience: Mapped[str] = mapped_column(String(255), nullable=False)

@@ -18,7 +18,7 @@ calendar_event_service = CalendarEventService()
 
 @calendar_event_router.post(
     "/{user_id}/new-calendar-event/{academic_year_id}",
-    status_code=status,
+    status_code=status.HTTP_201_CREATED,
     response_model=CalendarEventResponse,
 )
 async def create_new_calendar_event(

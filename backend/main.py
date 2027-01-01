@@ -10,6 +10,7 @@ from app.routes.academic_terms.academic_term import academic_terms_router
 from app.routes.academic_years.academic_year_router import academic_years_router
 from app.routes.application_user.application_user_routes import appliication_user_router
 from app.routes.auth.auth_router import auth_router
+from app.routes.calendar_events.calendar_events_router import calendar_event_router
 from app.routes.departments.department_router import department_router
 from app.routes.educational_levels.educational_level import education_level_router
 from app.routes.tenant.tenant_routes import tenant_router
@@ -59,6 +60,12 @@ api_router.include_router(
     router=education_level_router,
     prefix="/api/educational-levels",
     tags=["Educational Levels"],
+)
+
+api_router.include_router(
+    router=calendar_event_router,
+    prefix="/api/calendar-events",
+    tags=["Calendar Events"],
 )
 # this will be the main entry for thr global error
 composition = Composition(

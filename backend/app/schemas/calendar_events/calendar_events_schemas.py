@@ -6,9 +6,10 @@ from pydantic import BaseModel, Field
 
 class CreateCalendarEvent(BaseModel):
     title: str = Field(min_length=1, max_length=200)
+    selected_date: str = Field(min_length=1, max_length=100)
     event_type: str = Field(min_length=1, max_length=255)
-    start_date: str
-    end_date: str
+    start_date: str = Field(min_length=1, max_length=100)
+    end_date: str = Field(min_length=1, max_length=100)
     starting_time: str = Field(min_length=1, max_length=200)
     ending_time: str = Field(min_length=1, max_length=200)
     audience: str = Field(min_length=1)
